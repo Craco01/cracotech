@@ -118,7 +118,7 @@ header {
     height: 48px;
     display: flex;
     align-items: center;
-    background: linear-gradient(90deg, #0a6b0a 0%, #1d8a1d 100%);
+    background: #0a6b0a;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     z-index: 1000;
     padding: 0 16px;
@@ -2438,7 +2438,7 @@ padding: 0 0 20px 0;
 .nav-btn {
     background-color: transparent;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 0;
     line-height: 1;
     font: inherit;
 }

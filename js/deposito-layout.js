@@ -26,6 +26,7 @@
   ensureStylesheet('css/footer-estilo.css');
   ensureStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
   ensureStylesheet('css/deposito-palette.css');
+  ensureStylesheet('css/login-modulos.css');
 
   const header = document.createElement('header');
   header.className = 'deposito-header';

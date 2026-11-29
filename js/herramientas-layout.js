@@ -7,7 +7,7 @@
   const frontendRoot = scriptUrl ? new URL('../', scriptUrl) : new URL('/', location.origin);
   const toolsRoot = new URL('herramientas/', frontendRoot).pathname;
   const authorRoot = frontendRoot.pathname;
-  const currentPath = location.pathname.replace(/\/+$/, '') || '/';
+  const currentPath = location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
   const panelToolsPath = `${toolsRoot}panel-herramientas`;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1' &&
     currentPath === panelToolsPath;
@@ -19,14 +19,16 @@
     `${toolsRoot}usuarios`
   ];
   const ensureWhatsAppStyles = () => {
-    const stylesheetUrl = new URL('css/footer-estilo.css', frontendRoot).href;
-    const alreadyLoaded = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
-      .some(link => link.href === stylesheetUrl);
-    if (alreadyLoaded) return;
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = stylesheetUrl;
-    document.head.append(stylesheet);
+    ['css/footer-estilo.css', 'css/login-modulos.css'].forEach(path => {
+      const stylesheetUrl = new URL(path, frontendRoot).href;
+      const alreadyLoaded = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+        .some(link => link.href === stylesheetUrl);
+      if (alreadyLoaded) return;
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = stylesheetUrl;
+      document.head.append(stylesheet);
+    });
   };
   const protectedToolsTarget = value => {
     if (!value) return null;

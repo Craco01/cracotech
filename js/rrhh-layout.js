@@ -7,6 +7,14 @@
   const frontendRoot = new URL(page === 'rrhh' ? '../' : '../../', location.href);
   const moduleRoot = new URL('rrhh/', frontendRoot).href;
   const route = path => new URL(path, frontendRoot).href;
+  const loginStylesheetUrl = new URL('css/login-modulos.css', frontendRoot).href;
+  if (!Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .some(link => link.href === loginStylesheetUrl)) {
+    const loginStylesheet = document.createElement('link');
+    loginStylesheet.rel = 'stylesheet';
+    loginStylesheet.href = loginStylesheetUrl;
+    document.head.append(loginStylesheet);
+  }
   const pageTitle = page === 'actualizacion'
     ? 'Actualización de datos del personal · FR-158'
     : page === 'ficha'

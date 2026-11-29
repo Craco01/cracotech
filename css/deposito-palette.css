@@ -40,6 +40,12 @@ body.deposito-reporte-page {
   color: var(--deposito-onyx);
 }
 
+.deposito-nav-auth :is(.deposito-auth-trigger, .deposito-user-toggle):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+  transform: none;
+}
+
 .deposito-user-role {
   color: var(--deposito-onyx);
 }
