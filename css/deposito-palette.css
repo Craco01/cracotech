@@ -1,0 +1,404 @@
+:root {
+  --deposito-yellow: rgb(243, 207, 31);
+  --deposito-onyx: rgb(22, 21, 23);
+  --deposito-fuchsia: rgb(255, 42, 149);
+  --deposito-yellow-soft: rgb(243 207 31 / 82%);
+  --deposito-section-background: rgb(243 207 31 / 72%);
+  --deposito-fuchsia-soft: rgb(255 42 149 / 10%);
+}
+
+body {
+  color: var(--deposito-onyx);
+  background-color: var(--deposito-yellow);
+  background-image: linear-gradient(rgb(243 207 31 / 12%), rgb(243 207 31 / 12%)),
+    url("../img/WDespósito.png");
+}
+
+body.deposito-reporte-page {
+  background-color: var(--deposito-yellow);
+  background-image: linear-gradient(rgb(243 207 31 / 12%), rgb(243 207 31 / 12%)),
+    url("../img/WDespósito.png");
+}
+
+.deposito-nav {
+  background: var(--deposito-yellow);
+}
+
+.deposito-nav-brand,
+.deposito-nav-links a,
+.deposito-nav-toggle {
+  color: var(--deposito-onyx);
+}
+
+.deposito-nav-toggle {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-yellow);
+}
+
+.deposito-nav-auth :is(.deposito-auth-trigger, .deposito-user-toggle) {
+  border-color: var(--deposito-onyx);
+  color: var(--deposito-onyx);
+}
+
+.deposito-user-role {
+  color: var(--deposito-onyx);
+}
+
+.deposito-account-menu {
+  border-color: var(--deposito-yellow);
+  background: var(--deposito-onyx);
+}
+
+.deposito-account-action {
+  color: var(--deposito-yellow);
+}
+
+.deposito-account-action:hover {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.deposito-auth-card {
+  border-color: var(--deposito-fuchsia);
+  background: var(--deposito-yellow-soft);
+  color: var(--deposito-onyx);
+}
+
+.deposito-auth-eyebrow {
+  color: var(--deposito-fuchsia);
+}
+
+.deposito-auth-card form > button,
+.deposito-auth-actions button:first-child {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.deposito-auth-card form > button:hover,
+.deposito-auth-actions button:first-child:hover {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.deposito-access-denied {
+  border-color: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.deposito-nav-links a:hover,
+.deposito-nav-links a:focus-visible {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.deposito-banner {
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.deposito-banner :is(p, h1, span) {
+  color: var(--deposito-onyx);
+}
+
+.deposito-panel {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-section-background);
+  color: var(--deposito-onyx);
+}
+
+.deposito-eyebrow {
+  color: var(--deposito-fuchsia);
+}
+
+.deposito-panel h2 {
+  color: var(--deposito-onyx);
+}
+
+.deposito-card {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.deposito-card-icon {
+  color: var(--deposito-fuchsia);
+}
+
+.deposito-card:not([hidden]):hover,
+.deposito-card:not([hidden]):focus-visible {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.deposito-estado {
+  border-left-color: var(--deposito-fuchsia);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.deposito-inventario-page #inventario-title,
+.deposito-inventario-page #inventario-pagination {
+  color: var(--deposito-onyx);
+}
+
+.deposito-inventario-page #inventario-title {
+  width: fit-content;
+  margin-right: auto;
+  margin-left: auto;
+  padding-bottom: 8px;
+  border-bottom: 4px solid var(--deposito-fuchsia);
+}
+
+.deposito-inventario-page .inventario-context-controls {
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.deposito-inventario-page :is(.inventario-reportes-button--imprimir, .inventario-reportes-button--adicional) {
+  border: 1px solid var(--deposito-onyx);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.deposito-inventario-page :is(.inventario-reportes-button--imprimir, .inventario-reportes-button--adicional):hover {
+  background: var(--deposito-fuchsia);
+}
+
+.deposito-inventario-page #inventario-search,
+.deposito-inventario-page #inventario-table th,
+.deposito-inventario-page #inventario-table td,
+.deposito-inventario-page .inventario-input {
+  border-color: rgb(22 21 23 / 28%);
+}
+
+.deposito-inventario-page #inventario-table-wrap {
+  background: var(--deposito-yellow-soft);
+}
+
+.deposito-inventario-page #inventario-table td {
+  background: var(--deposito-yellow-soft);
+}
+
+.deposito-inventario-page #inventario-table th {
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.deposito-inventario-page #inventario-table tr:nth-child(even) {
+  background: rgb(243 207 31 / 94%);
+}
+
+.deposito-inventario-page #inventario-table tr:nth-child(even) td {
+  background: rgb(243 207 31 / 94%);
+}
+
+.deposito-inventario-page #inventario-modal-content,
+.deposito-inventario-page #inventario-add-modal-content,
+.deposito-inventario-page #inventario-masterkey-dialog {
+  border: 1px solid var(--deposito-fuchsia);
+  background: var(--deposito-yellow-soft);
+  color: var(--deposito-onyx);
+}
+
+.deposito-inventario-page :is(#inventario-modal-title, #inventario-add-title, #inventario-masterkey-title) {
+  color: var(--deposito-onyx);
+}
+
+.deposito-inventario-page :is(#inventario-modal-save, #inventario-add-save, #inventario-masterkey-submit) {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.deposito-carga-page :is(h1, h2, label, .sub, .hint) {
+  color: var(--deposito-onyx);
+}
+
+.deposito-carga-page section {
+  border-color: rgb(22 21 23 / 35%);
+  background: var(--deposito-section-background);
+}
+
+.deposito-carga-page .drop {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-yellow-soft);
+}
+
+.deposito-carga-page .drop:hover,
+.deposito-carga-page .drop.on {
+  border-color: var(--deposito-onyx);
+  color: var(--deposito-onyx);
+}
+
+.deposito-carga-page button,
+.deposito-carga-page .master-key-confirm {
+  border: 1px solid var(--deposito-onyx);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.deposito-carga-page button:hover,
+.deposito-carga-page .master-key-confirm:hover {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.deposito-carga-page button:disabled {
+  background: #9aa5b1;
+  color: var(--deposito-onyx);
+}
+
+.deposito-reporte-page .toolbar {
+  background: var(--deposito-onyx);
+}
+
+.deposito-reporte-page .toolbar-button,
+.deposito-reporte-page .toolbar button {
+  border: 1px solid var(--deposito-onyx);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.deposito-reporte-page .toolbar-button:hover,
+.deposito-reporte-page .toolbar button:hover {
+  background: var(--deposito-fuchsia);
+}
+
+.deposito-productos-panel {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-section-background);
+}
+
+.deposito-productos-search,
+.deposito-productos-table-wrap {
+  border-color: rgb(22 21 23 / 35%);
+}
+
+.deposito-productos-table {
+  background: var(--deposito-yellow-soft);
+}
+
+.deposito-productos-table tbody tr:nth-child(even) {
+  background: rgb(243 207 31 / 94%);
+}
+
+.deposito-productos-table tbody tr:hover {
+  background: var(--deposito-fuchsia-soft);
+}
+
+.deposito-productos-back {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.users-heading {
+  border-left-color: var(--deposito-fuchsia);
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+
+.users-heading :is(h1, p, .users-eyebrow) {
+  color: var(--deposito-onyx);
+}
+
+.users-back {
+  border-color: var(--deposito-onyx);
+  color: var(--deposito-onyx);
+}
+
+.users-back:hover {
+  background: var(--deposito-fuchsia);
+}
+
+.users-card {
+  border-color: rgb(22 21 23 / 35%);
+  border-top-color: var(--deposito-fuchsia);
+  background: var(--deposito-section-background);
+}
+
+.users-card h2,
+.users-card > p,
+.users-section-heading p,
+.user-form label,
+.filter-field {
+  color: var(--deposito-onyx);
+}
+
+.users-page th {
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.users-page td {
+  background: var(--deposito-yellow-soft);
+  color: var(--deposito-onyx);
+}
+
+.users-button,
+.table-action {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.users-button:hover,
+.table-action:hover {
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.footer-contacto.deposito-footer {
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+.footer-contacto.deposito-footer :is(h2, p, li, span, address, a) {
+  color: var(--deposito-yellow);
+}
+
+.footer-contacto.deposito-footer i,
+.deposito-footer .mapa-description i {
+  color: var(--deposito-fuchsia);
+}
+
+.deposito-module-links a:hover {
+  color: var(--deposito-fuchsia);
+}
+
+.maintenance-whatsapp-button {
+  border: 2px solid var(--deposito-onyx);
+  background: var(--deposito-yellow);
+}
+
+#depositoWaButton {
+  border: 0;
+  background: var(--deposito-onyx);
+}
+
+.maintenance-whatsapp-overlay {
+  background: rgb(22 21 23 / 72%);
+}
+
+.maintenance-whatsapp-card {
+  border: 2px solid var(--deposito-fuchsia);
+  background: var(--deposito-onyx);
+}
+
+.maintenance-whatsapp-card h2 {
+  color: var(--deposito-yellow);
+}
+
+.maintenance-whatsapp-card a {
+  border: 1px solid var(--deposito-yellow);
+  background: var(--deposito-fuchsia);
+  color: var(--deposito-onyx);
+}
+
+.maintenance-whatsapp-card button {
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
