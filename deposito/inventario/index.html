@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Depósito | Control de Inventario</title>
+  <meta name="description" content="Consulta y gestión del inventario del módulo Depósito.">
+        <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
+        <link rel="stylesheet" href="../../css/styles.css">
+        <link rel="stylesheet" href="../../css/deposito.css">
+        <link rel="stylesheet" href="../../css/inventario.css?v=20261129-1">
+        <link rel="stylesheet" href="../../css/report-pagination.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../../js/deposito-api-config.js"></script>
+    <link rel="stylesheet" href="../../css/site-dialogs.css">
+    <script src="../../js/site-dialogs.js?v=20261126-4"></script>
+</head>
+    <body class="deposito-inventario-page">
+      <main class="deposito-main" id="inicio">
+        <section class="deposito-inventario" id="servicios" aria-labelledby="inventario-title">
+        <h2 id="inventario-title">Control de Inventario</h2>
+        <div class="inventario-reportes-actions">
+          <a class="inventario-reportes-button inventario-reportes-button--imprimir" href="../reporte-inventario/">Imprimir reporte</a>
+          <button id="inventario-add-button" class="inventario-reportes-button inventario-reportes-button--adicional" type="button" hidden>Agregar adicional</button>
+        </div>
+        <div class="inventario-context-controls">
+          <label for="inventario-deposito">Depósito</label>
+          <select id="inventario-deposito" aria-label="Seleccionar depósito"></select>
+          <label for="inventario-version">Versión</label>
+          <select id="inventario-version" aria-label="Seleccionar versión del inventario"></select>
+          <span id="inventario-write-status" role="status" aria-live="polite"></span>
+          <button id="inventario-write-toggle" type="button" hidden></button>
+        </div>
+        <input type="search" id="inventario-search" aria-label="Buscar en el inventario por código o producto" placeholder="Buscar por código o producto…">
+
+        <div id="inventario-table-wrap">
+          <table id="inventario-table" aria-label="Inventario de productos y cantidades">
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Producto</th>
+                <th scope="col">UM</th>
+                <th scope="col">Stock F9</th>
+                <th scope="col">Diferencia</th>
+                <th scope="col">Cantidad física</th>
+                <th scope="col">Ubicación</th>
+                <th scope="col">Observación</th>
+                <th scope="col" id="inventario-actions-header" hidden>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="inventario-body">
+              <!-- Filas dinámicas -->
+            </tbody>
+          </table>
+        </div>
+
+        <nav id="inventario-pagination" class="report-pagination" aria-label="Paginación del inventario">
+          <button id="inventario-prev" type="button" disabled>Anterior</button>
+          <span id="inventario-page-status" class="pagination-status" aria-live="polite">0/0</span>
+          <button id="inventario-next" type="button" disabled>Siguiente</button>
+        </nav>
+
+        <div id="inventario-modal" role="dialog" aria-modal="true" aria-labelledby="inventario-modal-title" aria-describedby="inventario-modal-info inventario-modal-help" aria-hidden="true">
+          <div id="inventario-modal-content">
+            <button type="button" id="inventario-modal-close" aria-label="Cerrar ventana de actualización">&times;</button>
+            <h3 id="inventario-modal-title">Actualizar dato</h3>
+            <p id="inventario-modal-info"></p>
+            <form id="inventario-modal-form">
+              <label id="inventario-modal-label" for="inventario-modal-input">Nuevo valor</label>
+              <input type="text" id="inventario-modal-input" required>
+              <p id="inventario-modal-help" class="inventario-modal-help" hidden>Ingrese un valor positivo para sumar o negativo para restar. Ejemplos: 5 suma 5; -1 resta 1.</p>
+              <div class="inventario-modal-actions">
+                <button type="button" id="inventario-modal-cancel">Cancelar</button>
+                <button type="submit" id="inventario-modal-save">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div id="inventario-add-modal" role="dialog" aria-modal="true" aria-labelledby="inventario-add-title" aria-hidden="true">
+          <div id="inventario-add-modal-content">
+            <button type="button" id="inventario-add-close" aria-label="Cerrar formulario de sobrante">&times;</button>
+            <h3 id="inventario-add-title">Agregar adicional</h3>
+            <p class="inventario-add-help">Registro para un producto físico que no figura en el listado. La diferencia conserva la fórmula actual: Stock F9 menos Cantidad Física.</p>
+            <form id="inventario-add-form">
+              <div class="inventario-add-grid">
+                <label for="inventario-add-code">Código provisional</label>
+                <input type="number" id="inventario-add-code" step="1" required>
+                <label for="inventario-add-product">Producto</label>
+                <input type="text" id="inventario-add-product" maxlength="255" required>
+                <label for="inventario-add-um">UM</label>
+                <input type="text" id="inventario-add-um" maxlength="20" value="Unid" required>
+                <label for="inventario-add-stock">Stock F9</label>
+                <input type="number" id="inventario-add-stock" value="0" readonly>
+                <label for="inventario-add-physical">Cantidad Física</label>
+                <input type="number" id="inventario-add-physical" min="0.01" step="0.01" required>
+                <label for="inventario-add-location">Ubicación (opcional)</label>
+                <input type="text" id="inventario-add-location" maxlength="100">
+                <label for="inventario-add-observation">Observación (opcional)</label>
+                <textarea id="inventario-add-observation" maxlength="5000" rows="3"></textarea>
+              </div>
+              <div id="inventario-add-status" role="alert" aria-live="polite"></div>
+              <div class="inventario-modal-actions">
+                <button type="button" id="inventario-add-cancel">Cancelar</button>
+                <button type="submit" id="inventario-add-save">Guardar adicional</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        </section>
+      </main>
+<script src="../js/deposito-inventario.js?v=20261130-1"></script>
+
+<script src="../../js/deposito-layout.js"></script>
+<script src="../js/deposito-auth.js"></script>
+</body>
+</html>

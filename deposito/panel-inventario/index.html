@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Avance del conteo y valorización de diferencias del inventario de Depósito.">
+  <meta name="theme-color" content="#161517">
+  <title>Panel de inventario | Depósito</title>
+  <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/deposito.css">
+  <link rel="stylesheet" href="../../css/deposito-panel-inventario.css">
+  <script src="../../js/deposito-api-config.js"></script>
+</head>
+<body class="deposito-dashboard-page">
+  <main class="deposito-main deposito-dashboard-main">
+    <section class="deposito-panel deposito-dashboard-panel" aria-labelledby="deposito-dashboard-title">
+      <header class="deposito-dashboard-intro">
+        <p class="deposito-eyebrow">RESUMEN OPERATIVO</p>
+        <h2 id="deposito-dashboard-title">Panel de inventario y conteo</h2>
+        <p>Avance del conteo y diferencias entre el stock del sistema y la cantidad física.</p>
+        <p class="deposito-dashboard-note">La valorización usa el precio de compra vigente en el catálogo de productos.</p>
+      </header>
+
+      <div class="deposito-dashboard-context">
+        <label for="panel-deposito">Depósito
+          <select id="panel-deposito">
+            <option value="">Cargando depósitos…</option>
+          </select>
+        </label>
+        <label for="panel-version">Versión de inventario
+          <select id="panel-version" disabled>
+            <option value="">Selecciona un depósito</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="deposito-dashboard-status" id="panel-status" role="status" aria-live="polite">
+        Cargando indicadores…
+      </p>
+
+      <section class="deposito-dashboard-kpis" aria-label="Indicadores del inventario">
+        <article class="deposito-dashboard-kpi deposito-dashboard-kpi--progress">
+          <span>Progreso del conteo</span>
+          <strong id="panel-progress">—</strong>
+          <div class="deposito-dashboard-progress" role="progressbar"
+            aria-label="Porcentaje de artículos contados" aria-valuemin="0"
+            aria-valuemax="100" aria-valuenow="0" id="panel-progress-track">
+            <span id="panel-progress-bar"></span>
+          </div>
+          <small id="panel-progress-count">Sin datos seleccionados.</small>
+        </article>
+        <article class="deposito-dashboard-kpi">
+          <span>Valor estimado faltante</span>
+          <strong id="panel-shortage-value">—</strong>
+          <small id="panel-shortage-count">—</small>
+        </article>
+        <article class="deposito-dashboard-kpi">
+          <span>Valor estimado sobrante</span>
+          <strong id="panel-surplus-value">—</strong>
+          <small id="panel-surplus-count">—</small>
+        </article>
+        <article class="deposito-dashboard-kpi">
+          <span>Diferencias sin costo</span>
+          <strong id="panel-unpriced-count">—</strong>
+          <small>Registros sin precio de compra asociado.</small>
+        </article>
+      </section>
+
+      <section class="deposito-dashboard-lists" aria-label="Mayores diferencias valorizadas">
+        <section class="deposito-dashboard-list" aria-labelledby="panel-shortages-title">
+          <header>
+            <h3 id="panel-shortages-title">Principales faltantes</h3>
+            <p>Ordenados por valor estimado.</p>
+          </header>
+          <div class="deposito-dashboard-items" id="panel-shortages-list"></div>
+        </section>
+        <section class="deposito-dashboard-list" aria-labelledby="panel-surpluses-title">
+          <header>
+            <h3 id="panel-surpluses-title">Principales sobrantes</h3>
+            <p>Ordenados por valor estimado.</p>
+          </header>
+          <div class="deposito-dashboard-items" id="panel-surpluses-list"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="../../js/deposito-layout.js"></script>
+  <script src="../js/deposito-auth.js"></script>
+  <script src="../js/deposito-panel-inventario.js"></script>
+</body>
+</html>

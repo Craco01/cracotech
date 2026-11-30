@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#161517">
+  <title>Depósito | Metalúrgica Vera S.A.E.</title>
+  <script src="../js/deposito-api-config.js"></script>
+  <link rel="stylesheet" href="../css/deposito.css">
+  <link rel="stylesheet" href="../css/deposito-panel-inventario.css">
+</head>
+<body>
+  <main class="deposito-main" id="inicio">
+    <section class="deposito-panel" id="secciones" aria-labelledby="deposito-titulo">
+      <p class="deposito-eyebrow">SISTEMA · 04</p>
+      <h2 id="deposito-titulo">Control de inventario</h2>
+      <p>Gestioná el inventario y los movimientos de materiales del depósito.</p>
+      <nav class="deposito-cards" aria-label="Acciones de inventario">
+        <a class="deposito-card" href="inventario/">
+          <span class="deposito-card-icon" aria-hidden="true"><i class="fa-solid fa-boxes-stacked"></i></span>
+          <span class="deposito-card-title">Control de inventario</span>
+          <span class="deposito-card-description">Consultar existencias, ubicaciones y cantidades físicas.</span>
+        </a>
+        <a class="deposito-card" href="reporte-inventario/">
+          <span class="deposito-card-icon" aria-hidden="true"><i class="fa-solid fa-print"></i></span>
+          <span class="deposito-card-title">Imprimir reporte</span>
+          <span class="deposito-card-description">Abrir el listado imprimible del inventario de Depósito.</span>
+        </a>
+        <a class="deposito-card" href="carga-xlsx/?tabla=deposito_inventario">
+          <span class="deposito-card-icon" aria-hidden="true"><i class="fa-solid fa-file-arrow-up"></i></span>
+          <span class="deposito-card-title">Cargar inventario</span>
+          <span class="deposito-card-description">Reemplazar el inventario desde un archivo Excel.</span>
+        </a>
+        <a class="deposito-card" href="administrar-depositos/" data-deposito-admin-home-link hidden>
+          <span class="deposito-card-icon" aria-hidden="true"><i class="fa-solid fa-warehouse"></i></span>
+          <span class="deposito-card-title">Administrar depósitos</span>
+          <span class="deposito-card-description">Crear depósitos y gestionar las versiones históricas.</span>
+        </a>
+      </nav>
+    </section>
+    <section class="deposito-panel" id="productos" aria-labelledby="deposito-productos-titulo">
+      <p class="deposito-eyebrow">CATÁLOGO · 01</p>
+      <h2 id="deposito-productos-titulo">Productos</h2>
+      <p>Consulta y carga el catálogo de productos independiente de Mantenimiento.</p>
+      <nav class="deposito-cards" aria-label="Acciones de productos">
+        <a class="deposito-card" href="productos/">
+          <span class="deposito-card-icon" aria-hidden="true"><i class="fa-solid fa-list"></i></span>
+          <span class="deposito-card-title">Consultar productos</span>
+          <span class="deposito-card-description">Buscar productos por código, descripción o unidad de medida.</span>
+        </a>
+        <a class="deposito-card" href="carga-productos/?tabla=deposito_productos">
+          <span class="deposito-card-icon" aria-hidden="true"><i class="fa-solid fa-file-excel"></i></span>
+          <span class="deposito-card-title">Cargar productos desde Excel</span>
+          <span class="deposito-card-description">Reemplazar el catálogo de productos desde una plantilla Excel.</span>
+        </a>
+      </nav>
+    </section>
+    <section class="deposito-panel deposito-dashboard-home" id="panel" aria-labelledby="deposito-panel-titulo">
+      <p class="deposito-eyebrow">RESUMEN OPERATIVO</p>
+      <h2 id="deposito-panel-titulo">Panel de inventario y conteo</h2>
+      <p>Avance del conteo y valorización estimada de faltantes y sobrantes.</p>
+      <div class="deposito-panel-preview">
+        <iframe id="depositoPanelFrame"
+          title="Vista previa del panel de inventario de Depósito"
+          src="panel-inventario/?embed=1"
+          loading="lazy"
+          width="600"
+          height="310"></iframe>
+      </div>
+      <div class="deposito-panel-action">
+        <a href="panel-inventario/">Abrir panel completo</a>
+      </div>
+    </section>
+  </main>
+  <script src="../js/deposito-layout.js"></script>
+  <script src="../js/deposito-panel-embed.js"></script>
+  <script src="js/deposito-auth.js"></script>
+</body>
+</html>

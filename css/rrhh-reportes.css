@@ -14,6 +14,7 @@ h1 { margin: .35rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
 h2 { margin: 0; font-size: 1.3rem; }
 .encabezado > p:last-child, .texto-secundario { color: #52636b; }
 .panel { max-width: 720px; margin: 0 auto; padding: 1.5rem; background: #fff; border: 1px solid #c3cfd4; border-radius: 8px; box-shadow: 0 8px 24px #1c2b3310; }
+#login-panel { border-top: 3px solid #0f5c6e; }
 #reportes-panel { max-width: 100%; }
 #login-form { display: grid; gap: 1rem; max-width: 420px; margin-top: 1rem; }
 label { display: grid; gap: .4rem; font-weight: 650; }

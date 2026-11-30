@@ -13,7 +13,7 @@
 .rrhh-site-header { position: relative; z-index: 5; }
 .rrhh-nav {
   display: flex;
-  min-height: 54px;
+  min-height: 48px;
   align-items: stretch;
   gap: 18px;
   padding: 0 clamp(14px, 4vw, 44px);
@@ -49,7 +49,7 @@
 .rrhh-layout.visor-pdf .rrhh-site-header { display: none; }
 .rrhh-layout.visor-pdf main { height: calc(100vh - 4rem); }
 @media (max-width: 700px) {
-  .rrhh-nav { min-height: 52px; flex-wrap: wrap; gap: 0; }
+  .rrhh-nav { min-height: 48px; flex-wrap: wrap; gap: 0; }
   .rrhh-nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .rrhh-nav-links { display: none; width: calc(100% + 28px); flex-direction: column; order: 3; margin: 0 -14px; padding: 4px 14px 10px; }
   .rrhh-nav-links.is-open { display: flex; }

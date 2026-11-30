@@ -8,6 +8,7 @@ const HOST = process.env.FRONT_HOST || '127.0.0.1';
 const PORT = Number(process.env.FRONT_PORT || 5500);
 const API_TARGET = (process.env.API_TARGET || 'https://api.cracotech.com').replace(/\/+$/, '');
 const PROD_ORIGIN = process.env.PROD_ORIGIN || 'https://cracotech.com';
+const DEPOSITO_READ_ONLY = new URL(API_TARGET).hostname === 'api.cracotech.com';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -66,6 +67,12 @@ http.createServer((req, res) => {
       data = Buffer.from(data.toString('utf8').replace(/const API_BASE_URL = [^;]+;/, "const API_BASE_URL = window.location.origin;"));
     } else if (rel.endsWith('/js/herramientas-api-config.js')) {
       data = Buffer.from("window.HERRAMIENTAS_API_BASE_URL = window.location.origin + '/api/herramientas';\n" + data.toString('utf8'));
+    } else if (rel.endsWith('/js/deposito-api-config.js')) {
+      data = Buffer.from(
+        "window.DEPOSITO_API_BASE_URL = window.location.origin + '/api/deposito';\n" +
+        `window.DEPOSITO_READ_ONLY = ${DEPOSITO_READ_ONLY};\n` +
+        data.toString('utf8')
+      );
     }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);

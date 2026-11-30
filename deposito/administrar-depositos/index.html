@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrar depósitos | Depósito</title>
+  <meta name="description" content="Administración de depósitos y versiones del inventario.">
+  <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../../css/deposito.css">
+  <link rel="stylesheet" href="../../css/usuarios.css">
+  <link rel="stylesheet" href="../../css/site-dialogs.css">
+  <script src="../../js/deposito-api-config.js"></script>
+  <script src="../../js/site-dialogs.js"></script>
+</head>
+<body>
+  <main class="users-page">
+    <header class="users-heading">
+      <div>
+        <p class="users-eyebrow">ADMINISTRACIÓN DE DEPÓSITO</p>
+        <h1>Depósitos y versiones</h1>
+        <p>Crea depósitos y administra las versiones históricas de sus inventarios.</p>
+      </div>
+      <a class="users-back" href="../">Volver a Depósito</a>
+    </header>
+
+    <section class="users-card" id="adminGate" aria-live="polite">
+      <h2>Acceso exclusivo para administradores</h2>
+      <p id="adminGateMessage">Verificando permisos...</p>
+      <button class="users-button" id="loginAdmin" type="button" hidden>Iniciar sesión como administrador</button>
+    </section>
+
+    <div id="adminContent" hidden>
+      <p class="users-notice" id="adminNotice" role="status" aria-live="polite" hidden></p>
+
+      <section class="users-card">
+        <div class="users-section-heading">
+          <div>
+            <h2>Crear depósito</h2>
+            <p>El depósito aparecerá en el selector de destino de las cargas de inventario.</p>
+          </div>
+        </div>
+        <form id="depositoForm" class="user-form">
+          <label>Nombre del depósito
+            <input name="nombre" maxlength="100" autocomplete="off" required>
+          </label>
+          <div class="user-form-actions">
+            <button class="users-button" id="createDeposito" type="submit">Crear depósito</button>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="depositosTitle">
+        <div class="users-section-heading">
+          <div>
+            <h2 id="depositosTitle">Depósitos registrados</h2>
+            <p id="depositosCount">Cargando depósitos...</p>
+          </div>
+        </div>
+        <div id="depositosList"></div>
+      </section>
+    </div>
+  </main>
+  <script src="../../js/deposito-layout.js"></script>
+  <script src="../js/deposito-auth.js"></script>
+  <script src="../js/deposito-depositos-admin.js"></script>
+</body>
+</html>

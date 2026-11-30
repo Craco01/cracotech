@@ -33,6 +33,36 @@ const CONFIG = {
         { ...txt("Ubicacion", 100), header: "Ubicación" }
       ]
     },
+    deposito_inventario: {
+      nombre: "inventario de Depósito",
+      versioned: true,
+      insertUrl: "/api/deposito/inventario/bulk",
+      truncateUrl: "/api/deposito/inventario/truncate",
+      createLoadUrl: "/api/deposito/inventario/cargas",
+      truncate: true,
+      masterKeyRequired: false,
+      columnas: [
+        { name: "Codigo", type: "text", max: 50, required: true, clave: true },
+        { ...txt("Producto", 255), header: "Descripción de Producto" }, txt("UM", 20),
+        dec("Unidades", 18, 2), { ...dec("StockF9", 18, 2), header: "Stock F9" },
+        { ...dec("CantidadFisica", 18, 2), header: "Cantidad Física" },
+        { ...txt("Ubicacion", 100), header: "Ubicación" }
+      ]
+    },
+    deposito_productos: {
+      nombre: "productos de Depósito",
+      insertUrl: "/api/deposito/productos/bulk",
+      truncateUrl: "/api/deposito/productos/truncate",
+      truncate: true,
+      masterKeyRequired: false,
+      columnas: [
+        { name: "codigo", type: "int", min: -2147483648, max: 2147483647, strictInteger: true, required: true, clave: true },
+        txt("descripcion", 255, true),
+        txt("unidad_medida", 20, true),
+        dec("precio_compra", 20, 2, true),
+        { ...fec("fecha_adquisicion", false), defecto: "2009-03-06" }
+      ]
+    },
     productos: {
       nombre: "productos",
       insertUrl: "/api/productos/bulk",
@@ -53,11 +83,21 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const p2 = n => String(n).padStart(2, "0");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const state = { rows: [], malas: 0, faltan: [], data: null };
+const state = { rows: [], malas: 0, faltan: [], data: null, fileName: "" };
 const destinoId = new URLSearchParams(window.location.search).get("tabla");
 const destino = Object.prototype.hasOwnProperty.call(CONFIG.tablas, destinoId) ? CONFIG.tablas[destinoId] : null;
 const tabla = () => destino;
-const adminRequired = Boolean(destino?.truncate && localStorage.getItem('role') !== 'administrador');
+const depositoCarga = ['deposito_inventario', 'deposito_productos'].includes(destinoId);
+const currentRole = depositoCarga
+  ? sessionStorage.getItem('deposito_rol')
+  : localStorage.getItem('role');
+const depositoPreviewOnly = depositoCarga && window.DEPOSITO_PREVIEW_ONLY === true;
+const adminRequired = Boolean(destino?.truncate && currentRole !== 'administrador' && !depositoPreviewOnly);
+
+if (depositoPreviewOnly) {
+  document.querySelector('.sub').textContent =
+    'Vista previa local: puedes revisar la pantalla, pero no se enviarán cambios a Depósito.';
+}
 
 if (adminRequired) {
   $("destino").textContent = `La carga completa de ${destino.nombre} no está habilitada para esta cuenta.`;
@@ -68,6 +108,10 @@ if (adminRequired) {
   $("destino").textContent = "Mantenimientos preventivos. Agrega filas sin borrar los datos existentes.";
 } else if (destinoId === "inventario" && destino) {
   $("destino").textContent = "Inventario. Vacía la tabla antes de volver a cargarla completa.";
+} else if (destinoId === "deposito_inventario" && destino) {
+  $("destino").textContent = "Inventario de Depósito. Cada carga crea una nueva versión; la versión anterior se conserva en el historial.";
+} else if (destinoId === "deposito_productos" && destino) {
+  $("destino").textContent = "Productos de Depósito. Vacía únicamente el catálogo de Depósito antes de volver a cargarlo completo.";
 } else if (destinoId === "productos" && destino) {
   $("destino").textContent = "Productos. Reemplaza la tabla completa; fecha_adquisicion usa 2009-03-06 si queda vacía.";
 } else {
@@ -76,9 +120,23 @@ if (adminRequired) {
   $("file-section").hidden = true;
 }
 
-if (destino?.truncate) {
+if (destino?.truncate && !destino.versioned) {
   $("masterKeyTitle").textContent = `Reemplazar ${destino.nombre}`;
   $("masterKeyDescription").textContent = `Se vaciará ${destino.nombre} antes de cargar el archivo.`;
+}
+
+const depositoSelectorWrap = $("deposito-selector-wrap");
+const depositoSelector = $("deposito-selector");
+const depositoSelectorStatus = $("deposito-selector-status");
+let depositosCarga = [];
+if (destinoId === "deposito_inventario" && destino && !adminRequired) {
+  depositoSelectorWrap.hidden = false;
+  if (depositoPreviewOnly) {
+    depositoSelector.add(new Option('Depósito Central (vista previa)', '1'));
+    depositoSelector.disabled = true;
+  } else {
+    cargarDestinosInventarioDeposito();
+  }
 }
 
 $("campos-detalle").hidden = !destino || adminRequired;
@@ -97,6 +155,8 @@ if (destino && !adminRequired) {
 
 document.getElementById("volver").addEventListener("click", () => {
   if (window.history.length > 1) window.history.back();
+  else if (destinoId === "deposito_inventario") window.location.href = "../inventario/";
+  else if (destinoId === "deposito_productos") window.location.href = "../productos/";
   else window.location.href = "../reportes/?vista=codigos";
 });
 
@@ -109,6 +169,7 @@ drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) l
 $("skip").addEventListener("change", actualizar);
 
 async function leer(f) {
+  state.fileName = f.name;
   $("fname").textContent = f.name + " (leyendo...)";
   await new Promise(r => setTimeout(r, 30));
   try {
@@ -208,7 +269,9 @@ function procesar(data) {
     `<div><b>${ajust}</b><span>decimales ajustados en campos enteros</span></div>`;
 
   let m = `<p>Destino: <b>${esc(T.nombre)}</b></p>`;
-  if (T.truncate) m += `<p class="warn">Al cargar se vaciará la tabla ${esc(T.nombre)} antes de insertar.</p>`;
+  if (T.versioned) m += `<p class="warn">Se creará una versión nueva sin borrar las anteriores; al finalizar quedará activa para consulta y edición.</p>`;
+  else if (T.truncate) m += `<p class="warn">Al cargar se vaciará la tabla ${esc(T.nombre)} antes de insertar.</p>`;
+  if (depositoPreviewOnly) m += '<p class="warn">Vista previa local: el envío está deshabilitado y no se modificarán datos.</p>';
   if (faltan.length) m += `<p class="bad">El archivo no coincide con la plantilla. Faltan las columnas: ${esc(faltan.join(", "))}.<br>
     Encabezados esperados: ${esc(cols.map(c => c.header || c.name).join(", "))}.</p>`;
   if (sobran.length) m += `<p class="warn">Se ignoran columnas que no están en la plantilla: ${esc(sobran.join(", "))}.</p>`;
@@ -222,7 +285,12 @@ function procesar(data) {
 }
 
 function actualizar() {
-  $("go").disabled = !!state.faltan.length || !state.rows.length || (state.malas > 0 && !$("skip").checked);
+  const depositoDestino = depositosCarga.find(item => String(item.id) === depositoSelector.value);
+  const depositoBloqueado = Boolean(destino?.versioned && depositoDestino &&
+    depositoDestino.permite_escritura !== true && Number(depositoDestino.permite_escritura) !== 1);
+  $("go").disabled = depositoPreviewOnly || !!state.faltan.length || !state.rows.length ||
+    (state.malas > 0 && !$("skip").checked) ||
+    (destino?.versioned && (!depositoSelector.value || depositoBloqueado));
 }
 
 /* --- Envío a la API --- */
@@ -234,8 +302,52 @@ async function api(path, body, masterKey) {
     headers,
     body: JSON.stringify(body || {})
   });
-  if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
 }
+
+async function cargarDestinosInventarioDeposito() {
+  depositoSelector.disabled = true;
+  depositoSelectorStatus.textContent = 'Cargando depósitos…';
+  try {
+    const response = await API_FETCH('/api/deposito/depositos', { cache: 'no-store' });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+    if (!Array.isArray(data)) throw new Error('La respuesta de depósitos no tiene el formato esperado.');
+    depositoSelector.replaceChildren();
+    depositosCarga = data;
+    data.forEach(deposito => depositoSelector.add(new Option(
+      `${deposito.nombre}${deposito.permite_escritura === true || Number(deposito.permite_escritura) === 1 ? '' : ' (bloqueado)'}`,
+      String(deposito.id)
+    )));
+    if (!data.length) {
+      depositoSelector.add(new Option('No hay depósitos', ''));
+      depositoSelectorStatus.textContent = 'No hay depósitos habilitados.';
+    } else {
+      depositoSelectorStatus.textContent = 'La carga reemplazará la versión activa, pero conservará su historial.';
+      depositoSelector.disabled = false;
+      actualizarEstadoDestinoCarga();
+    }
+    actualizar();
+  } catch (error) {
+    depositoSelectorStatus.textContent = error.message || 'No se pudieron cargar los depósitos.';
+    console.error('Error cargando depósitos para importación:', error);
+    actualizar();
+  }
+}
+
+function actualizarEstadoDestinoCarga() {
+  const deposito = depositosCarga.find(item => String(item.id) === depositoSelector.value);
+  if (deposito && deposito.permite_escritura !== true && Number(deposito.permite_escritura) !== 1) {
+    depositoSelectorStatus.textContent = 'Este depósito está bloqueado para escritura. Habilítalo desde el inventario antes de cargar.';
+  } else if (deposito) {
+    depositoSelectorStatus.textContent = 'La carga reemplazará la versión activa, pero conservará su historial.';
+  }
+  actualizar();
+}
+
+depositoSelector?.addEventListener('change', actualizarEstadoDestinoCarga);
 
 function pedirClaveMaestra() {
   return new Promise(resolve => {
@@ -274,31 +386,73 @@ function pedirClaveMaestra() {
 const log = t => { const l = $("log"); l.textContent += t + "\n"; l.scrollTop = l.scrollHeight; };
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
-async function enviar(T, lote) {
+async function enviar(T, lote, cargaId = null) {
   for (let t = 1; ; t++) {
-    try { return await api(T.insertUrl, CONFIG.armarBody(lote)); }
+    const body = CONFIG.armarBody(lote);
+    if (cargaId) body.cargaId = cargaId;
+    if (T.versioned) body.depositoId = Number(depositoSelector.value);
+    try { return await api(T.insertUrl, body); }
     catch (e) { if (t >= 3) throw e; log(`Reintentando lote (${t}/2)...`); await espera(1000 * t); }
   }
 }
 
 $("go").addEventListener("click", async () => {
   const T = tabla(), rows = state.rows;
-  if (T.truncate && !await window.siteDialog.confirm(`Se vaciará la tabla ${T.nombre} y se cargarán ${rows.length} filas. ¿Continuar?`)) return;
-  const masterKey = T.truncate ? await pedirClaveMaestra() : null;
-  if (T.truncate && !masterKey) return;
+  if (T.versioned && !depositoSelector.value) {
+    depositoSelectorStatus.textContent = 'Selecciona el depósito donde se guardará esta versión.';
+    return;
+  }
+  if (T.versioned &&
+      !await window.siteDialog.confirm(`Se creará una versión nueva de ${T.nombre} con ${rows.length} filas. La versión actual se conservará en historial. ¿Continuar?`)) return;
+  if (!T.versioned && T.truncate &&
+      !await window.siteDialog.confirm(`Se vaciará la tabla ${T.nombre} y se cargarán ${rows.length} filas. ¿Continuar?`)) return;
+  const masterKeyRequired = T.truncate && !T.versioned && T.masterKeyRequired !== false;
+  const masterKey = masterKeyRequired ? await pedirClaveMaestra() : null;
+  if (masterKeyRequired && !masterKey) return;
   $("go").disabled = true; $("prog").hidden = false; $("log").textContent = ""; $("bar").value = 0;
   let hechas = 0;
+  let cargaId = null;
   try {
-    if (T.truncate) { log("Vaciando tabla..."); await api(T.truncateUrl, {}, masterKey); log("Tabla vaciada."); }
+    if (T.versioned) {
+      log('Iniciando nueva versión…');
+      const inicio = await api(T.createLoadUrl, {
+        depositoId: Number(depositoSelector.value),
+        filasEsperadas: rows.length,
+        nombreArchivo: state.fileName || 'Carga de Excel'
+      });
+      cargaId = inicio.cargaId;
+      if (!Number.isSafeInteger(Number(cargaId)) || Number(cargaId) < 1) {
+        throw new Error('La API no devolvió un identificador de carga válido.');
+      }
+      log(`Versión ${cargaId} creada. Insertando filas…`);
+    } else if (T.truncate) {
+      log("Vaciando tabla...");
+      await api(T.truncateUrl, {}, masterKey);
+      log("Tabla vaciada.");
+    }
     for (let i = 0; i < rows.length; i += CONFIG.batchSize) {
       const lote = rows.slice(i, i + CONFIG.batchSize);
-      await enviar(T, lote);
+      await enviar(T, lote, cargaId);
       hechas += lote.length;
       $("bar").value = hechas / rows.length * 100;
       $("pct").textContent = `${hechas} de ${rows.length} filas`;
     }
+    if (T.versioned) {
+      await api(`/api/deposito/inventario/cargas/${encodeURIComponent(cargaId)}/activar`, {});
+      log(`Versión ${cargaId} activada.`);
+    }
     log(`Carga terminada: ${hechas} filas insertadas.`);
   } catch (e) {
+    if (T.versioned && cargaId) {
+      try {
+        await api(`/api/deposito/inventario/cargas/${encodeURIComponent(cargaId)}/fallar`, {
+          detalle: e.message
+        });
+        log(`La versión ${cargaId} quedó marcada como fallida; la versión activa anterior se conserva.`);
+      } catch (failError) {
+        log(`No se pudo registrar el estado fallido de la versión: ${failError.message}`);
+      }
+    }
     log(`ERROR: ${e.message}\nSe insertaron ${hechas} filas antes de fallar.`);
     $("go").disabled = false;
   }
