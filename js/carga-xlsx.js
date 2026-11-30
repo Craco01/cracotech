@@ -37,10 +37,7 @@ const CONFIG = {
       nombre: "inventario de Depósito",
       versioned: true,
       insertUrl: "/api/deposito/inventario/bulk",
-      truncateUrl: "/api/deposito/inventario/truncate",
       createLoadUrl: "/api/deposito/inventario/cargas",
-      truncate: true,
-      masterKeyRequired: false,
       columnas: [
         { name: "Codigo", type: "text", max: 50, required: true, clave: true },
         { ...txt("Producto", 255), header: "Descripción de Producto" }, txt("UM", 20),
@@ -92,15 +89,24 @@ const currentRole = depositoCarga
   ? sessionStorage.getItem('deposito_rol')
   : localStorage.getItem('role');
 const depositoPreviewOnly = depositoCarga && window.DEPOSITO_PREVIEW_ONLY === true;
-const adminRequired = Boolean(destino?.truncate && currentRole !== 'administrador' && !depositoPreviewOnly);
+const rolesPermitidos = destino?.versioned
+  ? ['auditor', 'administrador']
+  : ['administrador'];
+const roleNotAllowed = Boolean(
+  (destino?.versioned || destino?.truncate) &&
+  !rolesPermitidos.includes(currentRole) &&
+  !depositoPreviewOnly
+);
 
 if (depositoPreviewOnly) {
   document.querySelector('.sub').textContent =
     'Vista previa local: puedes revisar la pantalla, pero no se enviarán cambios a Depósito.';
 }
 
-if (adminRequired) {
-  $("destino").textContent = `La carga completa de ${destino.nombre} no está habilitada para esta cuenta.`;
+if (roleNotAllowed) {
+  $("destino").textContent = destino?.versioned
+    ? "La carga de inventario solo está habilitada para auditor y administrador."
+    : `La carga completa de ${destino.nombre} no está habilitada para esta cuenta.`;
   $("destino").className = "bad";
   $("file-section").hidden = true;
   $("res").hidden = true;
@@ -129,7 +135,7 @@ const depositoSelectorWrap = $("deposito-selector-wrap");
 const depositoSelector = $("deposito-selector");
 const depositoSelectorStatus = $("deposito-selector-status");
 let depositosCarga = [];
-if (destinoId === "deposito_inventario" && destino && !adminRequired) {
+if (destinoId === "deposito_inventario" && destino && !roleNotAllowed) {
   depositoSelectorWrap.hidden = false;
   if (depositoPreviewOnly) {
     depositoSelector.add(new Option('Depósito Central (vista previa)', '1'));
@@ -139,8 +145,8 @@ if (destinoId === "deposito_inventario" && destino && !adminRequired) {
   }
 }
 
-$("campos-detalle").hidden = !destino || adminRequired;
-if (destino && !adminRequired) {
+$("campos-detalle").hidden = !destino || roleNotAllowed;
+if (destino && !roleNotAllowed) {
   const lista = document.createElement("ul");
   destino.columnas.forEach(c => {
     const item = document.createElement("li");
@@ -155,7 +161,7 @@ if (destino && !adminRequired) {
 
 document.getElementById("volver").addEventListener("click", () => {
   if (window.history.length > 1) window.history.back();
-  else if (destinoId === "deposito_inventario") window.location.href = "../inventario/";
+  else if (destinoId === "deposito_inventario") window.location.href = "../administrar-depositos/";
   else if (destinoId === "deposito_productos") window.location.href = "../productos/";
   else window.location.href = "../reportes/?vista=codigos";
 });
@@ -325,7 +331,7 @@ async function cargarDestinosInventarioDeposito() {
       depositoSelector.add(new Option('No hay depósitos', ''));
       depositoSelectorStatus.textContent = 'No hay depósitos habilitados.';
     } else {
-      depositoSelectorStatus.textContent = 'La carga reemplazará la versión activa, pero conservará su historial.';
+      depositoSelectorStatus.textContent = 'Se creará una nueva versión; la actual pasará al historial.';
       depositoSelector.disabled = false;
       actualizarEstadoDestinoCarga();
     }
@@ -342,7 +348,7 @@ function actualizarEstadoDestinoCarga() {
   if (deposito && deposito.permite_escritura !== true && Number(deposito.permite_escritura) !== 1) {
     depositoSelectorStatus.textContent = 'Este depósito está bloqueado para escritura. Habilítalo desde el inventario antes de cargar.';
   } else if (deposito) {
-    depositoSelectorStatus.textContent = 'La carga reemplazará la versión activa, pero conservará su historial.';
+    depositoSelectorStatus.textContent = 'Se creará una nueva versión; la actual pasará al historial.';
   }
   actualizar();
 }

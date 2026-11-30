@@ -8,7 +8,7 @@
   const USERNAME_KEY = 'deposito_usuario_recordado';
   const scriptUrl = document.currentScript?.src;
   const depositoRoot = scriptUrl
-    ? new URL('../', scriptUrl).pathname
+    ? new URL('../deposito/', scriptUrl).pathname
     : '/deposito/';
   const currentPath = location.pathname.replace(/\/+$/, '') || '/';
   const route = currentPath.startsWith(depositoRoot)
@@ -18,7 +18,8 @@
     'inventario', 'reporte-inventario', 'productos', 'carga-xlsx',
     'carga-productos', 'panel-inventario', 'usuarios', 'administrar-depositos'
   ]);
-  const adminRoutes = new Set(['carga-xlsx', 'carga-productos', 'usuarios', 'administrar-depositos']);
+  const adminRoutes = new Set(['carga-productos', 'usuarios']);
+  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx']);
   const previewOnly = window.DEPOSITO_PREVIEW_ONLY === true;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1';
   const authContainer = document.getElementById('depositoNavAuth');
@@ -30,6 +31,16 @@
   const passwordModal = document.getElementById('depositoPasswordModal');
   const passwordForm = document.getElementById('depositoPasswordForm');
   const passwordMessage = document.getElementById('depositoPasswordMessage');
+
+  const canManageDepositos = role => ['auditor', 'administrador'].includes(role);
+  const hasRouteAccess = role => {
+    if (adminRoutes.has(route)) return role === 'administrador';
+    if (adminOrAuditorRoutes.has(route)) return canManageDepositos(role);
+    return true;
+  };
+  const routeAccessMessage = () => adminOrAuditorRoutes.has(route)
+    ? 'Esta página requiere una cuenta de auditor o administrador de Depósito.'
+    : 'Esta página requiere una cuenta de administrador de Depósito.';
 
   const isLoggedIn = () => Boolean(sessionStorage.getItem(TOKEN_KEY));
   const currentTarget = () => `${location.pathname}${location.search}${location.hash}`;
@@ -49,7 +60,7 @@
     navLinks.querySelectorAll('[data-deposito-admin-link]').forEach(link => link.remove());
     const role = sessionStorage.getItem(ROLE_KEY);
     const manageDepositosLink = document.querySelector('[data-deposito-admin-home-link]');
-    if (manageDepositosLink) manageDepositosLink.hidden = role !== 'administrador';
+    if (manageDepositosLink) manageDepositosLink.hidden = !canManageDepositos(role);
     if (role === 'administrador') {
       const link = document.createElement('a');
       link.href = `${depositoRoot}usuarios/`;
@@ -162,8 +173,8 @@
           password: document.getElementById('depositoLoginPassword').value
         })
       }));
-      if (adminRoutes.has(route) && result.rol !== 'administrador') {
-        throw new Error('Esta página requiere una cuenta de administrador de Depósito.');
+      if (!hasRouteAccess(result.rol)) {
+        throw new Error(routeAccessMessage());
       }
 
       sessionStorage.setItem(TOKEN_KEY, result.token);
@@ -278,11 +289,11 @@
         sessionStorage.setItem(ACCOUNT_USERNAME_KEY, session.username);
         sessionStorage.setItem(ROLE_KEY, session.rol);
         renderAuth();
-        if (adminRoutes.has(route) && session.rol !== 'administrador') {
+        if (!hasRouteAccess(session.rol)) {
           document.querySelector('main')?.setAttribute('hidden', '');
           const notice = document.createElement('main');
           notice.className = 'deposito-access-denied';
-          notice.innerHTML = '<h2>Acceso restringido</h2><p>Esta sección requiere una cuenta de administrador de Depósito.</p><a href="' + depositoRoot + '">Volver a Depósito</a>';
+          notice.innerHTML = `<h2>Acceso restringido</h2><p>${routeAccessMessage()}</p><a href="${depositoRoot}">Volver a Depósito</a>`;
           document.body.insertBefore(notice, document.querySelector('.deposito-footer'));
         }
       })
