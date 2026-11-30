@@ -2,16 +2,10 @@
 
 (() => {
   const TOKEN_KEY = 'deposito_token';
-  const NAME_KEY = 'deposito_nombre';
+  const ACCOUNT_USERNAME_KEY = 'deposito_username';
   const ROLE_KEY = 'deposito_rol';
   const REDIRECT_KEY = 'deposito_post_login_redirect';
   const USERNAME_KEY = 'deposito_usuario_recordado';
-  const roles = {
-    observador: 'Observador',
-    contador: 'Contador',
-    auditor: 'Auditor',
-    administrador: 'Administrador'
-  };
   const scriptUrl = document.currentScript?.src;
   const depositoRoot = scriptUrl
     ? new URL('../', scriptUrl).pathname
@@ -26,6 +20,7 @@
   ]);
   const adminRoutes = new Set(['carga-xlsx', 'carga-productos', 'usuarios', 'administrar-depositos']);
   const previewOnly = window.DEPOSITO_PREVIEW_ONLY === true;
+  const embedMode = new URLSearchParams(location.search).get('embed') === '1';
   const authContainer = document.getElementById('depositoNavAuth');
   const navLinks = document.getElementById('depositoNavLinks');
   const loginModal = document.getElementById('depositoLoginModal');
@@ -70,14 +65,14 @@
       return;
     }
 
-    const username = sessionStorage.getItem(NAME_KEY) || 'Mi cuenta';
-    const roleLabel = roles[role] || 'Usuario';
+    const username = sessionStorage.getItem(ACCOUNT_USERNAME_KEY) || 'Mi cuenta';
     authContainer.innerHTML = `
       <div class="deposito-user-menu">
         <button class="deposito-user-toggle" id="depositoAccountToggle" type="button"
           aria-haspopup="true" aria-controls="depositoAccountMenu" aria-expanded="false">
+          <span class="deposito-user-icon" aria-hidden="true">●</span>
           <span class="deposito-user-name"></span>
-          <span class="deposito-user-role"></span>
+          <span class="deposito-user-caret" aria-hidden="true"></span>
         </button>
         <div class="deposito-account-menu" id="depositoAccountMenu">
           <button class="deposito-account-action" id="depositoChangePassword" type="button">Cambiar contraseña</button>
@@ -85,10 +80,9 @@
         </div>
       </div>`;
     authContainer.querySelector('.deposito-user-name').textContent = username;
-    authContainer.querySelector('.deposito-user-role').textContent = roleLabel;
     const toggle = authContainer.querySelector('#depositoAccountToggle');
     const menu = authContainer.querySelector('#depositoAccountMenu');
-    toggle.setAttribute('aria-label', `Cuenta de ${username}, ${roleLabel}`);
+    toggle.setAttribute('aria-label', `Cuenta de ${username}`);
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
@@ -113,6 +107,7 @@
   }
 
   function openLogin() {
+    if (embedMode) return;
     setModal(loginModal, true);
     document.getElementById('depositoLoginUsername').focus({ preventScroll: true });
   }
@@ -172,7 +167,8 @@
       }
 
       sessionStorage.setItem(TOKEN_KEY, result.token);
-      sessionStorage.setItem(NAME_KEY, result.nombre);
+      sessionStorage.setItem(ACCOUNT_USERNAME_KEY, result.username || username);
+      sessionStorage.removeItem('deposito_nombre');
       sessionStorage.setItem(ROLE_KEY, result.rol);
       document.dispatchEvent(new Event('deposito:auth-change'));
       const redirect = safeRedirect(sessionStorage.getItem(REDIRECT_KEY));
@@ -228,7 +224,7 @@
       authContainer.querySelector('#depositoAccountToggle')?.setAttribute('aria-expanded', 'false');
     }
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || previewOnly || isLoggedIn()) return;
+    if (!link || previewOnly || embedMode || isLoggedIn()) return;
     const target = safeRedirect(link.href);
     if (!target || !restrictedRoutes.has(new URL(target, location.href).pathname.slice(depositoRoot.length).split('/')[0])) return;
     event.preventDefault();
@@ -237,7 +233,7 @@
   }, true);
 
   document.addEventListener('deposito:session-expirada', () => {
-    if (!previewOnly && restrictedRoutes.has(route)) {
+    if (!previewOnly && !embedMode && restrictedRoutes.has(route)) {
       sessionStorage.setItem(REDIRECT_KEY, currentTarget());
       openLogin();
     }
@@ -279,7 +275,7 @@
     API_FETCH('/auth/session')
       .then(responseData)
       .then(session => {
-        sessionStorage.setItem(NAME_KEY, session.nombre);
+        sessionStorage.setItem(ACCOUNT_USERNAME_KEY, session.username);
         sessionStorage.setItem(ROLE_KEY, session.rol);
         renderAuth();
         if (adminRoutes.has(route) && session.rol !== 'administrador') {
@@ -298,11 +294,11 @@
           openLogin();
         }
       });
-  } else if (!previewOnly && restrictedRoutes.has(route)) {
+  } else if (!previewOnly && !embedMode && restrictedRoutes.has(route)) {
     sessionStorage.setItem(REDIRECT_KEY, currentTarget());
     openLogin();
   }
 
   const loginRequested = new URLSearchParams(location.search).has('login');
-  if (loginRequested && !isLoggedIn()) openLogin();
+  if (loginRequested && !isLoggedIn() && !embedMode) openLogin();
 })();

@@ -109,12 +109,39 @@ body {
 .deposito-user-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
+  max-width: min(36vw, 240px);
+  text-transform: uppercase;
 }
 
-.deposito-user-role {
-  color: #d1d5db;
-  font-size: .75rem;
+.deposito-user-icon {
+  flex-shrink: 0;
+  font-size: .8rem;
+}
+
+.deposito-user-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.6vw, 15px);
+}
+
+.deposito-user-caret {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: -3px 2px 0 0;
+  transition: transform .2s ease;
+}
+
+.deposito-user-toggle[aria-expanded="true"] .deposito-user-caret {
+  transform: rotate(225deg);
+  margin-top: 3px;
 }
 
 .deposito-account-menu {

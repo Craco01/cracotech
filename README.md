@@ -81,7 +81,9 @@ Desde este directorio, inicia el servidor estático local:
 node .\server.js
 ```
 
-Ejecuta `node .\server.js` desde este directorio y abre `http://127.0.0.1:5500/mantenimiento/` o `http://127.0.0.1:5500/herramientas/`. El servidor sirve los archivos estáticos y reenvía las solicitudes `/api/*` a producción (`https://api.cracotech.com`) por defecto. Para apuntar temporalmente al backend de desarrollo, define `API_TARGET=http://127.0.0.1:3000` y `PROD_ORIGIN=http://127.0.0.1:5500`. Tras cambiar cualquiera de los valores, reinicia `node .\server.js`. No copies credenciales ni archivos `.env` de otros entornos.
+Ejecuta `node .\server.js` desde este directorio y abre `http://127.0.0.1:5500/mantenimiento/`, `http://127.0.0.1:5500/herramientas/` o `http://127.0.0.1:5500/deposito/`. El servidor sirve los archivos estáticos y reenvía las solicitudes `/api/*` a producción (`https://api.cracotech.com`) por defecto. Para apuntar temporalmente al backend de desarrollo, define `API_TARGET=http://127.0.0.1:3000` y `PROD_ORIGIN=http://127.0.0.1:5500`. Tras cambiar cualquiera de los valores, reinicia `node .\server.js`. No copies credenciales ni archivos `.env` de otros entornos.
+
+En Depósito, el proxy local permite consultar las tablas al iniciar sesión. Cuando apunta a producción, permite editar, agregar y eliminar registros de inventario solo según los roles y el control de escritura validados por el backend; las demás escrituras siguen bloqueadas. Al apuntar `API_TARGET` al backend local de desarrollo, se habilitan las operaciones según los permisos del usuario.
 
 Si ejecutas el `server.js` de la raíz del proyecto, abre `http://127.0.0.1:5600/`; ese servidor también reenvía ambas APIs a producción. Tras cambiar cualquiera de los servidores, reinícialo para que tome la nueva configuración.
 

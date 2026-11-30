@@ -149,33 +149,45 @@
 
 .deposito-dashboard-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  grid-template-areas:
+    "title value"
+    "detail value";
   align-items: center;
-  gap: 8px 14px;
-  padding: 11px 12px;
+  gap: 4px 12px;
+  padding: 9px 11px;
   border-radius: 6px;
   background: var(--deposito-onyx);
   color: var(--deposito-yellow);
 }
 
 .deposito-dashboard-item-title {
-  overflow: hidden;
+  display: block;
+  grid-area: title;
+  min-width: 0;
+  font-size: .95rem;
   font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .deposito-dashboard-item-detail {
+  grid-area: detail;
   color: rgb(243 207 31 / 82%);
-  font-size: .82rem;
+  font-size: .75rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .deposito-dashboard-item-value {
-  grid-row: span 2;
+  grid-area: value;
+  max-width: 11rem;
   color: var(--deposito-yellow);
+  font-size: .95rem;
   font-weight: 700;
+  line-height: 1.3;
   text-align: right;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .deposito-dashboard-empty {
@@ -321,6 +333,19 @@ html.deposito-dashboard-embedded .deposito-dashboard-progress {
 
   .deposito-dashboard-lists {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deposito-dashboard-item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "detail"
+      "value";
+  }
+
+  .deposito-dashboard-item-value {
+    max-width: none;
+    text-align: left;
   }
 
   .deposito-panel-preview,

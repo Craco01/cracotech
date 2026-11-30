@@ -46,10 +46,6 @@ body.deposito-reporte-page {
   transform: none;
 }
 
-.deposito-user-role {
-  color: var(--deposito-onyx);
-}
-
 .deposito-account-menu {
   border-color: var(--deposito-yellow);
   background: var(--deposito-onyx);

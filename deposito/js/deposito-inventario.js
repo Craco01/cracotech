@@ -13,11 +13,11 @@ let temporizadorBusqueda = null;
 let controlInventarioActivo = null;
 let posicionModalInventario = null;
 let codigoPropuestoAdicional = "";
+let cambiandoPermisoEscritura = false;
 const depositoRole = sessionStorage.getItem('deposito_rol');
 let puedeEliminarInventario = false;
 let puedeEditarInventario = false;
-const depositoPreviewOnly = ['127.0.0.1', 'localhost'].includes(window.location.hostname) &&
-  window.location.port === '5500';
+const depositoPreviewOnly = window.DEPOSITO_PREVIEW_ONLY === true;
 const columnasNumericas = new Set(["StockF9", "CantidadFisica", "Diferencia"]);
 let depositosDisponibles = [];
 let versionesDisponibles = [];
@@ -28,6 +28,7 @@ const selectorVersion = document.getElementById('inventario-version');
 const estadoEscritura = document.getElementById('inventario-write-status');
 const botonEscritura = document.getElementById('inventario-write-toggle');
 const esAdministradorDeposito = depositoRole === 'administrador';
+const puedeCambiarPermisoEscritura = ['auditor', 'administrador'].includes(depositoRole);
 const depositoPermiteEscritura = deposito =>
   deposito?.permite_escritura === true || Number(deposito?.permite_escritura) === 1;
 
@@ -48,7 +49,7 @@ function actualizarPermisosInventario() {
     esAdministradorDeposito;
   document.getElementById('inventario-actions-header').hidden = !puedeEliminarInventario;
   document.getElementById('inventario-add-button').hidden = !puedeEditarInventario;
-  botonEscritura.hidden = !esAdministradorDeposito || !depositoSeleccionado || depositoPreviewOnly;
+  botonEscritura.hidden = !puedeCambiarPermisoEscritura || !depositoSeleccionado || depositoPreviewOnly;
   botonEscritura.disabled = !depositoSeleccionado;
 
   if (depositoPreviewOnly) {
@@ -253,10 +254,19 @@ selectorVersion.addEventListener('change', async () => {
 });
 
 botonEscritura.addEventListener('click', async () => {
-  if (!depositoSeleccionado || !esAdministradorDeposito || depositoPreviewOnly) return;
-  botonEscritura.disabled = true;
+  if (!depositoSeleccionado || !puedeCambiarPermisoEscritura ||
+      depositoPreviewOnly || cambiandoPermisoEscritura) return;
+  cambiandoPermisoEscritura = true;
   try {
     const permiteEscritura = !depositoPermiteEscritura(depositoSeleccionado);
+    if (!permiteEscritura) {
+      const confirmado = await window.siteDialog.confirm(
+        `¿Estás seguro de que quieres desactivar la escritura para ${depositoSeleccionado.nombre}? Las ediciones del inventario quedarán bloqueadas.`
+      );
+      if (!confirmado) return;
+    }
+
+    botonEscritura.disabled = true;
     const response = await API_FETCH(
       `/api/deposito/depositos/${encodeURIComponent(depositoSeleccionado.id)}/escritura`,
       {
@@ -275,6 +285,7 @@ botonEscritura.addEventListener('click', async () => {
     await window.siteDialog.alert(error.message || 'No se pudo cambiar el permiso de escritura.');
   } finally {
     botonEscritura.disabled = false;
+    cambiandoPermisoEscritura = false;
   }
 });
 
