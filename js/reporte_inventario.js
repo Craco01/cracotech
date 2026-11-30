@@ -8,6 +8,18 @@
 
 const DEFAULT_ENDPOINT = "/api/inventario";
 const CODIGO_PROVISIONAL_INICIAL = 33000;
+const CAMPOS_ORDENABLES = {
+  codigo: { etiqueta: "Código", tipo: "texto" },
+  producto: { etiqueta: "Producto", tipo: "texto" },
+  um: { etiqueta: "Unidad de medida", tipo: "texto" },
+  ubicacion: { etiqueta: "Ubicación", tipo: "texto" },
+  stockF9: { etiqueta: "Stock F9", tipo: "numero" },
+  cantidadFisica: { etiqueta: "Cantidad física", tipo: "numero" },
+  diferencia: { etiqueta: "Diferencia", tipo: "numero" },
+  observacion: { etiqueta: "Observación", tipo: "texto" }
+};
+const comparadorTexto = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+let filasInventarioCargadas = [];
 
 document.addEventListener("DOMContentLoaded", () => {
   pintarFechaHora();
@@ -17,6 +29,11 @@ document.addEventListener("DOMContentLoaded", () => {
   btnImprimir.addEventListener("click", () => {
     window.print();
   });
+
+  if (document.body.dataset.sortable === "true") {
+    document.getElementById("ordenarPor").addEventListener("change", actualizarOrdenImprimible);
+    document.getElementById("direccionOrden").addEventListener("change", actualizarOrdenImprimible);
+  }
 
   if (document.body.dataset.depositoReport === 'true') {
     inicializarReporteDeposito();
@@ -150,8 +167,17 @@ async function cargarInventario(endpoint) {
     }
 
     const datos = await respuesta.json();
-    const filas = ordenarAdicionalesAlFinal(normalizarFilas(datos));
+    filasInventarioCargadas = normalizarFilas(datos);
+    const filas = document.body.dataset.sortable === "true"
+      ? ordenarFilasImprimible(filasInventarioCargadas)
+      : ordenarAdicionalesAlFinal(filasInventarioCargadas);
     renderizarTabla(filas);
+    if (document.body.dataset.sortable === "true") {
+      document.querySelectorAll("[data-orden-inventario]").forEach(control => {
+        control.disabled = false;
+      });
+      actualizarEtiquetaOrden();
+    }
     estadoEl.textContent = `Datos cargados: ${filas.length} línea(s).`;
   } catch (error) {
     estadoEl.textContent = `No se pudieron cargar los datos (${error.message}). Verifique el endpoint GET.`;
@@ -174,6 +200,42 @@ function ordenarAdicionalesAlFinal(filas) {
   });
 
   return [...inventarioCargado, ...adicionales];
+}
+
+function actualizarOrdenImprimible() {
+  renderizarTabla(ordenarFilasImprimible(filasInventarioCargadas));
+  actualizarEtiquetaOrden();
+}
+
+function ordenarFilasImprimible(filas) {
+  const campo = document.getElementById("ordenarPor").value;
+  const direccion = document.getElementById("direccionOrden").value;
+  const configuracion = CAMPOS_ORDENABLES[campo];
+  if (!configuracion) return [...filas];
+
+  return [...filas].sort((a, b) => {
+    const valorA = a[campo];
+    const valorB = b[campo];
+    const vacioA = valorA === null || valorA === undefined || valorA === "";
+    const vacioB = valorB === null || valorB === undefined || valorB === "";
+    if (vacioA || vacioB) return vacioA === vacioB ? 0 : (vacioA ? 1 : -1);
+
+    let comparacion = configuracion.tipo === "numero"
+      ? Number(valorA) - Number(valorB)
+      : comparadorTexto.compare(String(valorA), String(valorB));
+    if (comparacion === 0 && campo !== "codigo") {
+      comparacion = comparadorTexto.compare(String(a.codigo), String(b.codigo));
+    }
+    return direccion === "desc" ? -comparacion : comparacion;
+  });
+}
+
+function actualizarEtiquetaOrden() {
+  const campo = document.getElementById("ordenarPor").value;
+  const direccion = document.getElementById("direccionOrden").value;
+  const sentido = direccion === "desc" ? "descendente" : "ascendente";
+  document.getElementById("ordenAplicado").textContent =
+    `Orden: ${CAMPOS_ORDENABLES[campo].etiqueta} (${sentido})`;
 }
 
 /**
