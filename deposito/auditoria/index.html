@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta de auditorías y cambios del inventario de Depósito.">
+  <meta name="theme-color" content="#161517">
+  <title>Auditoría de inventario | Depósito</title>
+  <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/deposito.css">
+  <link rel="stylesheet" href="../../css/deposito-auditoria.css">
+  <script src="../../js/deposito-api-config.js"></script>
+</head>
+<body class="deposito-auditoria-page">
+  <main class="deposito-main deposito-auditoria-main">
+    <section class="deposito-panel deposito-auditoria-panel" aria-labelledby="auditoria-title">
+      <header class="deposito-auditoria-intro">
+        <p class="deposito-eyebrow">TRAZABILIDAD</p>
+        <h2 id="auditoria-title">Auditoría del inventario</h2>
+        <p>Consulta quién realizó cambios y revisa los valores anteriores y nuevos.</p>
+      </header>
+
+      <form class="deposito-auditoria-filters" id="auditoria-filters">
+        <label for="auditoria-deposito">Depósito
+          <select id="auditoria-deposito">
+            <option value="">Todos los depósitos</option>
+          </select>
+        </label>
+        <label for="auditoria-codigo">Código de artículo
+          <input id="auditoria-codigo" type="search" maxlength="50"
+            placeholder="Código exacto">
+        </label>
+        <button type="submit">Consultar</button>
+      </form>
+
+      <p class="deposito-auditoria-status" id="auditoria-status" role="status" aria-live="polite">
+        Cargando auditorías…
+      </p>
+
+      <div class="deposito-auditoria-table-wrap">
+        <table class="deposito-auditoria-table">
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Depósito</th>
+              <th scope="col">Código</th>
+              <th scope="col">Acción</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Cambios / detalle</th>
+            </tr>
+          </thead>
+          <tbody id="auditoria-body">
+            <tr><td colspan="6">Cargando auditorías…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="deposito-auditoria-pagination" aria-label="Paginación de auditorías">
+        <button id="auditoria-prev" type="button" disabled>Anterior</button>
+        <span id="auditoria-page" aria-live="polite">0 registros</span>
+        <button id="auditoria-next" type="button" disabled>Siguiente</button>
+      </nav>
+    </section>
+  </main>
+  <script src="../../js/deposito-layout.js"></script>
+  <script src="../../js/deposito-auth.js"></script>
+  <script src="../../js/deposito-auditoria.js"></script>
+</body>
+</html>

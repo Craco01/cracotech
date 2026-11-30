@@ -85,6 +85,8 @@ Ejecuta `node .\server.js` desde este directorio y abre `http://127.0.0.1:5500/m
 
 En Depósito, el proxy local permite consultar las tablas al iniciar sesión. Cuando apunta a producción, permite las cargas versionadas del inventario (auditor y administrador), crear depósitos y las operaciones de inventario expresamente habilitadas; el backend sigue validando roles y el control de escritura, y las demás escrituras permanecen bloqueadas. Al apuntar `API_TARGET` al backend local de desarrollo, se habilitan las operaciones según los permisos del usuario.
 
+Auditor y administrador pueden consultar `/deposito/auditoria/`. La vista consulta `GET /api/deposito/inventario/auditoria` con filtros opcionales de depósito y código, y páginas de 50 registros. El backend aplica los permisos por rol, devuelve el total de coincidencias y ordena por fecha e ID descendente.
+
 Si ejecutas el `server.js` de la raíz del proyecto, abre `http://127.0.0.1:5600/`; ese servidor también reenvía ambas APIs a producción. Tras cambiar cualquiera de los servidores, reinícialo para que tome la nueva configuración.
 
 ## Publicación

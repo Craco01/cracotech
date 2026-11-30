@@ -16,10 +16,11 @@
     : '';
   const restrictedRoutes = new Set([
     'inventario', 'reporte-inventario', 'productos', 'carga-xlsx',
-    'carga-productos', 'panel-inventario', 'usuarios', 'administrar-depositos'
+    'carga-productos', 'panel-inventario', 'usuarios', 'administrar-depositos',
+    'auditoria'
   ]);
   const adminRoutes = new Set(['carga-productos', 'usuarios']);
-  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx']);
+  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx', 'auditoria']);
   const previewOnly = window.DEPOSITO_PREVIEW_ONLY === true;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1';
   const authContainer = document.getElementById('depositoNavAuth');
@@ -58,9 +59,18 @@
 
   function renderAuth() {
     navLinks.querySelectorAll('[data-deposito-admin-link]').forEach(link => link.remove());
+    navLinks.querySelectorAll('[data-deposito-auditoria-link]').forEach(link => link.remove());
     const role = sessionStorage.getItem(ROLE_KEY);
     const manageDepositosLink = document.querySelector('[data-deposito-admin-home-link]');
     if (manageDepositosLink) manageDepositosLink.hidden = !canManageDepositos(role);
+    if (canManageDepositos(role)) {
+      const link = document.createElement('a');
+      link.href = `${depositoRoot}auditoria/`;
+      link.textContent = 'Auditoría';
+      link.dataset.depositoAuditoriaLink = 'true';
+      const contactLink = navLinks.querySelector('[data-deposito-contact-link]');
+      navLinks.insertBefore(link, contactLink || null);
+    }
     if (role === 'administrador') {
       const link = document.createElement('a');
       link.href = `${depositoRoot}usuarios/`;
