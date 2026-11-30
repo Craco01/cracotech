@@ -22,9 +22,22 @@ let depositosDisponibles = [];
 let versionesDisponibles = [];
 let depositoSeleccionado = null;
 let cargaSeleccionada = null;
+let vistaInventario = 'general';
+let claveAsignacionContador = '';
+let asignacionContador = undefined;
+let planAsignacionesVista = null;
 const selectorDeposito = document.getElementById('inventario-deposito');
 const selectorVersion = document.getElementById('inventario-version');
 const estadoEscritura = document.getElementById('inventario-write-status');
+const selectorVistaInventario = document.getElementById('inventario-view');
+const estadoVistaInventario = document.getElementById('inventario-view-status');
+if (['contador', 'auditor', 'administrador'].includes(depositoRole)) {
+  document.getElementById('inventario-view-controls').hidden = false;
+  if (depositoRole === 'contador') {
+    selectorVistaInventario.value = 'asignado';
+    vistaInventario = 'asignado';
+  }
+}
 const esAdministradorDeposito = depositoRole === 'administrador';
 const depositoPermiteEscritura = deposito =>
   deposito?.permite_escritura === true || Number(deposito?.permite_escritura) === 1;
@@ -98,6 +111,12 @@ async function cargarInventario({ busqueda = busquedaActiva, pagina = paginaActu
       sortOrder: direccionOrden
     });
     if (cargaSeleccionada) parametros.set('cargaId', String(cargaSeleccionada.id));
+    if (depositoRole === 'contador' && vistaInventario === 'asignado' && cargaSeleccionada) {
+      parametros.set('soloAsignadoAmi', '1');
+      await actualizarEstadoAsignacionContador();
+    } else if (['auditor', 'administrador'].includes(depositoRole) && vistaInventario.startsWith('contador:')) {
+      parametros.set('asignadoUsuarioId', vistaInventario.slice('contador:'.length));
+    }
     if (busquedaActiva) parametros.set("search", busquedaActiva);
     const res = await API_FETCH(`/api/deposito/inventario/paginadas?${parametros.toString()}`);
     const result = await res.json();
@@ -108,6 +127,31 @@ async function cargarInventario({ busqueda = busquedaActiva, pagina = paginaActu
     if (cargaActual !== solicitudCarga) return;
     inventarioData = result.rows;
     totalInventario = Number(result.total);
+    if (depositoRole === 'contador') {
+      if (vistaInventario === 'asignado' && cargaSeleccionada) {
+        if (!asignacionContador) {
+          estadoVistaInventario.textContent = 'No hay un reparto asignado a tu usuario en esta versión.';
+        } else if (asignacionContador.contadorNumero === null) {
+          estadoVistaInventario.textContent = 'El reparto existe, pero todavía no tienes un contador asignado.';
+        } else {
+          estadoVistaInventario.textContent = `Contador ${asignacionContador.contadorNumero} · ${asignacionContador.ubicaciones.length} ubicaciones · ${totalInventario} ítems.`;
+        }
+      } else {
+        estadoVistaInventario.textContent = vistaInventario === 'asignado'
+          ? 'No hay una versión de inventario disponible.'
+          : 'Inventario general · vista compartida con todos los contadores.';
+      }
+    } else if (['auditor', 'administrador'].includes(depositoRole)) {
+      if (vistaInventario === 'general') {
+        estadoVistaInventario.textContent = 'Inventario general.';
+      } else {
+        const contadorId = vistaInventario.slice('contador:'.length);
+        const contador = planAsignacionesVista?.contadores?.find(item => String(item.usuarioId) === contadorId);
+        estadoVistaInventario.textContent = contador
+          ? `Contador ${contador.numero} · ${contador.nombre} (${contador.username}) · ${totalInventario} ítems asignados.`
+          : 'No hay una asignación para mostrar en esta versión.';
+      }
+    }
     actualizarVistaInventario();
     renderPaginacionInventario();
     if (reiniciarScrollTabla) {
@@ -120,6 +164,66 @@ async function cargarInventario({ busqueda = busquedaActiva, pagina = paginaActu
       window.siteDialog.alert(error.message || "No se pudo cargar el inventario");
     }
   }
+}
+
+async function prepararSelectorVistasInventario() {
+  if (!['contador', 'auditor', 'administrador'].includes(depositoRole)) return;
+  if (depositoRole === 'contador') {
+    selectorVistaInventario.replaceChildren(
+      new Option('Inventario general', 'general'),
+      new Option('Mi inventario asignado', 'asignado')
+    );
+    selectorVistaInventario.value = vistaInventario;
+    return;
+  }
+  selectorVistaInventario.replaceChildren(new Option('Inventario general', 'general'));
+  planAsignacionesVista = null;
+  if (!depositoSeleccionado || !cargaSeleccionada) {
+    vistaInventario = 'general';
+    selectorVistaInventario.value = vistaInventario;
+    return;
+  }
+  const params = new URLSearchParams({
+    depositoId: String(depositoSeleccionado.id),
+    cargaId: String(cargaSeleccionada.id)
+  });
+  const response = await API_FETCH(`/api/deposito/inventario/repartos?${params}`, { cache: 'no-store' });
+  const plan = await response.json();
+  if (!response.ok) {
+    console.warn('No se pudo consultar el reparto del inventario:', plan.error || response.status);
+    vistaInventario = 'general';
+    selectorVistaInventario.value = vistaInventario;
+    estadoVistaInventario.textContent = 'No se pudo cargar la lista de asignaciones.';
+    return;
+  }
+  planAsignacionesVista = plan;
+  (plan?.contadores || []).filter(item => item.usuarioId !== null)
+    .forEach(item => selectorVistaInventario.add(new Option(
+      `Contador ${item.numero} · ${item.nombre} (${item.username})`,
+      `contador:${item.usuarioId}`
+    )));
+  if (![...selectorVistaInventario.options].some(option => option.value === vistaInventario)) {
+    vistaInventario = 'general';
+  }
+  selectorVistaInventario.value = vistaInventario;
+}
+
+async function actualizarEstadoAsignacionContador() {
+  if (!cargaSeleccionada) {
+    asignacionContador = null;
+    return;
+  }
+  const clave = `${depositoSeleccionado?.id || ''}:${cargaSeleccionada?.id || ''}`;
+  if (clave === claveAsignacionContador && asignacionContador !== undefined) return;
+  claveAsignacionContador = clave;
+  const parametros = new URLSearchParams({
+    depositoId: String(depositoSeleccionado.id),
+    cargaId: String(cargaSeleccionada?.id || '')
+  });
+  const response = await API_FETCH(`/api/deposito/inventario/repartos/mio?${parametros.toString()}`, { cache: 'no-store' });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+  asignacionContador = result;
 }
 
 configurarEncabezadosOrdenables();
@@ -216,6 +320,7 @@ async function cargarVersiones(depositoId, cargaIdPreferida = null) {
     selectorVersion.value = String(cargaSeleccionada.id);
   }
   actualizarContextoSeleccionado();
+  await prepararSelectorVistasInventario();
   await cargarInventario({ pagina: 0 });
 }
 
@@ -242,6 +347,7 @@ selectorVersion.addEventListener('change', async () => {
     version => String(version.id) === selectorVersion.value
   ) || null;
   actualizarContextoSeleccionado();
+  await prepararSelectorVistasInventario();
   await cargarInventario({ pagina: 0 });
 });
 
@@ -386,6 +492,12 @@ document.getElementById("inventario-prev").addEventListener("click", () => {
     document.getElementById("inventario-table-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
     cargarInventario({ pagina: paginaActual - 1, reiniciarScrollTabla: true });
   }
+});
+
+selectorVistaInventario.addEventListener('change', () => {
+  vistaInventario = selectorVistaInventario.value;
+  document.getElementById('inventario-search').value = '';
+  cargarInventario({ busqueda: '', pagina: 0, reiniciarScrollTabla: true });
 });
 document.getElementById("inventario-next").addEventListener("click", () => {
   if ((paginaActual + 1) * LIMITE_POR_PAGINA < totalInventario) {

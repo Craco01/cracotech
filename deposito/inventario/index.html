@@ -21,6 +21,7 @@
         <h2 id="inventario-title">Control de Inventario</h2>
         <div class="inventario-reportes-actions">
           <a class="inventario-reportes-button inventario-reportes-button--imprimir" href="../reporte-inventario/">Imprimir reporte</a>
+          <a id="inventario-distribute-link" class="inventario-reportes-button inventario-reportes-button--adicional" href="../distribuir-inventario/">Distribuir inventario</a>
           <button id="inventario-add-button" class="inventario-reportes-button inventario-reportes-button--adicional" type="button" hidden>Agregar adicional</button>
         </div>
         <div class="inventario-context-controls">
@@ -29,6 +30,14 @@
           <label for="inventario-version">Versión</label>
           <select id="inventario-version" aria-label="Seleccionar versión del inventario"></select>
           <span id="inventario-write-status" role="status" aria-live="polite"></span>
+        </div>
+        <div id="inventario-view-controls" class="inventario-view-controls" hidden>
+          <label for="inventario-view">Vista del inventario</label>
+          <select id="inventario-view" aria-label="Seleccionar vista del inventario">
+            <option value="general">Inventario general</option>
+            <option value="asignado">Mi inventario asignado</option>
+          </select>
+          <span id="inventario-view-status" role="status" aria-live="polite"></span>
         </div>
         <input type="search" id="inventario-search" aria-label="Buscar en el inventario por código o producto" placeholder="Buscar por código o producto…">
 

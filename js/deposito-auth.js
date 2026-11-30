@@ -17,10 +17,10 @@
   const restrictedRoutes = new Set([
     'inventario', 'reporte-inventario', 'reporte-valorizado', 'productos', 'carga-xlsx',
     'carga-productos', 'panel-inventario', 'usuarios', 'administrar-depositos',
-    'auditoria'
+    'auditoria', 'distribuir-inventario'
   ]);
   const adminRoutes = new Set(['carga-productos', 'usuarios']);
-  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx', 'auditoria']);
+  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx', 'auditoria', 'distribuir-inventario']);
   const previewOnly = window.DEPOSITO_PREVIEW_ONLY === true;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1';
   const authContainer = document.getElementById('depositoNavAuth');
@@ -61,6 +61,8 @@
     navLinks.querySelectorAll('[data-deposito-admin-link]').forEach(link => link.remove());
     navLinks.querySelectorAll('[data-deposito-auditoria-link]').forEach(link => link.remove());
     const role = sessionStorage.getItem(ROLE_KEY);
+    const distributeInventoryLink = document.getElementById('inventario-distribute-link');
+    if (distributeInventoryLink) distributeInventoryLink.hidden = !canManageDepositos(role);
     const manageDepositosLink = document.querySelector('[data-deposito-admin-home-link]');
     if (manageDepositosLink) manageDepositosLink.hidden = !canManageDepositos(role);
     if (role === 'administrador') {
