@@ -202,6 +202,72 @@
   z-index: 1;
 }
 
+body.deposito-inventario-page .deposito-main {
+  width: min(98vw, 1600px);
+  min-width: 0;
+}
+
+body.deposito-inventario-page .deposito-inventario {
+  min-width: 0;
+}
+
+body.deposito-inventario-page #inventario-table-wrap {
+  width: min(98%, 1600px);
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+body.deposito-inventario-page #inventario-table {
+  table-layout: fixed;
+}
+
+body.deposito-inventario-page #inventario-table th,
+body.deposito-inventario-page #inventario-table td {
+  padding: 7px 8px;
+  overflow-wrap: anywhere;
+}
+
+body.deposito-inventario-page #inventario-table th:nth-child(1) { width: 9%; }
+body.deposito-inventario-page #inventario-table th:nth-child(2) { width: 20%; }
+body.deposito-inventario-page #inventario-table th:nth-child(3) { width: 7%; }
+body.deposito-inventario-page #inventario-table th:nth-child(4) { width: 9%; }
+body.deposito-inventario-page #inventario-table th:nth-child(5) { width: 8%; }
+body.deposito-inventario-page #inventario-table th:nth-child(6) { width: 12%; }
+body.deposito-inventario-page #inventario-table th:nth-child(7) { width: 16%; }
+body.deposito-inventario-page #inventario-table th:nth-child(8) { width: 19%; }
+
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(1) { width: 8%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(2) { width: 19%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(3) { width: 6%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(4) { width: 8%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(5) { width: 8%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(6) { width: 11%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(7) { width: 13%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(8) { width: 18%; }
+body.deposito-inventario-page #inventario-table:has(#inventario-actions-header:not([hidden])) th:nth-child(9) { width: 9%; }
+
+body.deposito-inventario-page #inventario-table .inventario-input {
+  min-width: 0;
+  padding: 5px;
+  font-size: 13px;
+}
+
+body.deposito-inventario-page #inventario-table .inventario-delete-button {
+  max-width: 100%;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  body.deposito-inventario-page #inventario-table-wrap {
+    overflow-x: auto;
+  }
+
+  body.deposito-inventario-page #inventario-table {
+    min-width: 1100px;
+  }
+}
+
 .inventario-sort {
   display: flex;
   align-items: center;
