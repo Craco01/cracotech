@@ -37,12 +37,19 @@ async function API_FETCH(path, options = {}) {
   const isLoginRequest = apiPath === '/auth/login';
   const isWriteAccessControl = method === 'PATCH' &&
     /^\/depositos\/[1-9]\d*\/escritura$/.test(apiPath);
+  const isDepositoCreation = method === 'POST' && apiPath === '/depositos';
+  const isInventoryLoadWrite = method === 'POST' && (
+    apiPath === '/inventario/cargas' ||
+    apiPath === '/inventario/bulk' ||
+    /^\/inventario\/cargas\/[1-9]\d*\/(?:activar|fallar)$/.test(apiPath)
+  );
   const isInventoryWrite = (method === 'PUT' || method === 'DELETE') &&
     /^\/inventario\/[^/]+$/.test(apiPath);
   const isInventoryAdditional = method === 'POST' && apiPath === '/inventario/adicional';
   if (DEPOSITO_READ_ONLY && !['GET', 'HEAD', 'OPTIONS'].includes(method) &&
       !(method === 'POST' && isLoginRequest) &&
-      !isWriteAccessControl && !isInventoryWrite && !isInventoryAdditional) {
+      !isWriteAccessControl && !isDepositoCreation &&
+      !isInventoryLoadWrite && !isInventoryWrite && !isInventoryAdditional) {
     return new Response(JSON.stringify({
       error: 'La versión local de Depósito está en modo solo lectura.'
     }), {

@@ -148,6 +148,13 @@
   cursor: pointer;
 }
 
+a.users-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .users-button:hover,
 .table-action:hover {
   background: #1f2937;

@@ -48,15 +48,21 @@ test('local production proxy allows guarded inventory operations only', async ()
   const allowed = [
     ['/api/deposito/auth/login', 'POST'],
     ['/api/deposito/depositos/2/escritura', 'PATCH'],
+    ['/api/deposito/depositos', 'POST'],
+    ['/api/deposito/inventario/cargas', 'POST'],
+    ['/api/deposito/inventario/bulk', 'POST'],
+    ['/api/deposito/inventario/cargas/12/activar', 'POST'],
+    ['/api/deposito/inventario/cargas/12/fallar', 'POST'],
     ['/api/deposito/inventario/123?depositoId=2&cargaId=8', 'PUT'],
     ['/api/deposito/inventario/123?depositoId=2&cargaId=8', 'DELETE'],
     ['/api/deposito/inventario/adicional', 'POST']
   ];
   const blocked = [
-    ['/api/deposito/inventario/bulk', 'POST'],
     ['/api/deposito/inventario/truncate', 'POST'],
-    ['/api/deposito/inventario/cargas', 'POST'],
-    ['/api/deposito/depositos', 'POST'],
+    ['/api/deposito/inventario/cargas/12', 'DELETE'],
+    ['/api/deposito/inventario/cargas/0/activar', 'POST'],
+    ['/api/deposito/inventario/cargas/12/activar/extra', 'POST'],
+    ['/api/deposito/depositos/2', 'POST'],
     ['/api/deposito/productos/bulk', 'POST'],
     ['/api/deposito/usuarios/1', 'PUT']
   ];

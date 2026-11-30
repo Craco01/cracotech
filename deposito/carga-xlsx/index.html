@@ -18,7 +18,7 @@
 <main id="servicios">
 <button id="volver" class="back-button" type="button">← Regresar</button>
 <h1>Cargar Excel al inventario de Depósito</h1>
-<p class="sub">Subí el .xlsx, revisá la validación y enviá los datos a la API.</p>
+<p class="sub">Subí el .xlsx, revisá la validación y creá una nueva versión del inventario.</p>
 
 <section id="file-section">
 <h2>1. Archivo</h2>
@@ -49,7 +49,7 @@
 <div id="msgs"></div>
 <label id="skiprow" style="display:block;margin:14px 0" hidden>
 <input type="checkbox" id="skip"> Cargar solo las filas válidas e ignorar las que tienen errores</label>
-<button id="go" disabled style="margin-top:14px">Subir e insertar</button>
+<button id="go" disabled style="margin-top:14px">Crear nueva versión</button>
 <div id="prog" hidden>
 <progress id="bar" max="100" value="0"></progress>
 <div id="pct"></div>
@@ -82,6 +82,6 @@
 
 <script src="../../js/carga-xlsx.js"></script>
 <script src="../../js/deposito-layout.js"></script>
-<script src="../js/deposito-auth.js"></script>
+<script src="../../js/deposito-auth.js"></script>
 </body>
 </html>

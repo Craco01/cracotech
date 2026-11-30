@@ -12,6 +12,7 @@
   const depositosList = document.getElementById('depositosList');
   const depositosCount = document.getElementById('depositosCount');
   let depositos = [];
+  let rolActual = null;
   let checkingAccess = false;
   let requestNumber = 0;
 
@@ -52,10 +53,12 @@
           const current = load.estado === 'actual';
           const actions = current
             ? '<span class="user-status">Activa</span>'
-            : `<div class="user-actions">
+            : rolActual === 'administrador'
+              ? `<div class="user-actions">
                 <button class="table-action" type="button" data-activate="${Number(load.id)}">Restaurar</button>
                 <button class="table-action danger" type="button" data-delete="${Number(load.id)}">Eliminar</button>
-              </div>`;
+              </div>`
+              : '<span class="user-status inactive">Solo administración</span>';
           return `<tr>
             <td>${escapeHtml(load.nombreArchivo)}</td>
             <td>${Number(load.totalFilas)}</td>
@@ -165,7 +168,7 @@
     }
   });
 
-  async function verifyAdmin() {
+  async function verifyManagementAccess() {
     if (checkingAccess) return;
     checkingAccess = true;
     const request = ++requestNumber;
@@ -175,16 +178,17 @@
     gateMessage.textContent = 'Verificando permisos...';
     try {
       if (!sessionStorage.getItem('deposito_token')) {
-        gateMessage.textContent = 'Inicia sesión con una cuenta de administrador de Depósito.';
+        gateMessage.textContent = 'Inicia sesión con una cuenta de auditor o administrador de Depósito.';
         loginAdmin.hidden = false;
         return;
       }
       const session = await responseData(await API_FETCH('/auth/session'));
       if (request !== requestNumber) return;
-      if (session.rol !== 'administrador') {
-        gateMessage.textContent = 'No tienes autorización para administrar depósitos.';
+      if (!['auditor', 'administrador'].includes(session.rol)) {
+        gateMessage.textContent = 'No tienes autorización para crear depósitos.';
         return;
       }
+      rolActual = session.rol;
       await loadDepositos();
       if (request !== requestNumber) return;
       gate.hidden = true;
@@ -199,13 +203,13 @@
   }
 
   loginAdmin.addEventListener('click', () => window.abrirLoginDeposito());
-  document.addEventListener('deposito:auth-change', verifyAdmin);
+  document.addEventListener('deposito:auth-change', verifyManagementAccess);
   document.addEventListener('deposito:session-expirada', () => {
     gate.hidden = false;
     content.hidden = true;
-    gateMessage.textContent = 'La sesión venció. Inicia sesión con una cuenta de administrador.';
+    gateMessage.textContent = 'La sesión venció. Inicia sesión con una cuenta de auditor o administrador.';
     loginAdmin.hidden = false;
   });
 
-  verifyAdmin();
+  verifyManagementAccess();
 })();

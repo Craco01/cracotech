@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Administrar depósitos | Depósito</title>
-  <meta name="description" content="Administración de depósitos y versiones del inventario.">
+  <meta name="description" content="Creación de depósitos y consulta de versiones del inventario.">
   <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="../../css/deposito.css">
   <link rel="stylesheet" href="../../css/usuarios.css">
@@ -17,21 +17,31 @@
   <main class="users-page">
     <header class="users-heading">
       <div>
-        <p class="users-eyebrow">ADMINISTRACIÓN DE DEPÓSITO</p>
+        <p class="users-eyebrow">DEPÓSITOS</p>
         <h1>Depósitos y versiones</h1>
-        <p>Crea depósitos y administra las versiones históricas de sus inventarios.</p>
+        <p>Auditores y administradores pueden crear depósitos y cargar nuevas versiones desde Excel. Solo administración puede restaurar o eliminar versiones históricas; para eliminar una versión activa, primero activa otra.</p>
       </div>
       <a class="users-back" href="../">Volver a Depósito</a>
     </header>
 
     <section class="users-card" id="adminGate" aria-live="polite">
-      <h2>Acceso exclusivo para administradores</h2>
+      <h2>Acceso para auditor y administrador</h2>
       <p id="adminGateMessage">Verificando permisos...</p>
-      <button class="users-button" id="loginAdmin" type="button" hidden>Iniciar sesión como administrador</button>
+      <button class="users-button" id="loginAdmin" type="button" hidden>Iniciar sesión como auditor o administrador</button>
     </section>
 
     <div id="adminContent" hidden>
       <p class="users-notice" id="adminNotice" role="status" aria-live="polite" hidden></p>
+
+      <section class="users-card">
+        <div class="users-section-heading">
+          <div>
+            <h2>Cargar inventario desde Excel</h2>
+            <p>La carga crea y activa una nueva versión; las versiones existentes se conservan en el historial.</p>
+          </div>
+          <a class="users-button" href="../carga-xlsx/?tabla=deposito_inventario">Cargar nueva versión</a>
+        </div>
+      </section>
 
       <section class="users-card">
         <div class="users-section-heading">
@@ -63,7 +73,7 @@
     </div>
   </main>
   <script src="../../js/deposito-layout.js"></script>
-  <script src="../js/deposito-auth.js"></script>
-  <script src="../js/deposito-depositos-admin.js"></script>
+  <script src="../../js/deposito-auth.js"></script>
+  <script src="../../js/deposito-depositos-admin.js"></script>
 </body>
 </html>
