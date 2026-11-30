@@ -1,0 +1,64 @@
+.reporte-valorizado { max-width: 1500px; }
+.reporte-valorizado #report-table-wrap { overflow: auto; max-height: 70vh; }
+.reporte-valorizado .inventario-reportes-actions > :is(a, button) {
+  display: inline-flex;
+  width: 170px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+#report-table { width: 100%; min-width: 1050px; border-collapse: collapse; }
+#report-table th, #report-table td { padding: 9px 10px; border: 1px solid rgb(22 21 23 / 28%); text-align: left; }
+#report-table th { position: sticky; top: 0; z-index: 1; background: var(--deposito-onyx, #161517); color: var(--deposito-yellow, #f3cf1f); }
+#report-table td { background: var(--deposito-yellow-soft, #f7df67); color: var(--deposito-onyx, #161517); }
+#report-table tbody tr:nth-child(even) td { background: var(--deposito-yellow, #f3cf1f); }
+#report-table th button { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+#report-table td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+#report-search { border-color: rgb(22 21 23 / 28%); }
+.reporte-valorizado .report-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 0;
+  color: var(--deposito-onyx, #161517);
+}
+.reporte-valorizado .report-pagination button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--deposito-onyx, #161517);
+  border-radius: 6px;
+  background: var(--deposito-onyx, #161517);
+  color: var(--deposito-yellow, #f3cf1f);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reporte-valorizado .report-pagination button:hover:not(:disabled),
+.reporte-valorizado .report-pagination button:focus-visible:not(:disabled) {
+  background: var(--deposito-fuchsia, #ff2a95);
+  color: var(--deposito-onyx, #161517);
+}
+.reporte-valorizado .report-pagination button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.reporte-valorizado .pagination-status {
+  min-width: 3.5em;
+  color: var(--deposito-onyx, #161517);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+#report-status { flex-basis: 100%; }
+@media print {
+  .reporte-valorizado .inventario-reportes-actions, .reporte-valorizado .inventario-context-controls,
+  #report-search, .reporte-valorizado .report-pagination { display: none !important; }
+  .reporte-valorizado #report-table-wrap { max-height: none; overflow: visible; }
+  #report-table th { position: static; }
+}

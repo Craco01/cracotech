@@ -15,7 +15,7 @@
     ? currentPath.slice(depositoRoot.length).split('/')[0]
     : '';
   const restrictedRoutes = new Set([
-    'inventario', 'reporte-inventario', 'productos', 'carga-xlsx',
+    'inventario', 'reporte-inventario', 'reporte-valorizado', 'productos', 'carga-xlsx',
     'carga-productos', 'panel-inventario', 'usuarios', 'administrar-depositos',
     'auditoria'
   ]);
@@ -63,14 +63,6 @@
     const role = sessionStorage.getItem(ROLE_KEY);
     const manageDepositosLink = document.querySelector('[data-deposito-admin-home-link]');
     if (manageDepositosLink) manageDepositosLink.hidden = !canManageDepositos(role);
-    if (canManageDepositos(role)) {
-      const link = document.createElement('a');
-      link.href = `${depositoRoot}auditoria/`;
-      link.textContent = 'Auditoría';
-      link.dataset.depositoAuditoriaLink = 'true';
-      const contactLink = navLinks.querySelector('[data-deposito-contact-link]');
-      navLinks.insertBefore(link, contactLink || null);
-    }
     if (role === 'administrador') {
       const link = document.createElement('a');
       link.href = `${depositoRoot}usuarios/`;

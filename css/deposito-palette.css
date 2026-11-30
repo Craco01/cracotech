@@ -404,3 +404,26 @@ body.deposito-reporte-page {
   background: var(--deposito-yellow);
   color: var(--deposito-onyx);
 }
+
+.site-dialog-layer { background: rgb(22 21 23 / 62%); }
+.site-dialog {
+  border-color: var(--deposito-onyx);
+  border-top-color: var(--deposito-fuchsia);
+  background: var(--deposito-yellow-soft);
+  color: var(--deposito-onyx);
+  box-shadow: 0 20px 56px rgb(22 21 23 / 36%);
+}
+.site-dialog h2, .site-dialog__message { color: var(--deposito-onyx); }
+.site-dialog__accept {
+  border-color: var(--deposito-onyx);
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+.site-dialog__accept:hover { background: var(--deposito-fuchsia); color: var(--deposito-onyx); }
+.site-dialog__cancel {
+  border-color: var(--deposito-onyx) !important;
+  background: var(--deposito-yellow);
+  color: var(--deposito-onyx);
+}
+.site-dialog__cancel:hover { background: var(--deposito-fuchsia); }
+.site-dialog__actions button:focus-visible { outline-color: var(--deposito-fuchsia); }

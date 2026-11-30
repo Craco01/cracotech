@@ -14,6 +14,7 @@
   let depositos = [];
   let rolActual = null;
   let checkingAccess = false;
+  let changingWriteAccess = false;
   let requestNumber = 0;
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -76,7 +77,9 @@
             <p>${currentLoad
               ? `Versión activa: ${escapeHtml(currentLoad.nombreArchivo)} (${Number(currentLoad.totalFilas)} filas)`
               : 'Sin una versión activa de inventario.'}</p>
+            <p>Escritura ${Number(deposito.permite_escritura) === 1 || deposito.permite_escritura === true ? 'habilitada' : 'bloqueada'}.</p>
           </div>
+          ${['auditor', 'administrador'].includes(rolActual) ? `<button class="table-action" type="button" data-toggle-write="${Number(deposito.id)}">${Number(deposito.permite_escritura) === 1 || deposito.permite_escritura === true ? 'Bloquear escritura' : 'Habilitar escritura'}</button>` : ''}
         </div>
         <div class="users-table-wrap">
           <table>
@@ -128,6 +131,28 @@
 
   depositosList.addEventListener('click', async event => {
     if (!(event.target instanceof Element)) return;
+    const writeButton = event.target.closest('[data-toggle-write]');
+    if (writeButton) {
+      const deposito = depositos.find(item => Number(item.id) === Number(writeButton.dataset.toggleWrite));
+      if (!deposito || changingWriteAccess || !['auditor', 'administrador'].includes(rolActual)) return;
+      const permiteEscritura = !(Number(deposito.permite_escritura) === 1 || deposito.permite_escritura === true);
+      if (!permiteEscritura && !await window.siteDialog.confirm(
+        `¿Desactivar la escritura para ${deposito.nombre}? Las ediciones del inventario quedarán bloqueadas.`
+      )) return;
+      changingWriteAccess = true;
+      writeButton.disabled = true;
+      try {
+        await responseData(await API_FETCH(`/depositos/${encodeURIComponent(deposito.id)}/escritura`, {
+          method: 'PATCH', headers: API_JSON_HEADERS, body: JSON.stringify({ permiteEscritura })
+        }));
+        showNotice(`Escritura ${permiteEscritura ? 'habilitada' : 'bloqueada'} para ${deposito.nombre}.`, true);
+        await loadDepositos();
+      } catch (error) {
+        showNotice(error.message || 'No se pudo cambiar el permiso de escritura.');
+        writeButton.disabled = false;
+      } finally { changingWriteAccess = false; }
+      return;
+    }
     const activateButton = event.target.closest('[data-activate]');
     const deleteButton = event.target.closest('[data-delete]');
     const button = activateButton || deleteButton;

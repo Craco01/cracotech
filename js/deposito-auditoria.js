@@ -1,7 +1,8 @@
 'use strict';
 
 (() => {
-  const PAGE_SIZE = 50;
+  const DEFAULT_PAGE_SIZE = 10;
+  const CODE_PAGE_SIZE = 50;
   const filters = document.getElementById('auditoria-filters');
   const depositSelect = document.getElementById('auditoria-deposito');
   const codeInput = document.getElementById('auditoria-codigo');
@@ -12,7 +13,12 @@
   const pageLabel = document.getElementById('auditoria-page');
   let page = 0;
   let total = 0;
+  let auditRows = [];
   let requestId = 0;
+
+  function pageSize() {
+    return codeInput.value.trim() ? CODE_PAGE_SIZE : DEFAULT_PAGE_SIZE;
+  }
 
   function setStatus(message, isError = false) {
     status.textContent = message;
@@ -135,41 +141,68 @@
     body.replaceChildren(fragment);
   }
 
+  function isProductEvent(entry) {
+    return entry.codigo !== null && entry.codigo !== undefined && String(entry.codigo).trim() !== '' &&
+      ['registro_actualizado', 'registro_eliminado', 'registro_agregado'].includes(entry.accion);
+  }
+
+  function renderCurrentPage() {
+    const size = pageSize();
+    renderRows(auditRows.slice(page * size, (page + 1) * size));
+  }
+
   function updatePagination() {
-    const first = total ? page * PAGE_SIZE + 1 : 0;
-    const last = Math.min((page + 1) * PAGE_SIZE, total);
-    pageLabel.textContent = `${first}–${last} de ${total}`;
+    const size = pageSize();
+    const first = total ? page * size + 1 : 0;
+    const last = Math.min((page + 1) * size, total);
+    pageLabel.textContent = codeInput.value.trim()
+      ? `${first}–${last} de ${total}`
+      : `Últimos ${Math.min(total, DEFAULT_PAGE_SIZE)} de ${total}`;
+    document.querySelector('.deposito-auditoria-pagination').hidden = !codeInput.value.trim();
     previous.disabled = page === 0;
-    next.disabled = (page + 1) * PAGE_SIZE >= total;
+    next.disabled = (page + 1) * size >= total;
   }
 
   async function loadAudit() {
     const currentRequest = ++requestId;
     setStatus('Consultando auditorías…');
     body.replaceChildren();
-    const params = new URLSearchParams({
-      limit: String(PAGE_SIZE),
-      offset: String(page * PAGE_SIZE)
-    });
-    if (depositSelect.value) params.set('depositoId', depositSelect.value);
-    if (codeInput.value.trim()) params.set('codigo', codeInput.value.trim());
-
     try {
-      const response = await API_FETCH(`/inventario/auditoria?${params.toString()}`, {
-        cache: 'no-store'
-      });
-      const result = await responseData(response, 'No se pudieron consultar las auditorías.');
-      if (currentRequest !== requestId) return;
-      if (!Array.isArray(result.rows) || !Number.isFinite(Number(result.total))) {
-        throw new Error('La respuesta de auditoría tiene un formato inesperado.');
-      }
-      total = Number(result.total);
-      renderRows(result.rows);
+      const batchSize = 100;
+      const matchingRows = [];
+      const specificCode = codeInput.value.trim();
+      let offset = 0;
+      let sourceTotal = 0;
+      do {
+        const params = new URLSearchParams({ limit: String(batchSize), offset: String(offset) });
+        if (depositSelect.value) params.set('depositoId', depositSelect.value);
+        if (specificCode) params.set('codigo', specificCode);
+        const response = await API_FETCH(`/inventario/auditoria?${params.toString()}`, { cache: 'no-store' });
+        const result = await responseData(response, 'No se pudieron consultar las auditorías.');
+        if (!Array.isArray(result.rows) || !Number.isFinite(Number(result.total))) {
+          throw new Error('La respuesta de auditoría tiene un formato inesperado.');
+        }
+        if (currentRequest !== requestId) return;
+        sourceTotal = Number(result.total);
+        matchingRows.push(...result.rows.filter(isProductEvent));
+        offset += result.rows.length;
+        if (!result.rows.length) break;
+        if (!specificCode && matchingRows.length >= DEFAULT_PAGE_SIZE) break;
+      } while (offset < sourceTotal);
+
+      auditRows = matchingRows;
+      total = auditRows.length;
+      const maxPage = Math.max(0, Math.ceil(total / pageSize()) - 1);
+      page = Math.min(page, maxPage);
+      renderCurrentPage();
       updatePagination();
-      setStatus(`Se encontraron ${total} registro(s) de auditoría.`);
+      setStatus(specificCode
+        ? `Se encontraron ${total} evento(s) de producto para el código ${specificCode}.`
+        : `Se muestran los últimos ${Math.min(total, DEFAULT_PAGE_SIZE)} eventos de producto.`);
     } catch (error) {
       if (currentRequest !== requestId) return;
       total = 0;
+      auditRows = [];
       renderRows([]);
       updatePagination();
       setStatus(error.message || 'No se pudieron consultar las auditorías.', true);
@@ -201,13 +234,15 @@
   previous.addEventListener('click', () => {
     if (page > 0) {
       page -= 1;
-      loadAudit();
+      renderCurrentPage();
+      updatePagination();
     }
   });
   next.addEventListener('click', () => {
-    if ((page + 1) * PAGE_SIZE < total) {
+    if ((page + 1) * pageSize() < total) {
       page += 1;
-      loadAudit();
+      renderCurrentPage();
+      updatePagination();
     }
   });
 

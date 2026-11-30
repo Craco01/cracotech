@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reporte valorizado de inventario del módulo Depósito.">
+  <title>Reporte valorizado | Depósito</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/deposito.css">
+  <link rel="stylesheet" href="../../css/inventario.css">
+  <link rel="stylesheet" href="../../css/reporte-valorizado.css">
+  <script src="../../js/deposito-api-config.js"></script>
+</head>
+<body class="deposito-inventario-page">
+  <main class="deposito-main">
+    <section class="deposito-inventario reporte-valorizado" aria-labelledby="reporte-title">
+      <h2 id="reporte-title">Reporte valorizado de inventario</h2>
+      <div class="inventario-reportes-actions">
+        <a class="inventario-reportes-button inventario-reportes-button--imprimir" href="../inventario/">Volver al inventario</a>
+        <button class="inventario-reportes-button inventario-reportes-button--imprimir" id="reporte-print" type="button">Imprimir</button>
+      </div>
+      <div class="inventario-context-controls">
+        <label for="report-deposito">Depósito</label><select id="report-deposito"></select>
+        <label for="report-version">Versión</label><select id="report-version"></select>
+      </div>
+      <p id="report-status" class="report-status" role="status" aria-live="polite" hidden></p>
+      <input type="search" id="report-search" placeholder="Buscar por código o producto" aria-label="Buscar por código o producto">
+      <div id="report-table-wrap">
+        <table id="report-table" aria-label="Reporte valorizado de inventario">
+          <thead><tr>
+            <th>Código</th><th>Producto</th><th>UM</th><th>Stock F9</th><th>Diferencia</th>
+            <th>Cantidad física</th><th>Precio unitario</th><th>Costo por diferencia</th>
+          </tr></thead>
+          <tbody id="report-body"></tbody>
+        </table>
+      </div>
+      <nav class="report-pagination" aria-label="Paginación del reporte">
+        <button id="report-prev" type="button" disabled>Anterior</button>
+        <span id="report-page-status" class="pagination-status" aria-live="polite">0/0</span>
+        <button id="report-next" type="button" disabled>Siguiente</button>
+      </nav>
+    </section>
+  </main>
+  <script src="../../js/deposito-layout.js"></script>
+  <script src="../../js/deposito-auth.js"></script>
+  <script src="../../js/deposito-reporte-valorizado.js"></script>
+</body>
+</html>
