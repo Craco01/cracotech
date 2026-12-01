@@ -41,3 +41,10 @@ body.maintenance-layout :focus-visible {
 body.maintenance-layout .global-shell-header .nav-bar .list-bar {
   background-color: var(--maintenance-blue);
 }
+body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hover, [aria-expanded="true"]) {
+  color: var(--maintenance-blue);
+}
+
+body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hover, [aria-expanded="true"]) :is(.nav-user-icon, .nav-user-name, .nav-user-caret) {
+  color: var(--maintenance-blue);
+}
