@@ -48,3 +48,16 @@ body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hov
 body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hover, [aria-expanded="true"]) :is(.nav-user-icon, .nav-user-name, .nav-user-caret) {
   color: var(--maintenance-blue);
 }
+body.maintenance-layout .timeline .content {
+  background-color: #90ee90;
+  color: #0f172a;
+}
+
+body.maintenance-layout .timeline .content:hover {
+  background-color: var(--maintenance-smoke);
+  color: var(--maintenance-blue);
+}
+
+body.maintenance-layout .timeline .content:hover :is(h3, p) {
+  color: var(--maintenance-blue);
+}
