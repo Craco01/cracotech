@@ -24,7 +24,7 @@
     if (value === null || value === undefined || value === '') return '';
     const price = Number(value);
     return Number.isFinite(price)
-      ? new Intl.NumberFormat('es-PY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)
+      ? new Intl.NumberFormat('es-PY', { style: 'currency', currency: 'PYG', maximumFractionDigits: 2 }).format(price)
       : String(value);
   }
 

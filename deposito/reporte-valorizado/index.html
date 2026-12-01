@@ -20,8 +20,14 @@
         <button class="inventario-reportes-button inventario-reportes-button--imprimir" id="reporte-print" type="button">Imprimir</button>
       </div>
       <div class="inventario-context-controls">
-        <label for="report-deposito">Depósito</label><select id="report-deposito"></select>
-        <label for="report-version">Versión</label><select id="report-version"></select>
+        <div class="inventario-context-field">
+          <label for="report-deposito">Depósito</label>
+          <select id="report-deposito"></select>
+        </div>
+        <div class="inventario-context-field">
+          <label for="report-version">Versión</label>
+          <select id="report-version"></select>
+        </div>
       </div>
       <p id="report-status" class="report-status" role="status" aria-live="polite" hidden></p>
       <input type="search" id="report-search" placeholder="Buscar por código o producto" aria-label="Buscar por código o producto">

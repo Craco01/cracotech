@@ -201,7 +201,7 @@ a.users-button {
 }
 
 .filter-field {
-  width: min(100%, 300px);
+  width: 100%;
 }
 
 .users-table-wrap {

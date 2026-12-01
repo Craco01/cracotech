@@ -16,7 +16,9 @@
 }
 
 .fr172-reportes__toolbar input {
-  flex: 1 1 360px;
+  flex: 1 1 100%;
+  width: 100%;
+  box-sizing: border-box;
   min-width: 220px;
   padding: 10px;
   border: 1px solid #ccc;

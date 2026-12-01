@@ -46,7 +46,9 @@
 }
 
 .deposito-productos-search {
-  width: min(100%, 560px);
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   min-height: 44px;
   padding: 9px 12px;
   border: 1px solid #9ca3af;

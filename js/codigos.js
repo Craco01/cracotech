@@ -31,13 +31,24 @@ function renderTable(filteredData) {
   filteredData.forEach(item => {
     const row = document.createElement("tr");
     const descripcion = item["Descripción"] ?? item.descripcion;
-    [item.codigo, descripcion, item.unidad_medida, item.precio_compra].forEach(valor => {
+    [item.codigo, descripcion, item.unidad_medida, formatearPrecioGuaranies(item.precio_compra)].forEach(valor => {
       const celda = document.createElement('td');
       celda.textContent = valor === null || valor === undefined ? '' : String(valor);
       row.appendChild(celda);
     });
     tableBody.appendChild(row);
   });
+}
+
+function formatearPrecioGuaranies(valor) {
+  if (valor === null || valor === undefined || valor === '') return '';
+  const monto = Number(valor);
+  if (!Number.isFinite(monto)) return String(valor);
+  const numeroFormateado = new Intl.NumberFormat('es-PY', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  }).format(monto);
+  return `\u20b2\u00a0${numeroFormateado}`;
 }
 
 function actualizarVista() {

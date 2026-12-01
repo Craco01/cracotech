@@ -7,6 +7,9 @@
   const frontendRoot = scriptUrl ? new URL('../', scriptUrl) : new URL('/', location.origin);
   const toolsRoot = new URL('herramientas/', frontendRoot).pathname;
   const authorRoot = frontendRoot.pathname;
+  const themeStylesheet = document.createElement('link');
+  themeStylesheet.rel = 'stylesheet';
+  themeStylesheet.href = new URL('css/herramientas-theme-dev.css', frontendRoot).href;
   const currentPath = location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
   const panelToolsPath = `${toolsRoot}panel-herramientas`;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1' &&
@@ -142,6 +145,7 @@
 
   if (!embedMode) {
     ensureWhatsAppStyles();
+    document.head.append(themeStylesheet);
     const whatsapp = document.createElement('div');
     whatsapp.className = 'tools-whatsapp';
     whatsapp.innerHTML = `
@@ -197,6 +201,8 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && waModal.classList.contains('is-visible')) closeWaModal();
     });
+  } else {
+    document.head.append(themeStylesheet);
   }
 
   if (!embedMode) {
