@@ -1,6 +1,7 @@
 /* Paleta 60/30/10 de Mantenimiento: azul en banner y navbar, blanco humo en acentos. */
 body.maintenance-layout {
   --maintenance-blue: #072885;
+  --maintenance-green: #0a6b0a;
   --maintenance-smoke: #f5f5f5;
 }
 
@@ -49,8 +50,12 @@ body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hov
   color: var(--maintenance-blue);
 }
 body.maintenance-layout .timeline .content {
-  background-color: #90ee90;
-  color: #0f172a;
+  background-color: var(--maintenance-green);
+  color: var(--maintenance-smoke);
+}
+
+body.maintenance-layout .timeline .content :is(h3, p) {
+  color: var(--maintenance-smoke);
 }
 
 body.maintenance-layout .timeline .content:hover {
