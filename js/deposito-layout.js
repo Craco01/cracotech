@@ -163,7 +163,7 @@
         <h2 id="depositoWaTitle">Elegir contacto de WhatsApp</h2>
         ${contacts.map(contact => `
           <a href="https://wa.me/${contact.whatsapp}" target="_blank"
-            rel="noopener noreferrer">${contact.name} · ${contact.phone}</a>`).join('')}
+            rel="noopener noreferrer">${contact.name}</a>`).join('')}
         <button id="depositoWaClose" type="button">Cerrar</button>
       </section>
     </div>`;
