@@ -70,7 +70,7 @@
       if (!button) return;
       const active = button.dataset.sort === sortKey;
       th.setAttribute('aria-sort', active ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none');
-      button.querySelector('span').textContent = active ? (sortDirection === 'asc' ? ' ▲' : ' ▼') : ' ↕';
+      button.querySelector('span').textContent = active ? (sortDirection === 'asc' ? ' ▲' : ' ▼') : '';
     });
   }
 
@@ -82,7 +82,6 @@
       const hint = document.createElement('span');
       button.type = 'button';
       button.dataset.sort = keys[index];
-      hint.textContent = ' ↕';
       button.append(document.createTextNode(label), hint);
       button.addEventListener('click', () => {
         sortDirection = sortKey === keys[index] && sortDirection === 'asc' ? 'desc' : 'asc';
