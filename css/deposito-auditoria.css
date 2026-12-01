@@ -29,6 +29,10 @@
   font-weight: 700;
 }
 
+.deposito-auditoria-filters label[for="auditoria-codigo"] {
+  flex: 1 1 100%;
+}
+
 .deposito-auditoria-filters input,
 .deposito-auditoria-filters select {
   min-height: 40px;

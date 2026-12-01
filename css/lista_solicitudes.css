@@ -34,6 +34,17 @@ h2 {
   border-radius: 4px;
 }
 
+.buscador-acciones #buscador {
+  flex-basis: 100%;
+}
+
+#solicitudes-app .container > input[type="search"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0;
+}
+
 .buscador-acciones {
   display: flex;
   flex-wrap: wrap;

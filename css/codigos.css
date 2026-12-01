@@ -6,8 +6,9 @@
 }
 
 #codigos-search {
-  display: flex;
-  width: 80%;
+  display: block;
+  width: min(75%, 1100px);
+  box-sizing: border-box;
   padding: 10px;
   margin: 0 auto;
   border: 1px solid #ccc;
@@ -32,7 +33,13 @@
 }
 
 #codigos-admin-actions {
-  text-align: center;
+  width: min(75%, 1100px);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.codigos-upload-button {
+  margin: 0 0 12px;
 }
 
 #codigos-table-wrap {
@@ -133,6 +140,14 @@
 }
 
 @media (max-width: 800px) {
+  #codigos-admin-actions {
+    width: 92vw;
+  }
+
+  #codigos-search {
+    width: 92vw;
+  }
+
   #codigos-table-wrap,
   #codigos-solicitudes {
     width: 92vw;

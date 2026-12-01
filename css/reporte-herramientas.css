@@ -224,6 +224,10 @@ tr:focus-visible,
   transition: border-color .15s, background-color .15s;
 }
 
+.filtros #q {
+  grid-column: 1 / -1;
+}
+
 .filtros input::placeholder {
   color: #6b7280;
 }

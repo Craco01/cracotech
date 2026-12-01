@@ -166,13 +166,16 @@
 }
 
 .maintenance-whatsapp-overlay {
+    --wa-marfil: #eee3cc;
+    --wa-negro: #151515;
+    --wa-turquesa: #00c2b5;
     position: fixed;
     inset: 0;
     z-index: 999;
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgb(0 0 0 / 50%);
+    background: rgb(21 21 21 / 72%);
 }
 
 .maintenance-whatsapp-overlay.is-visible {
@@ -186,44 +189,58 @@
     width: 280px;
     max-width: calc(100% - 40px);
     padding: 20px;
-    border-radius: 16px;
-    background: #a9a9a9;
-    box-shadow: 0 4px 8px rgb(0 0 0 / 50%);
+    border: 1px solid var(--wa-negro);
+    border-radius: 12px;
+    background: var(--wa-marfil);
+    color: var(--wa-negro);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
     box-sizing: border-box;
     text-align: center;
 }
 
 .maintenance-whatsapp-card h2 {
     margin: 0 0 12px;
-    color: #f1f1f1;
+    color: var(--wa-negro);
 }
 
 .maintenance-whatsapp-card a {
     display: block;
     margin: 8px 0;
     padding: 10px;
-    border-radius: 4px;
-    background: #007bff;
-    color: #fff;
+    border: 1px solid var(--wa-negro);
+    border-radius: 6px;
+    background: var(--wa-negro);
+    color: var(--wa-marfil);
     text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
 }
 
 .maintenance-whatsapp-card a:hover {
-    background: darkblue;
+    background: var(--wa-turquesa);
+    color: var(--wa-negro);
     font-weight: 700;
+}
+
+.maintenance-whatsapp-card :focus-visible {
+    outline: 3px solid var(--wa-turquesa);
+    outline-offset: 2px;
 }
 
 .maintenance-whatsapp-card button {
     margin-top: 15px;
     padding: 8px 12px;
-    border: 0;
-    border-radius: 4px;
-    background: #ccc;
+    border: 1px solid var(--wa-negro);
+    border-radius: 6px;
+    background: var(--wa-turquesa);
+    color: var(--wa-negro);
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color .15s ease;
 }
 
 .maintenance-whatsapp-card button:hover {
-    background: #8f8c8c;
+    background: #009b91;
 }
 
 @media (max-width: 768px) {

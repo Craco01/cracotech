@@ -28,10 +28,10 @@ button:disabled { opacity: .65; cursor: wait; }
 .estado { min-height: 1.4rem; margin: .75rem 0 0; color: #a1261e; }
 .barra-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
 .texto-secundario { margin: .3rem 0 0; font-size: .9rem; }
-.barra-filtros { max-width: 520px; margin: 1rem 0; }
+.barra-filtros { width: 100%; max-width: none; margin: 1rem 0; }
 .buscador { color: #31454d; font-size: .9rem; }
 .filtros th { padding-top: .4rem; background: #f8fafb; }
-.filtros input, .filtros select { min-width: 100px; min-height: 2.25rem; padding: .35rem .45rem; font: inherit; font-size: .86rem; font-weight: 400; }
+.filtros input, .filtros select { width: 100%; min-width: 0; min-height: 2.25rem; box-sizing: border-box; padding: .35rem .45rem; font: inherit; font-size: .86rem; font-weight: 400; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .tabla-contenedor { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
