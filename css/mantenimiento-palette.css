@@ -38,3 +38,6 @@ body.maintenance-layout :is(.card, .technical-card):hover {
 body.maintenance-layout :focus-visible {
   outline-color: var(--maintenance-blue);
 }
+body.maintenance-layout .global-shell-header .nav-bar .list-bar {
+  background-color: var(--maintenance-blue);
+}
