@@ -166,9 +166,9 @@
 }
 
 .maintenance-whatsapp-overlay {
-    --wa-marfil: #eee3cc;
-    --wa-negro: #151515;
-    --wa-turquesa: #00c2b5;
+    --wa-marfil: #ffffff;
+    --wa-negro: #0a3c91;
+    --wa-turquesa: #00bfff;
     position: fixed;
     inset: 0;
     z-index: 999;
