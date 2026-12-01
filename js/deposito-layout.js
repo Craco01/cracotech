@@ -37,8 +37,8 @@
           aria-controls="depositoNavLinks" aria-expanded="false">☰</button>
         <div class="deposito-nav-links" id="depositoNavLinks">
           <a href="${depositoRoot}#inicio">Inicio</a>
-          <a href="${depositoRoot}inventario/">Inventario</a>
-          <a href="${depositoRoot}productos/">Productos</a>
+          <a href="${depositoRoot}#secciones">Inventario</a>
+          <a href="${depositoRoot}#productos">Productos</a>
           <a href="${depositoRoot}panel-inventario/">Panel</a>
           <a href="${depositoRoot}#contacto" data-deposito-contact-link>Contacto</a>
           <a href="${frontendPath}">Autor</a>

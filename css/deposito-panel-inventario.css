@@ -357,3 +357,7 @@ html.deposito-dashboard-embedded .deposito-dashboard-progress {
     width: 100%;
   }
 }
+.deposito-main > .deposito-panel[id] {
+  scroll-margin-top: 64px;
+}
+
