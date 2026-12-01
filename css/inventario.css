@@ -43,10 +43,12 @@
 }
 
 #inventario-search {
-  display: flex;
-  width: 80%;
+  display: block;
+  width: min(98%, 1600px);
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 10px;
-  margin: 0 auto;
+  margin: 0 auto 12px;
   border: 1px solid #ccc;
   border-radius: 5px;
 }
@@ -126,10 +128,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
-  width: min(90%, 1300px);
-  margin: 0 auto 14px;
+  width: auto;
+  margin: 0;
   color: #fff;
 }
 
@@ -143,6 +145,10 @@
   border: 1px solid #ccc;
   border-radius: 5px;
   font: inherit;
+}
+
+.inventario-context-controls .inventario-view-controls {
+  color: inherit;
 }
 
 #inventario-view-status {
@@ -252,6 +258,7 @@ body.deposito-inventario-page .deposito-inventario {
 body.deposito-inventario-page #inventario-table-wrap {
   width: min(98%, 1600px);
   min-width: 0;
+  margin-top: 0;
   overflow-x: hidden;
 }
 
@@ -261,7 +268,7 @@ body.deposito-inventario-page #inventario-table {
 
 body.deposito-inventario-page #inventario-table th,
 body.deposito-inventario-page #inventario-table td {
-  padding: 7px 8px;
+  padding: 6px 8px;
   overflow-wrap: anywhere;
 }
 
@@ -308,16 +315,19 @@ body.deposito-inventario-page #inventario-table .inventario-delete-button {
 
 .inventario-sort {
   display: flex;
+  min-height: 0;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 8px;
+  gap: 4px;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   font-weight: 700;
+  font-size: .88em;
+  line-height: 1.1;
   text-align: left;
   cursor: pointer;
 }
@@ -338,7 +348,7 @@ body.deposito-inventario-page #inventario-table .inventario-delete-button {
   outline-offset: 2px;
 }
 
-.inventario-sort span { min-width: 0.8em; }
+.inventario-sort span { flex: none; white-space: nowrap; font-size: .65em; line-height: 1; }
 
 #inventario-table td.inventario-diferencia--negativa {
   background-color: #fef08a;

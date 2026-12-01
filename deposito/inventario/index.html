@@ -8,7 +8,7 @@
         <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
         <link rel="stylesheet" href="../../css/styles.css">
         <link rel="stylesheet" href="../../css/deposito.css">
-        <link rel="stylesheet" href="../../css/inventario.css?v=20261130-1">
+        <link rel="stylesheet" href="../../css/inventario.css?v=20261201-1">
         <link rel="stylesheet" href="../../css/report-pagination.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script src="../../js/deposito-api-config.js"></script>
@@ -28,15 +28,15 @@
           <select id="inventario-deposito" aria-label="Seleccionar depósito"></select>
           <label for="inventario-version">Versión</label>
           <select id="inventario-version" aria-label="Seleccionar versión del inventario"></select>
+          <div id="inventario-view-controls" class="inventario-view-controls" hidden>
+            <label for="inventario-view">Vista del inventario</label>
+            <select id="inventario-view" aria-label="Seleccionar vista del inventario">
+              <option value="general">Inventario general</option>
+              <option value="asignado">Mi inventario asignado</option>
+            </select>
+            <span id="inventario-view-status" role="status" aria-live="polite"></span>
+          </div>
           <span id="inventario-write-status" role="status" aria-live="polite"></span>
-        </div>
-        <div id="inventario-view-controls" class="inventario-view-controls" hidden>
-          <label for="inventario-view">Vista del inventario</label>
-          <select id="inventario-view" aria-label="Seleccionar vista del inventario">
-            <option value="general">Inventario general</option>
-            <option value="asignado">Mi inventario asignado</option>
-          </select>
-          <span id="inventario-view-status" role="status" aria-live="polite"></span>
         </div>
         <input type="search" id="inventario-search" aria-label="Buscar en el inventario por código o producto" placeholder="Buscar por código o producto…">
 
