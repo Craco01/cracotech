@@ -14,6 +14,8 @@
   let counters = [];
   let assignments = [];
   let savedPlan = null;
+  let replacingSavedPlan = false;
+  let assignmentSnapshotComplete = true;
   const isActive = user => user.activo === true || Number(user.activo) === 1;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -56,35 +58,78 @@
     versionSelect.disabled = false;
     $('distribution-results').hidden = true;
     savedPlan = null;
+    replacingSavedPlan = false;
+    $('distribution-overwrite-note').hidden = true;
     if (selectedVersion) await loadSavedPlan();
     refreshGenerateState();
   }
   async function loadSavedPlan() {
     const params = new URLSearchParams({ depositoId: String(selectedDepot.id), cargaId: String(selectedVersion.id) });
     savedPlan = await getJson(`/inventario/repartos?${params}`);
+    replacingSavedPlan = Boolean(savedPlan);
+    assignmentSnapshotComplete = !savedPlan || savedPlan.articulosCompleto === true;
+    $('distribution-overwrite-note').hidden = !replacingSavedPlan;
+    $('distribution-save').textContent = replacingSavedPlan ? 'Sobrescribir reparto guardado' : 'Guardar asignaciones';
     if (!savedPlan) return;
     countInput.value = String(savedPlan.contadorCount);
     const teams = Array.from({ length: savedPlan.contadorCount }, (_, index) => {
       const numero = index + 1;
       const savedCounter = savedPlan.contadores.find(item => Number(item.numero) === numero);
       const user = counters.find(item => String(item.id) === String(savedCounter?.usuarioId));
-      return { number: numero, load: 0, locations: [], user: user || (savedCounter ? {
+      return { number: numero, load: 0, locations: [], unlocatedCodes: [], user: user || (savedCounter ? {
         id: savedCounter.usuarioId ?? '', nombre: savedCounter.nombre, username: savedCounter.username,
         activo: savedCounter.activo, rol: savedCounter.rol
       } : null) };
     });
-    const locations = savedPlan.ubicaciones.map(item => ({
-      name: item.ubicacion,
-      count: Number(item.items),
-      team: Number(item.contadorNumero)
-    }));
-    locations.forEach(location => {
-      const team = teams[location.team - 1];
-      if (team) { team.locations.push(location); team.load += location.count; }
+    const locations = [];
+    if (assignmentSnapshotComplete) {
+      const groups = new Map();
+      savedPlan.articulos.forEach(item => {
+        const team = teams[Number(item.contadorNumero) - 1];
+        if (!team) return;
+        team.load += 1;
+        if (item.ubicacionSnapshot === null) {
+          team.unlocatedCodes.push(String(item.codigo));
+          return;
+        }
+        const key = `${team.number}\u0000${item.ubicacionSnapshot}`;
+        if (!groups.has(key)) groups.set(key, {
+          name: item.ubicacionSnapshot, count: 0, items: [], team: team.number
+        });
+        const location = groups.get(key);
+        location.count += 1;
+        location.items.push({ Codigo: String(item.codigo), Ubicacion: item.ubicacionSnapshot });
+      });
+      for (const location of groups.values()) {
+        teams[location.team - 1].locations.push(location);
+        locations.push(location);
+      }
+    } else {
+      savedPlan.ubicaciones.forEach(item => {
+        const location = {
+          name: item.ubicacion, count: Number(item.items), team: Number(item.contadorNumero)
+        };
+        const team = teams[location.team - 1];
+        if (team) { team.locations.push(location); team.load += location.count; }
+        locations.push(location);
+      });
+    }
+    teams.forEach(team => {
+      if (!team.unlocatedCodes.length) return;
+      const location = {
+        name: 'Artículos sin ubicación (asignados individualmente)',
+        count: team.unlocatedCodes.length,
+        team: team.number,
+        sinUbicacion: true
+      };
+      team.locations.push(location);
+      locations.push(location);
     });
     render({ teams, locations });
     $('distribution-save').disabled = true;
-    setStatus(`Asignación guardada el ${String(savedPlan.actualizadoEn || savedPlan.creadoEn).slice(0, 16)}.`);
+    setStatus(!assignmentSnapshotComplete
+      ? 'Este reparto guardado no conserva las ubicaciones y asignaciones por artículo. Genera y sobrescribe el reparto para fijar la asignación actual.'
+      : `Asignación guardada el ${String(savedPlan.actualizadoEn || savedPlan.creadoEn).slice(0, 16)}.`);
   }
   async function loadAllInventory() {
     const all = [];
@@ -101,30 +146,14 @@
     }
     return all;
   }
-  function balance(rows, count) {
-    const groups = new Map();
-    rows.forEach(row => {
-      const location = String(row.Ubicacion ?? '').trim() || 'Sin ubicación';
-      if (!groups.has(location)) groups.set(location, []);
-      groups.get(location).push(row);
-    });
-    const locations = [...groups].map(([name, items]) => ({ name, count: items.length, items }))
-      .sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, 'es'));
-    const teams = Array.from({ length: count }, (_, index) => ({ number: index + 1, load: 0, locations: [] }));
-    locations.forEach(location => {
-      const team = teams.reduce((min, current) => current.load < min.load ? current : min);
-      team.locations.push(location);
-      team.load += location.count;
-      location.team = team.number;
-    });
-    return { teams, locations };
-  }
   function render(result) {
     assignments = result.teams;
     const totalItems = result.locations.reduce((sum, location) => sum + location.count, 0);
-    $('distribution-summary').textContent = `${totalItems.toLocaleString('es')} ítems · ${result.locations.length.toLocaleString('es')} ubicaciones · ${result.teams.length} contadores en el reparto`;
+    const locatedCount = result.locations.filter(location => !location.sinUbicacion).length;
+    const unlocatedCount = result.teams.reduce((sum, team) => sum + team.unlocatedCodes.length, 0);
+    $('distribution-summary').textContent = `${totalItems.toLocaleString('es')} artículos · ${locatedCount.toLocaleString('es')} ubicaciones · ${unlocatedCount.toLocaleString('es')} artículos sin ubicación repartidos individualmente · ${result.teams.length} contadores`;
     $('distribution-teams').innerHTML = result.teams.map(team => `
-      <article class="distribution-team"><div class="distribution-team-top"><div><h3>Contador ${team.number}</h3><p>${team.load.toLocaleString('es')} ítems · ${team.locations.length} ubicaciones</p></div></div>
+      <article class="distribution-team"><div class="distribution-team-top"><div><h3>Contador ${team.number}</h3><p>${team.load.toLocaleString('es')} artículos · ${team.locations.filter(location => !location.sinUbicacion).length} ubicaciones</p></div></div>
       ${isAdministrator
         ? `<label>Usuario asignado<select data-team="${team.number}"><option value="">Seleccionar contador…</option>${counters.map(user => `<option value="${user.id}"${String(team.user?.id) === String(user.id) ? ' selected' : ''}>${escapeHtml(user.nombre)} (${escapeHtml(user.username)})</option>`).join('')}${team.user && !counters.some(user => String(user.id) === String(team.user.id)) ? `<option value="${escapeHtml(team.user.id)}" selected disabled>${escapeHtml(team.user.nombre)} (${escapeHtml(team.user.username)}) · inactivo</option>` : ''}</select></label>`
         : `<p class="distribution-assignee"><strong>Usuario asignado:</strong> ${team.user ? `${escapeHtml(team.user.nombre)} (${escapeHtml(team.user.username)})` : 'Sin asignar'}</p>`}
@@ -141,7 +170,8 @@
   }
   function updateSaveState() {
     const selects = [...$('distribution-teams').querySelectorAll('select[data-team]')];
-    $('distribution-save').disabled = !selects.length || selects.some(select => !select.value || select.selectedOptions[0]?.disabled);
+    $('distribution-save').disabled = !assignmentSnapshotComplete || !selects.length ||
+      selects.some(select => !select.value || select.selectedOptions[0]?.disabled);
   }
   $('distribution-teams').addEventListener('change', event => {
     if (!event.target.matches('select[data-team]')) return;
@@ -156,6 +186,7 @@
   depotSelect.addEventListener('change', async () => {
     selectedDepot = depots.find(item => String(item.id) === depotSelect.value) || null;
     selectedVersion = null;
+    assignmentSnapshotComplete = true;
     if (!selectedDepot) return;
     try {
       assignments = [];
@@ -171,6 +202,7 @@
     $('distribution-results').hidden = true;
     assignments = [];
     savedPlan = null;
+    assignmentSnapshotComplete = true;
     if (selectedVersion && selectedDepot) {
       try {
         await loadSavedPlan();
@@ -189,12 +221,18 @@
     setStatus('Cargando el inventario y calculando el balanceo…');
     try {
       const rows = await loadAllInventory();
-      const next = balance(rows, Number(countInput.value));
+      const next = DepositoDistribucionBalance.balance(rows, Number(countInput.value));
+      const wasSavedPlan = replacingSavedPlan;
       const previousUsers = new Map(assignments.map(team => [team.number, team.user]));
       next.teams.forEach(team => { team.user = previousUsers.get(team.number) || null; });
       render(next);
       savedPlan = null;
-      setStatus(`Reparto calculado para «${selectedDepot.nombre}». Guarda las asignaciones para conservarlas en el backend.`);
+      assignmentSnapshotComplete = true;
+      $('distribution-save').textContent = wasSavedPlan ? 'Sobrescribir reparto guardado' : 'Guardar asignaciones';
+      $('distribution-overwrite-note').hidden = !wasSavedPlan;
+      setStatus(wasSavedPlan
+        ? `Reparto recalculado para «${selectedDepot.nombre}». Al guardarlo se reemplazará la asignación anterior.`
+        : `Reparto calculado para «${selectedDepot.nombre}». Guarda las asignaciones para conservarlas en el backend.`);
     } catch (error) { setStatus(error.message || 'No se pudo generar el reparto.', true); }
     finally { refreshGenerateState(); }
   });
@@ -211,12 +249,27 @@
           cargaId: selectedVersion.id,
           contadorCount: assignments.length,
           contadores: assignments.map(team => ({ numero: team.number, usuarioId: Number(team.user?.id) })),
-          ubicaciones: assignments.flatMap(team => team.locations.map(location => ({ ubicacion: location.name, contadorNumero: team.number })))
+          ubicaciones: assignments.flatMap(team => team.locations.filter(location => !location.sinUbicacion)
+            .map(location => ({ ubicacion: location.name, contadorNumero: team.number }))),
+          articulos: assignments.flatMap(team => [
+            ...team.locations.filter(location => !location.sinUbicacion).flatMap(location =>
+              location.items.map(item => ({
+                codigo: String(item.Codigo), ubicacion: location.name, contadorNumero: team.number
+              }))
+            ),
+            ...team.unlocatedCodes.map(codigo => ({
+              codigo, ubicacion: null, contadorNumero: team.number
+            }))
+          ])
         })
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
       savedPlan = result;
+      replacingSavedPlan = true;
+      assignmentSnapshotComplete = true;
+      $('distribution-overwrite-note').hidden = false;
+      $('distribution-save').textContent = 'Sobrescribir reparto guardado';
       saveButton.disabled = true;
       setStatus(`Asignaciones guardadas en el backend para «${selectedDepot.nombre}».`);
     } catch (error) {

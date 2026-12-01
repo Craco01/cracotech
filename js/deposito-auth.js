@@ -61,8 +61,9 @@
     navLinks.querySelectorAll('[data-deposito-admin-link]').forEach(link => link.remove());
     navLinks.querySelectorAll('[data-deposito-auditoria-link]').forEach(link => link.remove());
     const role = sessionStorage.getItem(ROLE_KEY);
-    const distributeInventoryLink = document.getElementById('inventario-distribute-link');
-    if (distributeInventoryLink) distributeInventoryLink.hidden = !canManageDepositos(role);
+    document.querySelectorAll('[data-deposito-distribution-link]').forEach(link => {
+      link.hidden = !canManageDepositos(role);
+    });
     const manageDepositosLink = document.querySelector('[data-deposito-admin-home-link]');
     if (manageDepositosLink) manageDepositosLink.hidden = !canManageDepositos(role);
     if (role === 'administrador') {

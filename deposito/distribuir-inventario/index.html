@@ -13,13 +13,13 @@
   <script src="../../js/site-dialogs.js"></script>
 </head>
 <body class="deposito-distribucion-page">
-  <main class="distribution-page">
+  <main class="deposito-main distribution-page">
     <header class="distribution-heading">
-      <div><p class="distribution-eyebrow">INVENTARIO · PLANIFICACIÓN</p><h1>Distribuir inventario</h1>
+      <div><p class="deposito-eyebrow">INVENTARIO · PLANIFICACIÓN</p><h1>Distribuir inventario</h1>
         <p>Reparte ubicaciones completas entre contadores, procurando equilibrar la cantidad de ítems.</p></div>
       <a class="distribution-back" href="../inventario/">Volver al inventario</a>
     </header>
-    <section class="distribution-card">
+    <section class="deposito-panel distribution-card">
       <h2>1. Elegir inventario y equipo</h2>
       <div class="distribution-controls">
         <label>Depósito<select id="distribution-depot" required><option value="">Cargando depósitos…</option></select></label>
@@ -27,12 +27,13 @@
         <label>Número de contadores<input id="distribution-count" type="number" min="1" max="100" value="2" required></label>
         <button id="distribution-generate" type="button" disabled>Generar reparto</button>
       </div>
+      <p class="distribution-note" id="distribution-overwrite-note" hidden>Este inventario ya tiene un reparto guardado. Al guardar el nuevo cálculo, se reemplazarán las asignaciones anteriores.</p>
       <p class="distribution-status" id="distribution-status" role="status" aria-live="polite">Cargando datos…</p>
     </section>
-    <section class="distribution-card" id="distribution-results" hidden>
+    <section class="deposito-panel distribution-card" id="distribution-results" hidden>
       <div class="distribution-results-head"><div><h2>2. Asignar contadores</h2><p id="distribution-summary"></p></div>
         <div class="distribution-result-actions"><button id="distribution-save" type="button">Guardar asignaciones</button><button id="distribution-print" type="button" class="distribution-secondary">Imprimir / guardar PDF</button></div></div>
-      <p class="distribution-note">Cada ubicación se entrega completa a un contador. El balanceo usa el número de códigos de producto en cada ubicación.</p>
+      <p class="distribution-note">Las ubicaciones identificadas se asignan completas. Los artículos sin ubicación se reparten uno por uno al contador con menor carga para equilibrar el total.</p>
       <div id="distribution-teams" class="distribution-teams"></div>
       <h2 class="distribution-locations-title">Detalle por ubicación</h2>
       <div class="distribution-table-wrap"><table><thead><tr><th>Ubicación</th><th>Ítems</th><th>Contador</th><th>Usuario asignado</th></tr></thead><tbody id="distribution-location-rows"></tbody></table></div>
@@ -40,6 +41,7 @@
   </main>
   <script src="../../js/deposito-layout.js"></script>
   <script src="../../js/deposito-auth.js"></script>
+  <script src="../../js/deposito-distribucion-balance.js"></script>
   <script src="../../js/distribuir-inventario.js"></script>
 </body>
 </html>

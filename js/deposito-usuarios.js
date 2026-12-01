@@ -76,7 +76,7 @@
       <tr>
         <td>${escapeHtml(user.nombre)}</td>
         <td>${escapeHtml(user.username)}</td>
-        <td>${escapeHtml(user.email)}</td>
+        <td>${escapeHtml(user.email || '—')}</td>
         <td>${escapeHtml(user.rol)}</td>
         <td><span class="user-status${isActive(user) ? '' : ' inactive'}">${isActive(user) ? 'Activo' : 'Desactivado'}</span></td>
         <td>${escapeHtml(user.ultimo_acceso || '—')}</td>
@@ -99,7 +99,7 @@
     editingUser = user;
     form.elements.nombre.value = user.nombre;
     form.elements.username.value = user.username;
-    form.elements.email.value = user.email;
+    form.elements.email.value = user.email || '';
     form.elements.rol.value = user.rol;
     form.elements.activo.value = String(isActive(user));
     form.elements.password.value = '';
