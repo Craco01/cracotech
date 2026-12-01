@@ -9,8 +9,9 @@ section{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 #deposito-selector{width:min(100%,520px);padding:9px 10px;border:1px solid var(--line);border-radius:5px;font:inherit}
 #deposito-selector-status{min-height:1.2em;margin:6px 0;color:var(--muted)}
 h2{font-size:16px;margin:0 0 12px}
-.drop{display:block;border:2px dashed var(--line);border-radius:8px;padding:28px;text-align:center;cursor:pointer;color:var(--mut)}
-.drop:hover,.drop.on{border-color:var(--ac);color:var(--ink)}
+.drop{display:block;border:2px dashed var(--line);border-radius:8px;padding:20px;text-align:center;cursor:pointer;color:var(--ac)}
+.drop span{display:inline-block;font-size:clamp(1rem,2vw,1.25rem);line-height:1.4;color:inherit;transition:none}
+.drop:hover,.drop.on{border-color:var(--ac);color:var(--ac)}
 .drop input{display:none}
 #campos-detalle{margin-top:14px}
 #campos-detalle summary{color:var(--ac);font-weight:600;cursor:pointer}
