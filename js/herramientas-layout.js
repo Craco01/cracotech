@@ -9,7 +9,7 @@
   const authorRoot = frontendRoot.pathname;
   const themeStylesheet = document.createElement('link');
   themeStylesheet.rel = 'stylesheet';
-  themeStylesheet.href = new URL('css/herramientas-theme-dev.css', frontendRoot).href;
+  themeStylesheet.href = new URL('css/herramientas-theme-dev.css?v=20261201-1', frontendRoot).href;
   const currentPath = location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
   const panelToolsPath = `${toolsRoot}panel-herramientas`;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1' &&
@@ -22,7 +22,7 @@
     `${toolsRoot}usuarios`
   ];
   const ensureWhatsAppStyles = () => {
-    ['css/footer-estilo.css', 'css/login-modulos.css'].forEach(path => {
+    ['css/footer-estilo.css?v=20261201-1', 'css/login-modulos.css'].forEach(path => {
       const stylesheetUrl = new URL(path, frontendRoot).href;
       const alreadyLoaded = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
         .some(link => link.href === stylesheetUrl);

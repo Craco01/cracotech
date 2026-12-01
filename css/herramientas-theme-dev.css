@@ -224,4 +224,34 @@
   body.tools-layout :focus-visible {
     outline-color: var(--turquesa-surf);
   }
+
+  body.tools-layout .maintenance-whatsapp-overlay {
+    --wa-marfil: var(--marfil-antiguo);
+    --wa-negro: var(--negro-piano);
+    --wa-turquesa: var(--turquesa-surf);
+    background: rgb(21 21 21 / 72%);
+  }
+
+  body.tools-layout .maintenance-whatsapp-card {
+    border-color: var(--turquesa-surf);
+    background: var(--marfil-antiguo);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout .maintenance-whatsapp-card h2 { color: var(--negro-piano); }
+  body.tools-layout .maintenance-whatsapp-card a {
+    border-color: var(--negro-piano);
+    background: var(--negro-piano);
+    color: var(--marfil-antiguo);
+  }
+  body.tools-layout .maintenance-whatsapp-card a:hover {
+    background: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+  body.tools-layout .maintenance-whatsapp-card button {
+    border-color: var(--negro-piano);
+    background: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+  body.tools-layout .maintenance-whatsapp-card :focus-visible { outline-color: var(--turquesa-surf); }
 }

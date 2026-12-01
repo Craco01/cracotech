@@ -23,7 +23,7 @@
     stylesheet.href = url;
     document.head.append(stylesheet);
   };
-  ensureStylesheet('css/footer-estilo.css');
+  ensureStylesheet('css/footer-estilo.css?v=20261201-1');
   ensureStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
   ensureStylesheet('css/deposito-palette.css');
   ensureStylesheet('css/login-modulos.css');
