@@ -66,3 +66,24 @@ body.maintenance-layout .timeline .content:hover {
 body.maintenance-layout .timeline .content:hover :is(h3, p) {
   color: var(--maintenance-blue);
 }
+body.maintenance-layout .informaciones .option-list li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--maintenance-green);
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+body.maintenance-layout .informaciones .option-list li::marker,
+body.maintenance-layout .informaciones .option-list a,
+body.maintenance-layout .informaciones .option-list i {
+  color: var(--maintenance-smoke);
+}
+
+body.maintenance-layout .informaciones .option-list li:hover {
+  background-color: var(--maintenance-smoke);
+}
+
+body.maintenance-layout .informaciones .option-list li:hover :is(a, i),
+body.maintenance-layout .informaciones .option-list li:hover::marker {
+  color: var(--maintenance-blue);
+}

@@ -11,7 +11,7 @@
   const mapUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3601.6318628140593!2d-57.49297322382588!3d-25.48396533503066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945c525ca4d7e83b%3A0xa27d522bed160530!2sMetal%C3%BArgica%20Vera%20S.R.L!5e0!3m2!1ses!2spy!4v1781532505861!5m2!1ses!2spy';
 
   function ensureContactStyles() {
-    ['css/footer-estilo.css?v=20261201-2', 'css/login-modulos.css', 'css/mantenimiento-palette.css?v=20261201-5'].forEach(path => {
+    ['css/footer-estilo.css?v=20261201-2', 'css/login-modulos.css', 'css/mantenimiento-palette.css?v=20261201-6'].forEach(path => {
       const stylesheetUrl = new URL(path, siteRoot);
       const alreadyLoaded = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
         .some(link => link.href === stylesheetUrl.href);
