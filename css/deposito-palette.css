@@ -396,17 +396,23 @@ body.deposito-reporte-page {
 
 #depositoWaModal .maintenance-whatsapp-card a {
   border: 1px solid var(--deposito-yellow);
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
+}
+
+#depositoWaModal .maintenance-whatsapp-card a:hover {
   background: var(--deposito-fuchsia);
   color: var(--deposito-onyx);
 }
 
-#depositoWaModal .maintenance-whatsapp-card a:hover {
-  background: var(--deposito-yellow);
-  color: var(--deposito-onyx);
+#depositoWaModal .maintenance-whatsapp-card button {
+  border: 1px solid var(--deposito-yellow);
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
 }
 
-#depositoWaModal .maintenance-whatsapp-card button {
-  background: var(--deposito-yellow);
+#depositoWaModal .maintenance-whatsapp-card button:hover {
+  background: var(--deposito-fuchsia);
   color: var(--deposito-onyx);
 }
 
