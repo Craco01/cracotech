@@ -215,9 +215,9 @@
     transition: background-color .15s ease, color .15s ease;
 }
 
-.maintenance-whatsapp-card a:hover {
-    background: var(--wa-turquesa);
-    color: var(--wa-negro);
+body:not(.tools-layout) #waModal .maintenance-whatsapp-card a:hover {
+    background: #25d366;
+    color: #073b2a;
     font-weight: 700;
 }
 
@@ -239,8 +239,9 @@
     transition: background-color .15s ease;
 }
 
-.maintenance-whatsapp-card button:hover {
-    background: #009b91;
+body:not(.tools-layout) #waModal .maintenance-whatsapp-card button:hover {
+    background: #25d366;
+    color: #073b2a;
 }
 
 @media (max-width: 768px) {

@@ -22,7 +22,7 @@
     `${toolsRoot}usuarios`
   ];
   const ensureWhatsAppStyles = () => {
-    ['css/footer-estilo.css?v=20261201-1', 'css/login-modulos.css'].forEach(path => {
+    ['css/footer-estilo.css?v=20261201-2', 'css/login-modulos.css'].forEach(path => {
       const stylesheetUrl = new URL(path, frontendRoot).href;
       const alreadyLoaded = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
         .some(link => link.href === stylesheetUrl);
