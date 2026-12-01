@@ -106,11 +106,11 @@
 
 .inventario-context-controls {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: min(90%, 1300px);
+  width: min(98%, 1600px);
   margin: 0 auto 14px;
   color: #fff;
 }
@@ -126,7 +126,7 @@
 
 .inventario-view-controls {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
@@ -164,6 +164,13 @@
 
 #inventario-write-toggle {
   cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .inventario-context-controls,
+  .inventario-view-controls {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 600px) {
