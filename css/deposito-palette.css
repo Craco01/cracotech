@@ -387,11 +387,11 @@ body.deposito-reporte-page {
 
 #depositoWaModal .maintenance-whatsapp-card {
   border: 2px solid var(--deposito-fuchsia);
-  background: var(--deposito-onyx);
+  background: var(--deposito-yellow);
 }
 
 #depositoWaModal .maintenance-whatsapp-card h2 {
-  color: var(--deposito-yellow);
+  color: var(--deposito-onyx);
 }
 
 #depositoWaModal .maintenance-whatsapp-card a {
