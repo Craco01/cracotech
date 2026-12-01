@@ -87,3 +87,18 @@ body.maintenance-layout .informaciones .option-list li:hover :is(a, i),
 body.maintenance-layout .informaciones .option-list li:hover::marker {
   color: var(--maintenance-blue);
 }
+body.maintenance-layout .technical-card {
+  border-color: var(--maintenance-green);
+  background-color: var(--maintenance-green);
+  color: var(--maintenance-smoke);
+}
+
+body.maintenance-layout .technical-card:hover {
+  border-color: #d7dce5;
+  background-color: var(--maintenance-smoke);
+  color: var(--maintenance-blue);
+}
+
+body.maintenance-layout .technical-card:focus-visible {
+  outline-color: var(--maintenance-green);
+}
