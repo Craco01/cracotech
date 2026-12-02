@@ -66,9 +66,80 @@
   text-align: center;
 }
 #report-status { flex-basis: 100%; }
+#reporte-preview-dialog {
+  width: min(96vw, 1200px);
+  height: min(92vh, 900px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid #39363b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f2f2f2;
+  color: #161517;
+}
+#reporte-preview-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+#reporte-preview-dialog .reporte-preview-toolbar {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #161517;
+  color: #f3cf1f;
+}
+#reporte-preview-dialog .reporte-preview-toolbar > div { display: flex; gap: 8px; }
+#reporte-preview-dialog button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #f3cf1f;
+  border-radius: 5px;
+  background: #f3cf1f;
+  color: #161517;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#reporte-preview-dialog iframe { display: block; width: 100%; height: calc(100% - 54px); border: 0; background: #fff; }
 @media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  html, body, .deposito-main, .reporte-valorizado {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #161517 !important;
+  }
   .reporte-valorizado .inventario-reportes-actions, .reporte-valorizado .inventario-context-controls,
-  #report-search, .reporte-valorizado .report-pagination { display: none !important; }
+  #report-search, .reporte-valorizado .report-pagination, #report-status { display: none !important; }
   .reporte-valorizado #report-table-wrap { max-height: none; overflow: visible; }
-  #report-table th { position: static; }
+  #report-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+  #report-table th, #report-table td {
+    padding: 3px 4px;
+    border: 1px solid #777;
+    color: #111 !important;
+    background: #fff !important;
+    overflow: hidden;
+  }
+  #report-table th { position: static; white-space: nowrap; }
+  #report-table th button { display: block; color: inherit; font: inherit; white-space: nowrap; }
+  #report-table th button span { display: none; }
+  #report-table th:nth-child(1), #report-table td:nth-child(1) { width: 8%; }
+  #report-table th:nth-child(2), #report-table td:nth-child(2) { width: 30%; }
+  #report-table th:nth-child(3), #report-table td:nth-child(3) { width: 7%; }
+  #report-table th:nth-child(4), #report-table td:nth-child(4),
+  #report-table th:nth-child(5), #report-table td:nth-child(5),
+  #report-table th:nth-child(6), #report-table td:nth-child(6) { width: 9%; }
+  #report-table th:nth-child(7), #report-table td:nth-child(7),
+  #report-table th:nth-child(8), #report-table td:nth-child(8) { width: 14%; }
+  #report-table td:nth-child(2) { white-space: nowrap; text-overflow: clip; }
+  #report-table tr { break-inside: avoid; page-break-inside: avoid; }
 }

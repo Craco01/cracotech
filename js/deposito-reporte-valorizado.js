@@ -124,6 +124,56 @@
     page = 0; render();
   }
 
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+
+  function buildPreview() {
+    sortRows();
+    const headings = [...document.querySelectorAll('#report-table thead th')].map(th =>
+      escapeHtml(th.textContent.trim().replace(/[▲▼]/g, '').trim()));
+    const content = filtered.map(row => {
+      const cells = [row.Codigo, row.Producto, row.UM, quantity.format(Number(row.StockF9) || 0),
+        quantity.format(Number(row.Diferencia) || 0), quantity.format(Number(row.CantidadFisica) || 0),
+        row.precioUnitario === null ? 'Sin precio' : money.format(row.precioUnitario),
+        row.precioUnitario === null ? 'Sin valorizar' : money.format((Number(row.Diferencia) || 0) * row.precioUnitario)];
+      return `<tr>${cells.map((value, index) => `<td${index >= 3 ? ' class="numeric"' : ''}>${escapeHtml(value)}</td>`).join('')}</tr>`;
+    }).join('');
+    const deposito = depositSelect.selectedOptions[0]?.textContent || '';
+    const version = versionSelect.selectedOptions[0]?.textContent || '';
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+      @page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{margin:0;color:#161517;font:9pt Arial,sans-serif}
+      h1{margin:0 0 4px;font-size:16pt}p{margin:0 0 10px;color:#444;font-size:8pt}
+      table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:8pt}th,td{padding:3px 4px;border:1px solid #777;text-align:left;overflow:hidden}
+      th{background:#161517;color:#f3cf1f;white-space:nowrap}td{background:#fff;color:#111}td:nth-child(1){width:8%}td:nth-child(2){width:30%;white-space:nowrap}
+      th:nth-child(1){width:8%}th:nth-child(2){width:30%}th:nth-child(3){width:7%}th:nth-child(4),th:nth-child(5),th:nth-child(6){width:9%}th:nth-child(7),th:nth-child(8){width:14%}
+      .numeric{text-align:right;font-variant-numeric:tabular-nums}tr{break-inside:avoid;page-break-inside:avoid}
+      @media screen{body{padding:16px;background:#fff}table{box-shadow:0 2px 8px #0002}}
+      @media print{body{padding:0}th{background:#fff;color:#111}}
+    </style></head><body><h1>Reporte valorizado de inventario</h1>
+      <p>Depósito: ${escapeHtml(deposito)} · Versión: ${escapeHtml(version)} · ${filtered.length} productos</p>
+      <table><thead><tr>${headings.map(label => `<th>${label}</th>`).join('')}</tr></thead><tbody>${content}</tbody></table>
+    </body></html>`;
+  }
+
+  function createPreviewDialog() {
+    const dialog = document.createElement('dialog');
+    dialog.id = 'reporte-preview-dialog';
+    dialog.innerHTML = `<div class="reporte-preview-toolbar"><strong>Vista previa del reporte</strong><div>
+      <button type="button" id="reporte-preview-print">Imprimir</button>
+      <button type="button" id="reporte-preview-close">Cerrar</button></div></div>
+      <iframe title="Vista previa del reporte valorizado"></iframe>`;
+    document.body.appendChild(dialog);
+    const frame = dialog.querySelector('iframe');
+    dialog.querySelector('#reporte-preview-close').addEventListener('click', () => dialog.close());
+    dialog.querySelector('#reporte-preview-print').addEventListener('click', () => {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    });
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    return dialog;
+  }
+
   async function loadVersions(depositoId, preferredId = null) {
     const current = ++request;
     versionSelect.replaceChildren(new Option('Cargando versiones…', ''));
@@ -144,7 +194,11 @@
   document.getElementById('report-search').addEventListener('input', applySearch);
   document.getElementById('report-prev').addEventListener('click', () => { page--; render(); });
   document.getElementById('report-next').addEventListener('click', () => { page++; render(); });
-  document.getElementById('reporte-print').addEventListener('click', () => window.print());
+  document.getElementById('reporte-print').addEventListener('click', () => {
+    const dialog = document.getElementById('reporte-preview-dialog') || createPreviewDialog();
+    dialog.querySelector('iframe').srcdoc = buildPreview();
+    if (!dialog.open) dialog.showModal();
+  });
   depositSelect.addEventListener('change', () => {
     const selected = deposits.find(item => String(item.id) === depositSelect.value);
     if (selected) loadVersions(selected.id).catch(error => { status.textContent = error.message; });
