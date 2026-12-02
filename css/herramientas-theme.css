@@ -1,0 +1,257 @@
+/* Paleta 60/30/10 del módulo Herramientas. */
+@media screen {
+  body.tools-layout {
+    --marfil-antiguo: #eee3cc;
+    --negro-piano: #151515;
+    --turquesa-surf: #00c2b5;
+    --primary: var(--negro-piano);
+    --primary-hover: #292929;
+    --accent: var(--turquesa-surf);
+    --accent-hover: #009b91;
+    --detail: #e6dac2;
+    --bg: var(--marfil-antiguo);
+    --text: var(--negro-piano);
+    --muted: #5b554a;
+    --border: #c9bda5;
+    --line: #c9bda5;
+    --panel: var(--marfil-antiguo);
+    --linea: #c9bda5;
+    --negro: var(--negro-piano);
+    --carbon: var(--negro-piano);
+    --cobre: var(--negro-piano);
+    --cobre-claro: #292929;
+    --oro: var(--turquesa-surf);
+    --oro-osc: #009b91;
+    --texto: var(--negro-piano);
+    --tenue: #5b554a;
+    --ok: #16735b;
+    --buscar: var(--turquesa-surf);
+    color-scheme: light;
+    background-color: var(--marfil-antiguo);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout:not(.tools-embed) {
+    background-image: linear-gradient(rgb(238 227 204 / 84%), rgb(238 227 204 / 84%)),
+      url("../img/WHerramientas.png");
+  }
+
+  body.tools-layout.tools-embed {
+    background-image: none;
+  }
+
+  body.tools-layout :is(.tools-nav, .tools-account-menu, .tools-footer,
+    .header, .top, .users-heading, .mx-header) {
+    border-color: var(--negro-piano);
+    background-color: var(--negro-piano);
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-banner {
+    border-color: var(--negro-piano);
+    background-color: var(--negro-piano);
+    color: var(--marfil-antiguo);
+    box-shadow: none;
+  }
+
+  body.tools-layout .tools-nav {
+    background-color: #080808;
+  }
+
+  body.tools-layout :is(.tools-nav-brand, .tools-nav-menu a, .tools-user-toggle,
+    .tools-account-action, .tools-footer h2, .tools-footer a, .tools-footer li > span:last-child,
+    .header h1, .header p, .top h1, .mx-header h2, .users-heading h1, .users-heading p) {
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-banner-copy :is(p, h1, span) {
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-banner-copy p {
+    color: #c9bda5;
+  }
+
+  body.tools-layout :is(.tools-nav-menu a:hover, .tools-account-action:hover,
+    .tools-user-toggle:hover, .tools-user-toggle[aria-expanded="true"]) {
+    background-color: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.tools-nav-menu a:focus-visible, .tools-account-action:focus-visible) {
+    outline-color: var(--turquesa-surf);
+  }
+
+  body.tools-layout .tools-nav-toggle span {
+    background-color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-brand-mark {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    filter: grayscale(1) brightness(0) invert(1);
+  }
+
+  body.tools-layout :is(.tools-home-section, .card, .barra, .kpi, .mx-card,
+    .users-card, .panel, .login-card, .tools-auth-card, .tools-password-card,
+    .tools-home-steps li, .tools-home-panel-preview, .table-wrap, .cont, .users-table-wrap) {
+    border-color: var(--border);
+    background-color: var(--marfil-antiguo);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.tools-home-section, .card, .users-card, .panel, .table-wrap, .cont) {
+    border-top-color: var(--border);
+  }
+
+  body.tools-layout :is(.tools-home-heading h2, .tools-home-heading > p:last-child,
+    .tools-home-eyebrow, .tools-home-steps h3, .tools-home-steps p,
+    .users-card h2, .users-section-heading p, .kpi b, .mx-card h3) {
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout .tools-home-link {
+    border: 0;
+    background-color: var(--negro-piano);
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-home-link:hover {
+    background-color: #292929;
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout :is(.tools-home-icon, .tools-home-step-number) {
+    background-color: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.tools-home-link strong, .tools-home-link small,
+    .tools-home-arrow, .tools-home-steps li:nth-child(3) h3,
+    .tools-home-steps li:nth-child(3) p) {
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-home-steps li:nth-child(3) {
+    border: 0;
+    background-color: var(--negro-piano);
+  }
+
+  body.tools-layout .tools-home-steps li {
+    border: 0;
+  }
+
+  body.tools-layout .tools-home-steps li:nth-child(1) {
+    border: 2px solid #d8d1c2;
+  }
+
+  body.tools-layout .tools-home-steps li:nth-child(2) {
+    background-color: #c4bcaa;
+  }
+
+  body.tools-layout :is(.tools-home-panel-action .atajo, .btn-primary, .btn-excel,
+    .btn-imprimir, .users-button:not(.users-button-secondary), #btnAgregar,
+    #btnCargarExcel, .tools-auth-card form > button[type="submit"],
+    .tools-password-actions button:not(#toolsPasswordCancel)) {
+    border-color: var(--negro-piano);
+    background-color: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.tools-home-panel-action .atajo, .btn-primary, .btn-excel,
+    .btn-imprimir, .users-button:not(.users-button-secondary), #btnAgregar,
+    #btnCargarExcel, .tools-auth-card form > button[type="submit"],
+    .tools-password-actions button:not(#toolsPasswordCancel)):hover {
+    background-color: var(--accent-hover);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.btn-secondary, .users-button-secondary, #toolsPasswordCancel) {
+    border-color: var(--negro-piano);
+    background-color: var(--marfil-antiguo);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.tabs, .tabs button.on, .tab.active) {
+    border-color: var(--turquesa-surf);
+  }
+
+  body.tools-layout :is(.tabs button.on, .tab.active) {
+    background-color: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(.nav button, .tabs button, .btn-secondary, .users-button-secondary) {
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(input, select, textarea) {
+    border-color: var(--border);
+    background-color: #fffaf1;
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout :is(input, select, textarea):focus-visible {
+    border-color: var(--turquesa-surf);
+    outline-color: var(--turquesa-surf);
+  }
+
+  body.tools-layout table th {
+    border-color: #393630;
+    background-color: var(--negro-piano);
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout table td {
+    border-color: var(--border);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout table tbody tr:nth-child(even) td {
+    background-color: #e6dac2;
+  }
+
+  body.tools-layout :is(.tools-footer, .tools-footer-label) {
+    color: var(--marfil-antiguo);
+  }
+
+  body.tools-layout .tools-footer li > i {
+    color: var(--turquesa-surf);
+  }
+
+  body.tools-layout :focus-visible {
+    outline-color: var(--turquesa-surf);
+  }
+
+  body.tools-layout .maintenance-whatsapp-overlay {
+    --wa-marfil: var(--marfil-antiguo);
+    --wa-negro: var(--negro-piano);
+    --wa-turquesa: var(--turquesa-surf);
+    background: rgb(21 21 21 / 72%);
+  }
+
+  body.tools-layout .maintenance-whatsapp-card {
+    border-color: var(--turquesa-surf);
+    background: var(--marfil-antiguo);
+    color: var(--negro-piano);
+  }
+
+  body.tools-layout .maintenance-whatsapp-card h2 { color: var(--negro-piano); }
+  body.tools-layout .maintenance-whatsapp-card a {
+    border-color: var(--negro-piano);
+    background: var(--negro-piano);
+    color: var(--marfil-antiguo);
+  }
+  body.tools-layout .maintenance-whatsapp-card a:hover {
+    background: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+  body.tools-layout .maintenance-whatsapp-card button {
+    border-color: var(--negro-piano);
+    background: var(--turquesa-surf);
+    color: var(--negro-piano);
+  }
+  body.tools-layout .maintenance-whatsapp-card :focus-visible { outline-color: var(--turquesa-surf); }
+}
