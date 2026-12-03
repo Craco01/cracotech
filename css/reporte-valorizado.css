@@ -30,6 +30,15 @@
   border: 1px solid #ccc;
   border-radius: 5px;
 }
+.reporte-valorizado .report-zero-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: var(--deposito-onyx, #161517);
+  font-weight: 600;
+}
+.reporte-valorizado .report-zero-filter input { width: 16px; height: 16px; margin: 0; }
 .reporte-valorizado .report-pagination {
   display: flex;
   align-items: center;
@@ -67,7 +76,7 @@
 }
 #report-status { flex-basis: 100%; }
 #reporte-preview-dialog {
-  width: min(96vw, 1200px);
+  width: min(96vw, 900px);
   height: min(92vh, 900px);
   max-width: none;
   max-height: none;
@@ -103,7 +112,7 @@
 }
 #reporte-preview-dialog iframe { display: block; width: 100%; height: calc(100% - 54px); border: 0; background: #fff; }
 @media print {
-  @page { size: A4 landscape; margin: 8mm; }
+  @page { size: A4 portrait; margin: 8mm; }
   html, body, .deposito-main, .reporte-valorizado {
     width: auto !important;
     max-width: none !important;
@@ -113,33 +122,33 @@
     color: #161517 !important;
   }
   .reporte-valorizado .inventario-reportes-actions, .reporte-valorizado .inventario-context-controls,
-  #report-search, .reporte-valorizado .report-pagination, #report-status { display: none !important; }
+  #report-search, .report-zero-filter, .reporte-valorizado .report-pagination, #report-status { display: none !important; }
   .reporte-valorizado #report-table-wrap { max-height: none; overflow: visible; }
   #report-table {
     width: 100% !important;
     min-width: 0 !important;
     table-layout: fixed;
     border-collapse: collapse;
-    font-size: 8pt;
+    font-size: 6.5pt;
   }
   #report-table th, #report-table td {
-    padding: 3px 4px;
+    padding: 2px 2.5px;
     border: 1px solid #777;
     color: #111 !important;
     background: #fff !important;
     overflow: hidden;
   }
-  #report-table th { position: static; white-space: nowrap; }
-  #report-table th button { display: block; color: inherit; font: inherit; white-space: nowrap; }
+  #report-table th { position: static; white-space: normal; }
+  #report-table th button { display: block; color: inherit; font: inherit; white-space: normal; }
   #report-table th button span { display: none; }
   #report-table th:nth-child(1), #report-table td:nth-child(1) { width: 8%; }
-  #report-table th:nth-child(2), #report-table td:nth-child(2) { width: 30%; }
-  #report-table th:nth-child(3), #report-table td:nth-child(3) { width: 7%; }
+  #report-table th:nth-child(2), #report-table td:nth-child(2) { width: 34%; }
+  #report-table th:nth-child(3), #report-table td:nth-child(3) { width: 5%; }
   #report-table th:nth-child(4), #report-table td:nth-child(4),
   #report-table th:nth-child(5), #report-table td:nth-child(5),
   #report-table th:nth-child(6), #report-table td:nth-child(6) { width: 9%; }
-  #report-table th:nth-child(7), #report-table td:nth-child(7),
+  #report-table th:nth-child(7), #report-table td:nth-child(7) { width: 12%; }
   #report-table th:nth-child(8), #report-table td:nth-child(8) { width: 14%; }
-  #report-table td:nth-child(2) { white-space: nowrap; text-overflow: clip; }
+  #report-table td:nth-child(2) { white-space: normal; }
   #report-table tr { break-inside: avoid; page-break-inside: avoid; }
 }
