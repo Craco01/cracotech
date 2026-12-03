@@ -120,7 +120,9 @@
 
   function applySearch() {
     const search = document.getElementById('report-search').value.trim().toLocaleLowerCase();
-    filtered = rows.filter(row => !search || `${row.Codigo} ${row.Producto}`.toLocaleLowerCase().includes(search));
+    const hideZero = document.getElementById('report-hide-zero').checked;
+    filtered = rows.filter(row => (!hideZero || Number(row.Diferencia) !== 0)
+      && (!search || `${row.Codigo} ${row.Producto}`.toLocaleLowerCase().includes(search)));
     page = 0; render();
   }
 
@@ -142,13 +144,13 @@
     const deposito = depositSelect.selectedOptions[0]?.textContent || '';
     const version = versionSelect.selectedOptions[0]?.textContent || '';
     return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
-      @page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{margin:0;color:#161517;font:9pt Arial,sans-serif}
-      h1{margin:0 0 4px;font-size:16pt}p{margin:0 0 10px;color:#444;font-size:8pt}
-      table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:8pt}th,td{padding:3px 4px;border:1px solid #777;text-align:left;overflow:hidden}
-      th{background:#161517;color:#f3cf1f;white-space:nowrap}td{background:#fff;color:#111}td:nth-child(1){width:8%}td:nth-child(2){width:30%;white-space:nowrap}
-      th:nth-child(1){width:8%}th:nth-child(2){width:30%}th:nth-child(3){width:7%}th:nth-child(4),th:nth-child(5),th:nth-child(6){width:9%}th:nth-child(7),th:nth-child(8){width:14%}
+      @page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}body{margin:0;color:#161517;font:7pt Arial,sans-serif}
+      h1{margin:0 0 4px;font-size:13pt}p{margin:0 0 8px;color:#444;font-size:7pt}
+      table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:6.5pt}th,td{padding:2px 2.5px;border:1px solid #777;text-align:left;overflow-wrap:anywhere;word-break:normal}
+      th{background:#161517;color:#f3cf1f}td{background:#fff;color:#111}
+      th:nth-child(1){width:8%}th:nth-child(2){width:34%}th:nth-child(3){width:5%}th:nth-child(4),th:nth-child(5),th:nth-child(6){width:9%}th:nth-child(7){width:12%}th:nth-child(8){width:14%}
       .numeric{text-align:right;font-variant-numeric:tabular-nums}tr{break-inside:avoid;page-break-inside:avoid}
-      @media screen{body{padding:16px;background:#fff}table{box-shadow:0 2px 8px #0002}}
+      @media screen{html{background:#d8d8d8}body{width:194mm;min-height:281mm;margin:12px auto;padding:8mm;background:#fff;box-shadow:0 2px 8px #0003}table{box-shadow:0 2px 8px #0002}}
       @media print{body{padding:0}th{background:#fff;color:#111}}
     </style></head><body><h1>Reporte valorizado de inventario</h1>
       <p>Depósito: ${escapeHtml(deposito)} · Versión: ${escapeHtml(version)} · ${filtered.length} productos</p>
@@ -192,6 +194,7 @@
 
   configureSorting();
   document.getElementById('report-search').addEventListener('input', applySearch);
+  document.getElementById('report-hide-zero').addEventListener('change', applySearch);
   document.getElementById('report-prev').addEventListener('click', () => { page--; render(); });
   document.getElementById('report-next').addEventListener('click', () => { page++; render(); });
   document.getElementById('reporte-print').addEventListener('click', () => {
