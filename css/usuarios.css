@@ -232,6 +232,14 @@ a.users-button {
   color: #374151;
 }
 
+.users-page tbody td {
+  background: #fff9df;
+}
+
+.users-page tbody tr:nth-child(even) td {
+  background: #fff4c8;
+}
+
 body.deposito-users-page .users-table-wrap,
 body.deposito-admin-page .users-table-wrap {
   overflow-x: hidden;

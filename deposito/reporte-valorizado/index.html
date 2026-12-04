@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/deposito.css">
   <link rel="stylesheet" href="../../css/inventario.css">
-  <link rel="stylesheet" href="../../css/reporte-valorizado.css?v=20261203-2">
+  <link rel="stylesheet" href="../../css/reporte-valorizado.css?v=20261204-3">
   <script src="../../js/deposito-api-config.js"></script>
 </head>
 <body class="deposito-inventario-page">
@@ -18,6 +18,7 @@
       <div class="inventario-reportes-actions">
         <a class="inventario-reportes-button inventario-reportes-button--imprimir" href="../inventario/">Volver al inventario</a>
         <button class="inventario-reportes-button inventario-reportes-button--imprimir" id="reporte-print" type="button">Vista previa</button>
+        <button class="inventario-reportes-button inventario-reportes-button--imprimir" id="report-export-excel" type="button">Exportar a Excel</button>
       </div>
       <div class="inventario-context-controls">
         <div class="inventario-context-field">
@@ -50,6 +51,8 @@
   </main>
   <script src="../../js/deposito-layout.js?v=20261201-6"></script>
   <script src="../../js/deposito-auth.js"></script>
-  <script src="../../js/deposito-reporte-valorizado.js?v=20261203-2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="../../js/deposito-report-excel.js"></script>
+  <script src="../../js/deposito-reporte-valorizado.js?v=20261204-1"></script>
 </body>
 </html>

@@ -114,11 +114,11 @@
 
 .deposito-auditoria-table td {
   overflow-wrap: anywhere;
-  background: var(--deposito-yellow-soft);
+  background: #fff9df;
 }
 
 .deposito-auditoria-table tbody tr:nth-child(even) td {
-  background: var(--deposito-yellow);
+  background: #fff4c8;
 }
 
 .deposito-auditoria-table tr:last-child td {

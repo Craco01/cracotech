@@ -30,6 +30,36 @@ document.addEventListener("DOMContentLoaded", () => {
     window.print();
   });
 
+  document.getElementById("btnExportarExcel").addEventListener("click", () => {
+    try {
+      const filas = document.body.dataset.sortable === "true"
+        ? ordenarFilasImprimible(filasInventarioCargadas)
+        : ordenarAdicionalesAlFinal(filasInventarioCargadas);
+      const filasExcel = filas.map(fila => [
+        fila.codigo,
+        fila.producto,
+        fila.um,
+        fila.ubicacion,
+        fila.stockF9,
+        toNumeroOpcional(fila.cantidadFisica),
+        fila.diferencia,
+        fila.observacion
+      ]);
+      const fecha = new Date();
+      const fechaArchivo = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, "0")}-${String(fecha.getDate()).padStart(2, "0")}`;
+      window.exportarReporteDepositoExcel({
+        filename: `inventario-deposito-${fechaArchivo}.xlsx`,
+        sheetName: "Inventario",
+        headers: ["Código", "Descripción de Producto", "UM", "Ubicación", "Stock F9", "Cantidad Física", "Diferencia", "Observación"],
+        rows: filasExcel,
+        widths: [14, 42, 10, 24, 14, 17, 14, 34]
+      });
+    } catch (error) {
+      document.getElementById("estado").textContent = error.message || "No se pudo exportar el archivo Excel.";
+      document.getElementById("estado").classList.add("error");
+    }
+  });
+
   if (document.body.dataset.sortable === "true") {
     document.getElementById("ordenarPor").addEventListener("change", actualizarOrdenImprimible);
     document.getElementById("direccionOrden").addEventListener("change", actualizarOrdenImprimible);

@@ -213,13 +213,14 @@ body.deposito-reporte-page {
   display: table-row-group;
 }
 
-.tabla-inventario tbody td {
+.deposito-reporte-page .tabla-inventario tbody td {
   height: auto;
   max-height: none;
   line-height: 13px;
   white-space: normal;
   overflow-wrap: anywhere;
   vertical-align: top;
+  background: #fff;
 }
 
 .col-codigo   { width: 8%; }

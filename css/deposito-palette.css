@@ -181,7 +181,7 @@ body.deposito-reporte-page {
 }
 
 .deposito-inventario-page #inventario-table td {
-  background: var(--deposito-yellow-soft);
+  background: #fff9df;
 }
 
 .deposito-inventario-page #inventario-table th {
@@ -190,11 +190,11 @@ body.deposito-reporte-page {
 }
 
 .deposito-inventario-page #inventario-table tr:nth-child(even) {
-  background: rgb(243 207 31 / 94%);
+  background: #fff4c8;
 }
 
 .deposito-inventario-page #inventario-table tr:nth-child(even) td {
-  background: rgb(243 207 31 / 94%);
+  background: #fff4c8;
 }
 
 .deposito-inventario-page #inventario-modal-content,
@@ -280,15 +280,23 @@ body.deposito-reporte-page {
 }
 
 .deposito-productos-table {
-  background: var(--deposito-yellow-soft);
+  background: #fff9df;
 }
 
 .deposito-productos-table tbody tr:nth-child(even) {
-  background: rgb(243 207 31 / 94%);
+  background: #fff4c8;
 }
 
 .deposito-productos-table tbody tr:hover {
   background: var(--deposito-fuchsia-soft);
+}
+
+.deposito-distribucion-page .distribution-table-wrap tbody td {
+  background: #fff9df;
+}
+
+.deposito-distribucion-page .distribution-table-wrap tbody tr:nth-child(even) td {
+  background: #fff4c8;
 }
 
 .deposito-productos-back {

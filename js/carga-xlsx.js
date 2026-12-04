@@ -43,7 +43,7 @@ const CONFIG = {
         { ...txt("Producto", 255), header: "Descripción de Producto" }, txt("UM", 20),
         dec("Unidades", 18, 2), { ...dec("StockF9", 18, 2), header: "Stock F9" },
         { ...dec("CantidadFisica", 18, 2), header: "Cantidad Física" },
-        { ...txt("Ubicacion", 100), header: "Ubicación" }
+        { ...txt("Ubicacion", 100), header: "Ubicación" }, { ...txt("Observacion", 5000), header: "Observación" }
       ]
     },
     deposito_productos: {
@@ -242,7 +242,8 @@ function procesar(data) {
   const T = tabla(), cols = T.columnas, h0 = data[0] || [];
   const head = h0.map(norm);
   const idx = cols.map(c => head.indexOf(norm(c.header || c.name)));
-  const faltan = cols.filter((c, i) => idx[i] < 0).map(c => c.header || c.name);
+  const faltan = cols.filter((c, i) => (destinoId !== "deposito_inventario" || c.required) && idx[i] < 0)
+    .map(c => c.header || c.name);
   const sobran = h0.filter(h => h !== "" && !cols.some(c => norm(c.header || c.name) === norm(h)));
   const vistos = cols.map(c => c.clave ? new Set() : null);
   const rows = [], errores = [];

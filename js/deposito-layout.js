@@ -25,7 +25,7 @@
   };
   ensureStylesheet('css/footer-estilo.css?v=20261201-2');
   ensureStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
-  ensureStylesheet('css/deposito-palette.css?v=20261201-4');
+  ensureStylesheet('css/deposito-palette.css?v=20261204-1');
   ensureStylesheet('css/login-modulos.css');
 
   const header = document.createElement('header');

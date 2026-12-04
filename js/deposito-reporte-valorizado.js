@@ -202,6 +202,35 @@
     dialog.querySelector('iframe').srcdoc = buildPreview();
     if (!dialog.open) dialog.showModal();
   });
+  document.getElementById('report-export-excel').addEventListener('click', () => {
+    try {
+      sortRows();
+      const rowsForExcel = filtered.map(row => [
+        row.Codigo ?? '',
+        row.Producto ?? '',
+        row.UM ?? '',
+        Number(row.StockF9) || 0,
+        Number(row.Diferencia) || 0,
+        Number(row.CantidadFisica) || 0,
+        row.precioUnitario,
+        row.precioUnitario === null ? null : (Number(row.Diferencia) || 0) * row.precioUnitario
+      ]);
+      const date = new Date();
+      const dateLabel = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const depotSlug = (depositSelect.selectedOptions[0]?.textContent || 'deposito')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+      window.exportarReporteDepositoExcel({
+        filename: `reporte-valorizado-${depotSlug}-${dateLabel}.xlsx`,
+        sheetName: 'Reporte valorizado',
+        headers: ['Código', 'Producto', 'UM', 'Stock F9', 'Diferencia', 'Cantidad física', 'Precio unitario', 'Costo por diferencia'],
+        rows: rowsForExcel,
+        widths: [14, 42, 10, 14, 14, 17, 18, 23]
+      });
+    } catch (error) {
+      status.textContent = error.message || 'No se pudo exportar el archivo Excel.';
+      status.hidden = false;
+    }
+  });
   depositSelect.addEventListener('change', () => {
     const selected = deposits.find(item => String(item.id) === depositSelect.value);
     if (selected) loadVersions(selected.id).catch(error => { status.textContent = error.message; });

@@ -6,7 +6,7 @@
 <title>Listado de Inventario de Depósito</title>
   <meta name="description" content="Listado imprimible del inventario del módulo Depósito.">
   <link rel="stylesheet" href="../../css/deposito.css">
-<link rel="stylesheet" href="../../css/reporte_inventario.css?v=20261129-1">
+<link rel="stylesheet" href="../../css/reporte_inventario.css?v=20261204-2">
   <script src="../../js/deposito-api-config.js"></script>
 </head>
 <body id="inicio" class="deposito-reporte-page" data-no-global-layout data-deposito-report="true" data-inventory-endpoint="/api/deposito/inventario">
@@ -18,6 +18,7 @@
     <label for="report-version">Versión</label>
     <select id="report-version" aria-label="Seleccionar versión del inventario"></select>
     <button id="btnImprimir">Imprimir</button>
+    <button id="btnExportarExcel" type="button">Exportar a Excel</button>
   </div>
 
   <div id="estado" class="estado no-print"></div>
@@ -107,7 +108,9 @@
     </section>
 
   </main>
-  <script src="../../js/reporte_inventario.js?v=20261129-1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="../../js/deposito-report-excel.js"></script>
+  <script src="../../js/reporte_inventario.js?v=20261204-1"></script>
   <script src="../../js/deposito-layout.js?v=20261201-6"></script>
   <script src="../../js/deposito-auth.js"></script>
 
