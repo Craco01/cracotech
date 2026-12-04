@@ -164,8 +164,12 @@ svg.sello {
 .error-impresion { margin: 1rem auto; max-width: 200mm; padding: .75rem; background: #fff4d6; color: #713f12; }
 
 @media (max-width: 680px) {
-  .hoja { transform-origin: top left; }
-  .pliego { padding: 4mm 2mm; }
+  /* Mantener el formato A4 y reducirlo proporcionalmente para que entre en pantalla. */
+  .pliego {
+    zoom: calc(100vw / 793.7px);
+    margin: 4mm auto;
+    padding: var(--margen-vista);
+  }
 }
 
 /* ---- Impresión A4 ---- */
