@@ -319,7 +319,7 @@
 }
 
 .tools-banner {
-  padding: 20px 24px;
+  padding: 18px clamp(18px, 5vw, 58px);
   border-bottom: 1px solid #d1d5db;
   background: #e5e7eb;
 }
@@ -327,16 +327,17 @@
 .tools-banner-inner {
   display: flex;
   width: min(100%, 1280px);
-  min-height: 88px;
+  min-height: 90px;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   margin: 0 auto;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .tools-brand-mark {
   display: block;
   width: 160px;
-  height: auto;
+  height: 90px;
   flex: 0 0 160px;
   object-fit: contain;
 }
@@ -492,26 +493,20 @@
   overflow: hidden;
 }
 
-.tools-banner-copy p {
-  margin: 0 0 3px;
-  color: #6b7280;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-}
-
 .tools-banner-copy h1 {
   margin: 0;
   color: #1f2937;
-  font-size: clamp(20px, 3vw, 28px);
-  line-height: 1.25;
+  font-family: inherit;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
 }
 
 .tools-banner-copy span {
   display: block;
-  margin-top: 4px;
+  margin-top: 5px;
   color: #4b5563;
   font-size: 14px;
+  line-height: 1.4;
 }
 
 .tools-layout .container {
@@ -772,9 +767,9 @@
   }
 
   .tools-brand-mark {
-    width: min(120px, 100%);
-    height: auto;
-    flex-basis: min(120px, 100%);
+    width: 120px;
+    height: 68px;
+    flex-basis: 120px;
   }
 
   .tools-banner-copy h1 {
