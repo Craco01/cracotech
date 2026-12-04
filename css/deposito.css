@@ -96,7 +96,7 @@ body {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #fff;
+  color: var(--deposito-onyx, #2B3440);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
