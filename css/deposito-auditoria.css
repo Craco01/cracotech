@@ -99,7 +99,7 @@
 .deposito-auditoria-table th,
 .deposito-auditoria-table td {
   padding: 5px 8px;
-  border-bottom: 1px solid rgb(22 21 23 / 18%);
+  border-bottom: 1px solid rgb(43 52 64 / 18%);
   text-align: left;
   vertical-align: top;
   font-size: .88rem;
@@ -114,11 +114,11 @@
 
 .deposito-auditoria-table td {
   overflow-wrap: anywhere;
-  background: #fff9df;
+  background: #F7F5F0;
 }
 
 .deposito-auditoria-table tbody tr:nth-child(even) td {
-  background: #fff4c8;
+  background: #F0EDE7;
 }
 
 .deposito-auditoria-table tr:last-child td {

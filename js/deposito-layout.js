@@ -25,7 +25,7 @@
   };
   ensureStylesheet('css/footer-estilo.css?v=20261201-2');
   ensureStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
-  ensureStylesheet('css/deposito-palette.css?v=20261204-1');
+  ensureStylesheet('css/deposito-palette.css?v=20261204-3');
   ensureStylesheet('css/login-modulos.css');
 
   const header = document.createElement('header');
@@ -155,7 +155,7 @@
     <button class="maintenance-whatsapp-button" id="depositoWaButton" type="button"
       aria-label="Elegir contacto por WhatsApp" aria-haspopup="dialog"
       aria-controls="depositoWaModal" aria-expanded="false">
-      <img src="${assetUrl('WhatsApp-amarillo-laca.png')}" alt="" aria-hidden="true">
+      <img src="${assetUrl('WhatsApp-grafito.png')}" alt="" aria-hidden="true">
     </button>
     <div class="maintenance-whatsapp-overlay" id="depositoWaModal" role="dialog"
       aria-modal="true" aria-labelledby="depositoWaTitle" aria-hidden="true">

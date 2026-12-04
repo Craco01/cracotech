@@ -31,7 +31,7 @@
 
 .deposito-productos-panel h2 {
   margin: 0 0 10px;
-  color: #161517;
+  color: var(--deposito-onyx);
 }
 
 .deposito-productos-intro {
@@ -41,7 +41,7 @@
 .deposito-productos-search-label {
   display: block;
   margin-bottom: 6px;
-  color: #161517;
+  color: var(--deposito-onyx);
   font-weight: 700;
 }
 
@@ -57,14 +57,14 @@
 }
 
 .deposito-productos-search:focus-visible {
-  outline: 3px solid rgb(255 42 149 / 45%);
+  outline: 3px solid rgb(230 0 126 / 45%);
   outline-offset: 2px;
 }
 
 .deposito-productos-status {
   min-height: 1.5em;
   margin: 14px 0 8px;
-  color: #374151;
+  color: var(--deposito-onyx);
 }
 
 .deposito-productos-table-wrap {
@@ -106,16 +106,16 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #161517;
-  color: #f3cf1f;
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
 }
 
 .deposito-productos-table tbody tr:nth-child(even) {
-  background: #f9fafb;
+  background: #F7F5F0;
 }
 
 .deposito-productos-table tbody tr:hover {
-  background: rgb(255 42 149 / 8%);
+  background: rgb(230 0 126 / 8%);
 }
 
 .deposito-productos-table td:last-child,
@@ -141,10 +141,10 @@
 .deposito-productos-back {
   min-height: 40px;
   padding: 8px 14px;
-  border: 1px solid #161517;
+  border: 1px solid var(--deposito-onyx);
   border-radius: 6px;
-  background: #161517;
-  color: #f3cf1f;
+  background: var(--deposito-onyx);
+  color: var(--deposito-yellow);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -161,12 +161,12 @@
   align-items: center;
   justify-content: center;
   background: #fff;
-  color: #161517;
+  color: var(--deposito-onyx);
 }
 
 .deposito-productos-back:hover,
 .deposito-productos-back:focus-visible {
-  border-color: #ff2a95;
+  border-color: var(--deposito-fuchsia);
 }
 
 @media (max-width: 640px) {

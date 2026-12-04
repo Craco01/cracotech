@@ -171,7 +171,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 7px 2px;
-  border-bottom: 1px solid rgb(243 207 31 / 25%);
+  border-bottom: 1px solid rgb(234 231 225 / 25%);
 }
 
 .distribution-team li span {
@@ -194,7 +194,7 @@
 
 .distribution-table-wrap :is(th, td) {
   padding: 10px;
-  border: 1px solid rgb(22 21 23 / 28%);
+  border: 1px solid rgb(43 52 64 / 28%);
   text-align: left;
 }
 

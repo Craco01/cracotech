@@ -1,22 +1,22 @@
 :root {
-  --deposito-yellow: rgb(243, 207, 31);
-  --deposito-onyx: rgb(22, 21, 23);
-  --deposito-fuchsia: rgb(255, 42, 149);
-  --deposito-yellow-soft: rgb(243 207 31 / 82%);
-  --deposito-section-background: rgb(243 207 31 / 72%);
-  --deposito-fuchsia-soft: rgb(255 42 149 / 10%);
+  --deposito-yellow: #EAE7E1;
+  --deposito-onyx: #2B3440;
+  --deposito-fuchsia: #E6007E;
+  --deposito-yellow-soft: rgb(234 231 225 / 94%);
+  --deposito-section-background: rgb(234 231 225 / 86%);
+  --deposito-fuchsia-soft: rgb(230 0 126 / 10%);
 }
 
 body {
   color: var(--deposito-onyx);
   background-color: var(--deposito-yellow);
-  background-image: linear-gradient(rgb(243 207 31 / 12%), rgb(243 207 31 / 12%)),
+  background-image: linear-gradient(rgb(234 231 225 / 90%), rgb(234 231 225 / 90%)),
     url("../img/WDespósito.png");
 }
 
 body.deposito-reporte-page {
   background-color: var(--deposito-yellow);
-  background-image: linear-gradient(rgb(243 207 31 / 12%), rgb(243 207 31 / 12%)),
+  background-image: linear-gradient(rgb(234 231 225 / 90%), rgb(234 231 225 / 90%)),
     url("../img/WDespósito.png");
 }
 
@@ -173,7 +173,7 @@ body.deposito-reporte-page {
 .deposito-inventario-page #inventario-table th,
 .deposito-inventario-page #inventario-table td,
 .deposito-inventario-page .inventario-input {
-  border-color: rgb(22 21 23 / 28%);
+  border-color: rgb(43 52 64 / 28%);
 }
 
 .deposito-inventario-page #inventario-table-wrap {
@@ -181,7 +181,7 @@ body.deposito-reporte-page {
 }
 
 .deposito-inventario-page #inventario-table td {
-  background: #fff9df;
+  background: #F7F5F0;
 }
 
 .deposito-inventario-page #inventario-table th {
@@ -190,11 +190,11 @@ body.deposito-reporte-page {
 }
 
 .deposito-inventario-page #inventario-table tr:nth-child(even) {
-  background: #fff4c8;
+  background: #F0EDE7;
 }
 
 .deposito-inventario-page #inventario-table tr:nth-child(even) td {
-  background: #fff4c8;
+  background: #F0EDE7;
 }
 
 .deposito-inventario-page #inventario-modal-content,
@@ -220,7 +220,7 @@ body.deposito-reporte-page {
 }
 
 .deposito-carga-page section {
-  border-color: rgb(22 21 23 / 35%);
+  border-color: rgb(43 52 64 / 35%);
   background: var(--deposito-section-background);
 }
 
@@ -276,15 +276,15 @@ body.deposito-reporte-page {
 
 .deposito-productos-search,
 .deposito-productos-table-wrap {
-  border-color: rgb(22 21 23 / 35%);
+  border-color: rgb(43 52 64 / 35%);
 }
 
 .deposito-productos-table {
-  background: #fff9df;
+  background: #F7F5F0;
 }
 
 .deposito-productos-table tbody tr:nth-child(even) {
-  background: #fff4c8;
+  background: #F0EDE7;
 }
 
 .deposito-productos-table tbody tr:hover {
@@ -292,11 +292,11 @@ body.deposito-reporte-page {
 }
 
 .deposito-distribucion-page .distribution-table-wrap tbody td {
-  background: #fff9df;
+  background: #F7F5F0;
 }
 
 .deposito-distribucion-page .distribution-table-wrap tbody tr:nth-child(even) td {
-  background: #fff4c8;
+  background: #F0EDE7;
 }
 
 .deposito-productos-back {
@@ -325,7 +325,7 @@ body.deposito-reporte-page {
 }
 
 .users-card {
-  border-color: rgb(22 21 23 / 35%);
+  border-color: rgb(43 52 64 / 35%);
   border-top-color: var(--deposito-fuchsia);
   background: var(--deposito-section-background);
 }
@@ -346,6 +346,14 @@ body.deposito-reporte-page {
 .users-page td {
   background: var(--deposito-yellow-soft);
   color: var(--deposito-onyx);
+}
+
+body:is(.deposito-users-page, .deposito-admin-page) .users-page tbody td {
+  background: #F7F5F0;
+}
+
+body:is(.deposito-users-page, .deposito-admin-page) .users-page tbody tr:nth-child(even) td {
+  background: #F0EDE7;
 }
 
 .users-button,
@@ -380,17 +388,12 @@ body.deposito-reporte-page {
 }
 
 #depositoWaButton.maintenance-whatsapp-button {
-  border: 2px solid var(--deposito-onyx);
-  background: var(--deposito-yellow);
-}
-
-#depositoWaButton {
   border: 0;
-  background: var(--deposito-onyx);
+  background: transparent;
 }
 
 #depositoWaModal.maintenance-whatsapp-overlay {
-  background: rgb(22 21 23 / 72%);
+  background: rgb(43 52 64 / 72%);
 }
 
 #depositoWaModal .maintenance-whatsapp-card {
@@ -424,13 +427,13 @@ body.deposito-reporte-page {
   color: var(--deposito-onyx);
 }
 
-.site-dialog-layer { background: rgb(22 21 23 / 62%); }
+.site-dialog-layer { background: rgb(43 52 64 / 62%); }
 .site-dialog {
   border-color: var(--deposito-onyx);
   border-top-color: var(--deposito-fuchsia);
   background: var(--deposito-yellow-soft);
   color: var(--deposito-onyx);
-  box-shadow: 0 20px 56px rgb(22 21 23 / 36%);
+  box-shadow: 0 20px 56px rgb(43 52 64 / 36%);
 }
 .site-dialog h2, .site-dialog__message { color: var(--deposito-onyx); }
 .site-dialog__accept {

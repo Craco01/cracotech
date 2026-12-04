@@ -11,7 +11,7 @@
 }
 
 .deposito-dashboard-note {
-  color: rgb(22 21 23 / 75%);
+  color: rgb(43 52 64 / 75%);
   font-size: .9rem;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .deposito-dashboard-kpi small {
-  color: rgb(243 207 31 / 82%);
+  color: rgb(234 231 225 / 82%);
   font-size: .8rem;
 }
 
@@ -99,7 +99,7 @@
   height: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgb(243 207 31 / 25%);
+  background: rgb(234 231 225 / 25%);
 }
 
 .deposito-dashboard-progress span {
@@ -138,7 +138,7 @@
 
 .deposito-dashboard-list header p {
   margin: 4px 0 0;
-  color: rgb(22 21 23 / 75%);
+  color: rgb(43 52 64 / 75%);
   font-size: .88rem;
 }
 
@@ -173,7 +173,7 @@
 
 .deposito-dashboard-item-detail {
   grid-area: detail;
-  color: rgb(243 207 31 / 82%);
+  color: rgb(234 231 225 / 82%);
   font-size: .75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;

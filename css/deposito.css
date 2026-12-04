@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #111827;
-  background: #f3f4f6;
+  color: #2B3440;
+  background: #EAE7E1;
 }
 
 * {
@@ -15,8 +15,8 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  background-color: #f3f4f6;
-  background-image: linear-gradient(rgb(255 255 255 / 48%), rgb(255 255 255 / 48%)),
+  background-color: #EAE7E1;
+  background-image: linear-gradient(rgb(234 231 225 / 48%), rgb(234 231 225 / 48%)),
     url("../img/WDespósito.png");
   background-position: center top;
   background-repeat: no-repeat;
@@ -35,7 +35,7 @@ body {
   inset: 0 0 auto;
   z-index: 10;
   min-height: 48px;
-  background: #374151;
+  background: #2B3440;
   box-shadow: 0 2px 8px rgb(17 24 39 / 18%);
 }
 
@@ -80,7 +80,7 @@ body {
 
 .deposito-nav-links a:hover,
 .deposito-nav-links a:focus-visible {
-  background: #1f2937;
+  background: #2B3440;
 }
 
 .deposito-nav-auth {
@@ -154,7 +154,7 @@ body {
   padding: 5px;
   border: 0;
   border-radius: 7px;
-  background: #1f2937;
+  background: #2B3440;
   box-shadow: 0 8px 20px rgb(17 24 39 / 24%);
 }
 
@@ -172,7 +172,7 @@ body {
 }
 
 .deposito-account-action:hover {
-  background: #374151;
+  background: #E6007E;
 }
 
 .deposito-auth-modal {
@@ -183,7 +183,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgb(22 21 23 / 72%);
+  background: rgb(43 52 64 / 72%);
 }
 
 .deposito-auth-modal.is-visible {
@@ -199,7 +199,7 @@ body {
   border: 2px solid #d1d5db;
   border-radius: 12px;
   background: #fff;
-  color: #161517;
+  color: #2B3440;
   box-shadow: 0 16px 48px rgb(0 0 0 / 28%);
 }
 
@@ -261,10 +261,10 @@ body {
 .deposito-auth-actions button {
   min-height: 42px;
   padding: 8px 14px;
-  border: 1px solid #161517;
+  border: 1px solid #2B3440;
   border-radius: 6px;
-  background: #161517;
-  color: #f3cf1f;
+  background: #2B3440;
+  color: #EAE7E1;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -289,7 +289,7 @@ body {
 
 .deposito-auth-actions button:last-child {
   background: #fff;
-  color: #161517;
+  color: #2B3440;
 }
 
 .deposito-access-denied {
