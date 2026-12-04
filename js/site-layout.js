@@ -137,7 +137,7 @@
 
         <div class="banner maintenance-banner">
           <div class="maintenance-banner-inner">
-            <img class="maintenance-brand-mark" src="${assetRoot}img/Logo MV Vertical SAE.png"
+            <img class="maintenance-brand-mark" src="${assetRoot}img/Logo.png"
               alt="Logotipo de Metalúrgica Vera S.A.E." width="76" height="76" decoding="async">
             <div class="maintenance-banner-copy">
               <p>GESTIÓN OPERATIVA</p>
