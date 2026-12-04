@@ -102,6 +102,12 @@ body {
   cursor: pointer;
 }
 
+#depositoNavAuth .deposito-auth-trigger,
+#depositoNavAuth .deposito-user-toggle,
+#depositoNavAuth .deposito-user-toggle :is(.deposito-user-icon, .deposito-user-name, .deposito-user-caret) {
+  color: var(--deposito-onyx, #2B3440);
+}
+
 .deposito-user-menu {
   position: relative;
 }
