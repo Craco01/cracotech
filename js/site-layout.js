@@ -141,7 +141,7 @@
               alt="Logotipo de Metalúrgica Vera S.A.E." width="76" height="76" decoding="async">
             <div class="maintenance-banner-copy">
               <h1>Mantenimiento · Metalúrgica Vera S.A.E.</h1>
-              <span>Garantizamos la confiabilidad, disponibilidad y eficiencia de los equipos e instalaciones industriales.</span>
+              <span>Órdenes, preventivos y reportes en un solo lugar.</span>
             </div>
           </div>
         </div>
