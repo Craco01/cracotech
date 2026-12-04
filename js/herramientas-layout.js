@@ -50,14 +50,14 @@
     { label: 'Solicitudes', path: `${toolsRoot}#solicitudes` },
     { label: 'Guía', path: `${toolsRoot}#guia` },
     { label: 'Panel', path: `${toolsRoot}#panel` },
-    { label: 'Contacto', path: `${toolsRoot}#contacto` },
-    { label: 'Autor', path: authorRoot }
+    { label: 'Contacto', path: `${toolsRoot}#contacto` }
   ];
   const usuariosPath = `${toolsRoot}usuarios/`;
   const renderNavItems = () => {
     const role = sessionStorage.getItem('herramientas_rol');
     const visiblePages = pages.filter(({ label }) => label !== 'Pedidos' || role !== 'observador');
     if (role === 'administrador') visiblePages.push({ label: 'Usuarios', path: usuariosPath });
+    visiblePages.push({ label: 'Autor', path: authorRoot });
     return visiblePages.map(({ label, path }) => {
       const target = new URL(path, location.origin);
       const targetPath = target.pathname.replace(/\/+$/, '') || '/';
