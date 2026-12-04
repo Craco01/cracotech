@@ -256,7 +256,6 @@
     renderAuth();
   });
   document.addEventListener('click', event => {
-    if (event.target === loginModal) closeLogin();
     if (event.target === passwordModal) closePassword();
   });
   document.getElementById('depositoLoginClose').addEventListener('click', closeLogin);

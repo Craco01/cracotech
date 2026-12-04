@@ -200,9 +200,6 @@ function renderNav() {
 }
 closeModal.addEventListener('click', closeLoginModal);
 loginModal.addEventListener('keydown', event => containModalFocus(loginModal, event));
-loginModal.addEventListener('click', event => {
-  if (event.target === loginModal) closeLoginModal();
-});
 document.addEventListener('click', () => closeUserMenu());
 document.addEventListener('keydown', event => {
   if (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey && event.key.toLowerCase() === 'u') {

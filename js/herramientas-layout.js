@@ -482,9 +482,6 @@
     }
   });
   modal.querySelector('#toolsAuthClose').addEventListener('click', () => closeLoginModal());
-  modal.addEventListener('click', event => {
-    if (event.target === modal) closeLoginModal();
-  });
   modal.addEventListener('click', event => event.stopPropagation());
   passwordModal.querySelector('#toolsPasswordClose').addEventListener('click', () => closePasswordModal());
   passwordModal.querySelector('#toolsPasswordCancel').addEventListener('click', () => closePasswordModal());
