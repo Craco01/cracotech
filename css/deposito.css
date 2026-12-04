@@ -323,42 +323,65 @@ body.deposito-modal-open {
 
 .deposito-banner {
   display: flex;
-  min-height: 130px;
+  min-height: 126px;
   align-items: center;
-  gap: 20px;
   padding: 18px clamp(18px, 5vw, 58px);
   background: linear-gradient(90deg, #374151, #526276);
   color: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.deposito-banner img {
-  width: auto;
+.deposito-banner-inner {
+  display: flex;
+  width: min(100%, 1280px);
+  min-height: 90px;
+  align-items: center;
+  gap: 20px;
+  margin: 0 auto;
+}
+
+.deposito-banner-inner img {
+  display: block;
+  width: 160px;
   height: 90px;
+  flex: 0 0 160px;
   padding: 0;
   border-radius: 0;
   background: transparent;
   object-fit: contain;
 }
 
-.deposito-banner p {
-  margin: 0 0 4px;
-  color: #d1d5db;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .13em;
+.deposito-banner-copy {
+  min-width: 0;
 }
 
-.deposito-banner h1 {
+.deposito-banner-copy h1 {
   margin: 0;
+  font-family: inherit;
   font-size: clamp(22px, 3vw, 30px);
   line-height: 1.15;
 }
 
-.deposito-banner span {
+.deposito-banner-copy span {
   display: block;
   margin-top: 5px;
   color: #e5e7eb;
   font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .deposito-banner { min-height: 102px; padding: 17px 16px; }
+  .deposito-banner-inner { min-height: 68px; gap: 12px; }
+  .deposito-banner-inner img { width: 120px; height: 68px; flex-basis: 120px; }
+  .deposito-banner-copy h1 { font-size: 20px; }
+  .deposito-banner-copy span { font-size: 13px; }
+}
+
+@media (max-width: 380px) {
+  .deposito-banner-inner { align-items: flex-start; }
+  .deposito-banner-copy h1 { font-size: 18px; }
+  .deposito-banner-copy span { font-size: 12px; }
 }
 
 .deposito-main {
@@ -520,13 +543,13 @@ body.deposito-reporte-page {
   }
 
   .deposito-banner {
-    min-height: 108px;
-    gap: 12px;
+    min-height: 102px;
   }
 
-  .deposito-banner img {
-    width: auto;
-    height: 64px;
+  .deposito-banner-inner img {
+    width: 120px;
+    height: 68px;
+    flex-basis: 120px;
   }
 
 }

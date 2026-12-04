@@ -47,12 +47,13 @@
       </div>
     </nav>
     <div class="deposito-banner">
-      <img src="${assetUrl('Logo MV Vertical SAE.png')}" alt="Logotipo de Metalúrgica Vera S.A.E."
-        width="72" height="72">
-      <div>
-        <p>GESTIÓN OPERATIVA</p>
-        <h1>Depósito · Metalúrgica Vera S.A.E.</h1>
-        <span>Gestión de materiales y movimientos del depósito.</span>
+      <div class="deposito-banner-inner">
+        <img src="${assetUrl('Logo MV Vertical SAE.png')}" alt="Logotipo de Metalúrgica Vera S.A.E."
+          width="160" height="90">
+        <div class="deposito-banner-copy">
+          <h1>Depósito · Metalúrgica Vera S.A.E.</h1>
+          <span>Gestión de materiales y movimientos del depósito.</span>
+        </div>
       </div>
     </div>`;
   document.body.insertBefore(header, document.body.firstChild);
