@@ -48,7 +48,7 @@ async function proxy(req, res) {
 }
 
 http.createServer((req, res) => {
-  if (req.url.startsWith('/api/') || req.url === '/api') return proxy(req, res);
+  if (req.url.startsWith('/api/') || req.url === '/api' || req.url.startsWith('/rrhh/api/')) return proxy(req, res);
 
   let rel;
   try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
@@ -73,6 +73,8 @@ http.createServer((req, res) => {
         `window.DEPOSITO_READ_ONLY = ${DEPOSITO_READ_ONLY};\n` +
         data.toString('utf8')
       );
+    } else if (rel.endsWith('/js/rrhh-config.js')) {
+      data = Buffer.from("window.RRHH_API_BASE_URL = window.location.origin + '/rrhh';\n");
     }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);

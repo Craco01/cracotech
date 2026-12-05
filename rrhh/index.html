@@ -4,82 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Reportes de fichas · Recursos Humanos</title>
-  <link rel="stylesheet" href="../css/rrhh-reportes.css">
+  <title>Recursos Humanos &middot; Gesti&oacute;n de personas</title>
+  <link rel="stylesheet" href="../css/rrhh-inicio.css">
   <link rel="stylesheet" href="../css/rrhh-tema.css">
-  <script src="../js/rrhh-config.js"></script>
-  <script src="../js/rrhh-reportes.js" defer></script>
   <link rel="stylesheet" href="../css/rrhh-layout.css">
 </head>
 <body>
-  <main class="contenedor reportes-contenedor">
-    <header class="encabezado">
-      <h1>Fichas de actualización</h1>
-      <p class="lede-small">Acceso reservado para consultar fichas y descargar sus reportes.</p>
+  <main class="contenedor rrhh-inicio">
+    <header class="rrhh-home-heading">
+      <h2 id="rrhh-home-title">Gesti&oacute;n de personas</h2>
     </header>
 
-    <section id="login-panel" class="panel" aria-labelledby="login-titulo">
-      <h2 id="login-titulo">Iniciar sesión</h2>
-      <form id="login-form">
-        <label>Usuario
-          <input name="username" autocomplete="username" required>
-        </label>
-        <label>Contraseña
-          <input name="password" type="password" autocomplete="current-password" required>
-        </label>
-        <button type="submit">Ingresar</button>
-      </form>
-      <p id="login-estado" class="estado" role="status" aria-live="polite"></p>
-    </section>
-
-    <section id="reportes-panel" class="panel" aria-labelledby="reportes-titulo" hidden>
-      <div class="barra-panel">
-        <div>
-          <h2 id="reportes-titulo">Fichas registradas</h2>
-          <p id="usuario-actual" class="texto-secundario"></p>
-        </div>
-        <button id="cerrar-sesion" class="boton-secundario" type="button">Cerrar sesión</button>
-      </div>
-      <div class="barra-filtros">
-        <label class="buscador">Buscar en todas las columnas
-          <input id="busqueda-general" type="search" placeholder="Empresa, nombre, apellido o cédula" autocomplete="off">
-        </label>
-      </div>
-      <p id="reportes-estado" class="estado" role="status" aria-live="polite"></p>
-      <div class="tabla-contenedor">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Empresa</th>
-              <th scope="col">Nombre</th>
-              <th scope="col">Apellido</th>
-              <th scope="col">Número de cédula</th>
-            </tr>
-            <tr class="filtros" aria-label="Filtrar columnas">
-              <th>
-                <label class="solo-lectores" for="filtro-empresa">Filtrar empresa</label>
-                <select id="filtro-empresa">
-                  <option value="">Todas las empresas</option>
-                  <option>Metalúrgica Vera SAE</option>
-                  <option>Galvamax SA</option>
-                  <option>Rackpar SA</option>
-                </select>
-              </th>
-              <th><label class="solo-lectores" for="filtro-nombre">Filtrar nombre</label><input id="filtro-nombre" type="search" autocomplete="off"></th>
-              <th><label class="solo-lectores" for="filtro-apellido">Filtrar apellido</label><input id="filtro-apellido" type="search" autocomplete="off"></th>
-              <th><label class="solo-lectores" for="filtro-cedula">Filtrar cédula</label><input id="filtro-cedula" type="search" inputmode="numeric" autocomplete="off"></th>
-            </tr>
-          </thead>
-          <tbody id="fichas">
-            <tr><td colspan="4">Cargando fichas…</td></tr>
-          </tbody>
-        </table>
+    <section class="rrhh-home-section" id="fr158" aria-labelledby="rrhh-fr158-title">
+      <h2 id="rrhh-fr158-title">Actualizaci&oacute;n de datos <span>FR-158</span></h2>
+      <div class="rrhh-home-actions">
+        <article class="rrhh-home-card">
+          <span class="rrhh-home-card__eyebrow">PARA EL PERSONAL</span>
+          <h3>Formulario de actualizaci&oacute;n</h3>
+          <p>Complet&aacute; tus datos personales y laborales en la ficha FR-158.</p>
+          <a class="rrhh-action" href="actualizacion/">Completar ficha <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="rrhh-home-card">
+          <span class="rrhh-home-card__eyebrow">ACCESO AUTORIZADO</span>
+          <h3>Consulta de fichas y reportes</h3>
+          <p>Busc&aacute; fichas recibidas y abr&iacute; sus reportes PDF.</p>
+          <a class="rrhh-action rrhh-action--secondary" href="reportes/">Consultar fichas <span aria-hidden="true">&rarr;</span></a>
+        </article>
       </div>
     </section>
 
-    <footer>
-      <a href="./actualizacion/">Ir al formulario de actualización</a>
-    </footer>
+    <section class="rrhh-home-section" id="evaluacion-desempeno" aria-labelledby="rrhh-evaluacion-title">
+      <h2 id="rrhh-evaluacion-title">Evaluaci&oacute;n de desempe&ntilde;o</h2>
+      <div class="rrhh-home-actions">
+        <article class="rrhh-home-card rrhh-home-card--future">
+          <span class="rrhh-home-card__eyebrow">EN PREPARACI&Oacute;N</span>
+          <h3>Formulario de evaluaci&oacute;n</h3>
+          <p>Acceso reservado para el futuro formulario de evaluaci&oacute;n de desempe&ntilde;o.</p>
+          <span class="rrhh-action rrhh-action--disabled" aria-disabled="true">Pr&oacute;ximamente</span>
+        </article>
+        <article class="rrhh-home-card rrhh-home-card--future">
+          <span class="rrhh-home-card__eyebrow">EN PREPARACI&Oacute;N</span>
+          <h3>Reportes de evaluaci&oacute;n</h3>
+          <p>Consulta futura de resultados y reportes de desempe&ntilde;o.</p>
+          <span class="rrhh-action rrhh-action--disabled" aria-disabled="true">Pr&oacute;ximamente</span>
+        </article>
+      </div>
+    </section>
   </main>
   <script src="../js/rrhh-layout.js"></script>
 </body>

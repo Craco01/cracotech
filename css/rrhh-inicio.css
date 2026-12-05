@@ -1,0 +1,72 @@
+.rrhh-inicio { display: grid; gap: 24px; }
+.rrhh-layout .contenedor.rrhh-inicio { min-height: 0; }
+.rrhh-home-heading { margin: 0; padding: 0; border: 0; background: transparent; color: #273746; }
+.rrhh-home-heading h2 { margin: 0; color: #273746; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.rrhh-home-hero {
+  display: flex;
+  min-height: 150px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(22px, 3.5vw, 36px) clamp(24px, 4vw, 44px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: #273746;
+  color: #fff;
+}
+.rrhh-home-hero > div { max-width: 760px; }
+.rrhh-layout .rrhh-home-hero .sobretitulo { color: #2A9DAD; }
+.rrhh-home-hero h2 { margin: 6px 0 8px; color: #fff; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.15; }
+.rrhh-home-hero > div > p:last-child { max-width: 690px; margin: 0; color: #e7edf7; font-size: clamp(1rem, 2vw, 1.12rem); line-height: 1.65; }
+.rrhh-home-code { display: grid; width: 112px; height: 112px; flex: 0 0 112px; place-content: center; border: 1px solid #ffffff66; border-radius: 50%; color: #fff; font-size: 1.5rem; font-weight: 800; line-height: 1.05; text-align: center; }
+.rrhh-home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.rrhh-home-section { display: grid; gap: 10px; scroll-margin-top: 68px; }
+.rrhh-home-section + .rrhh-home-section { padding-top: 18px; border-top: 1px solid #CFD6DA; }
+.rrhh-home-section > h2 { margin: 0; color: #273746; font-size: 1rem; line-height: 1.25; }
+.rrhh-home-section > h2 span { color: #526173; font-size: .82em; font-weight: 650; white-space: nowrap; }
+.rrhh-home-card { display: flex; min-height: 205px; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 30px); border: 1px solid #d1d9e4; border-radius: 10px; background: #fff; box-shadow: 0 5px 16px rgb(30 41 59 / 7%); }
+.rrhh-home-card--future { border-style: dashed; background: #f7f8f8; }
+.rrhh-home-card__eyebrow { color: #273746; font-size: .74rem; font-weight: 800; letter-spacing: .1em; }
+.rrhh-home-card h3 { margin: 10px 0 8px; color: #273746; font-size: 1.35rem; }
+.rrhh-home-card p { margin: 0 0 22px; color: #526173; line-height: 1.55; }
+.rrhh-action { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 18px; margin-top: auto; padding: 10px 16px; border: 1px solid #2A9DAD; border-radius: 6px; background: #2A9DAD; color: #273746; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.rrhh-action:hover { border-color: #273746; background: #273746; color: #fff; }
+.rrhh-home-card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.rrhh-home-card__actions .rrhh-action { margin-top: 0; }
+.rrhh-home-card__actions .rrhh-action--secondary { border-color: #273746; background: #fff; color: #273746; }
+.rrhh-home-card__actions .rrhh-action--secondary:hover { background: #273746; color: #fff; }
+.rrhh-home-card .rrhh-action--secondary { border-color: #273746; background: #fff; color: #273746; }
+.rrhh-home-card .rrhh-action--secondary:hover { background: #273746; color: #fff; }
+.rrhh-action--disabled { cursor: default; opacity: .7; }
+.rrhh-action--disabled:hover { border-color: #2A9DAD; background: #2A9DAD; color: #273746; }
+.rrhh-action:focus-visible, .rrhh-login-close:focus-visible { outline: 3px solid #2A9DAD; outline-offset: 3px; }
+.rrhh-home-status { margin: 0; }
+.rrhh-reportes-panel { max-width: none; scroll-margin-top: 20px; }
+.rrhh-reportes-panel .sobretitulo { margin: 0 0 5px; }
+.rrhh-login-dialog { width: min(440px, calc(100% - 28px)); max-width: none; max-height: min(90vh, 700px); margin: auto; padding: 0; overflow: visible; border: 0; border-radius: 10px; background: transparent; }
+.rrhh-login-dialog::backdrop { background: rgb(39 55 70 / 55%); backdrop-filter: blur(3px); }
+.rrhh-login-dialog #login-panel { position: relative; width: 100%; max-width: none; max-height: min(90vh, 700px); margin: 0; padding: clamp(24px, 6vw, 36px); overflow-y: auto; border: 1px solid rgb(39 55 70 / 22%); border-top: 3px solid #2A9DAD; border-radius: 8px; background: #F7F8F8; box-shadow: 0 20px 56px rgb(39 55 70 / 24%); }
+.rrhh-login-dialog #login-panel h2 { margin: 6px 34px 8px; text-align: center; }
+.rrhh-login-dialog #login-panel > .sobretitulo { text-align: center; }
+.rrhh-login-dialog #login-ayuda { margin: 0 0 18px; line-height: 1.5; text-align: center; }
+.rrhh-login-close { position: absolute; top: 8px; right: 12px; width: auto; min-height: 0; padding: 4px 8px; border: 0; border-radius: 0; background: transparent !important; color: #273746 !important; font-size: 24px !important; font-weight: 400 !important; line-height: 1; }
+.rrhh-login-close:hover { background: #ECEFF1 !important; }
+.rrhh-login-dialog #login-form { max-width: none; margin-top: 0; }
+.rrhh-login-dialog #login-form label { margin: 0 0 6px; }
+.rrhh-login-dialog #login-form input { width: 100%; margin: 0 0 14px; }
+.rrhh-login-dialog #login-form button { width: 100%; margin-top: 4px; }
+.rrhh-login-dialog .estado { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .rrhh-inicio { gap: 16px; }
+  .rrhh-home-hero { min-height: 0; padding: 26px 22px; }
+  .rrhh-home-code { width: 68px; height: 68px; flex-basis: 68px; font-size: 1rem; }
+  .rrhh-home-actions { grid-template-columns: 1fr; gap: 12px; }
+  .rrhh-home-section { gap: 8px; }
+  .rrhh-home-card { min-height: 0; }
+}
+@media (max-width: 430px) {
+  .rrhh-home-hero { align-items: flex-start; }
+  .rrhh-home-code { width: 52px; height: 52px; flex-basis: 52px; font-size: .82rem; }
+  .rrhh-home-card .rrhh-action { width: 100%; }
+  .rrhh-home-card__actions { width: 100%; flex-direction: column; }
+}

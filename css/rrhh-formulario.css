@@ -1,10 +1,10 @@
 :root {
-  --tinta: #1c2b33;
-  --papel: #ffffff;
-  --fondo: #e8edef;
-  --acento: #0f5c6e;
-  --acento-suave: #e2f0f3;
-  --borde: #c3cfd4;
+  --tinta: #273746;
+  --papel: #F7F8F8;
+  --fondo: #ECEFF1;
+  --acento: #2A9DAD;
+  --acento-suave: rgba(42, 157, 173, .18);
+  --borde: #CFD6DA;
   --error: #b3261e;
   --ok: #1e6b3a;
 }
@@ -72,7 +72,7 @@ input:user-invalid, select:user-invalid { border-color: var(--error); }
 .acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
 .acciones button[hidden] { display: none; }
 button { min-height: 2.8rem; padding: .6rem 1.6rem; font: inherit; font-weight: 700; color: #fff; background: var(--acento); border: 0; border-radius: 4px; cursor: pointer; }
-button:hover { background: #0b4957; }
+button:hover { background: #273746; color: #fff; }
 button:disabled { opacity: .6; cursor: wait; }
 button.secundario { color: var(--acento); background: transparent; border: 1px solid var(--acento); }
 .estado { min-height: 1.5rem; font-weight: 600; }
