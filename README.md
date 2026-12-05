@@ -89,6 +89,22 @@ Auditor y administrador pueden consultar `/deposito/auditoria/`. La vista consul
 
 Si ejecutas el `server.js` de la raíz del proyecto, abre `http://127.0.0.1:5600/`; ese servidor también reenvía ambas APIs a producción. Tras cambiar cualquiera de los servidores, reinícialo para que tome la nueva configuración.
 
+## Pruebas locales de Dev (Deposito)
+
+El backend y frontend Dev se ejecutan desde los repositorios hermanos `backend-dev` y `frontend-dev`. Sigue `../backend-dev/README_LOCAL_DEV.md` para instalar MariaDB, preparar el espejo anonimizado y configurar credenciales locales. No uses un `.env` productivo ni conectes estas pruebas a la API de produccion.
+
+Con el backend iniciado en `127.0.0.1:3000`, sirve el frontend con su proxy local desde este directorio:
+
+```powershell
+$env:API_TARGET='http://127.0.0.1:3000'
+$env:PROD_ORIGIN='http://127.0.0.1:5500'
+node .\server.js
+```
+
+Abre `http://127.0.0.1:5500/deposito/`. El servidor reenvia `/api/*` al backend local e inyecta la configuracion local de Deposito. Para Inventario libre, Reporte y Auditoria abre `/deposito/inventario-libre/`, `/deposito/reporte-inventario-libre/` y `/deposito/auditoria-inventario-libre/`.
+
+Inventario libre admite el mismo codigo en distintas ubicaciones. En la vista de gestion, los campos se editan con el modal del inventario normal y la cantidad se ajusta con un delta positivo o negativo. Cada deposito conserva una version actual y su historial de Inventario libre; crear un conteo con otro nombre pasa el actual al historial. El bloqueo de escritura usa el permiso existente del deposito. El reporte es de solo lectura y permite exportar a Excel; la auditoria por deposito y version se presenta en filas y muestra altas y modificaciones de articulos con su detalle anterior y nuevo. El proxy por defecto apunta a produccion si no se define `API_TARGET`; configura siempre el destino local antes de iniciar el servidor para las pruebas. No subas secretos, `.env`, dumps o datos de MariaDB al repositorio.
+
 ## Publicación
 
 No se publica durante las pruebas locales. Para publicar, sube los cambios revisados a `main` y verifica el workflow de GitHub Pages. Los cambios del backend no se publican con ese workflow: se despliegan manualmente en AWS Lightsail siguiendo la guía del repositorio backend, después de respaldar la base y aplicar las migraciones requeridas.

@@ -17,10 +17,11 @@
   const restrictedRoutes = new Set([
     'inventario', 'reporte-inventario', 'reporte-valorizado', 'productos', 'carga-xlsx',
     'carga-productos', 'panel-inventario', 'usuarios', 'administrar-depositos',
-    'auditoria', 'distribuir-inventario'
+    'auditoria', 'distribuir-inventario', 'inventario-libre',
+    'reporte-inventario-libre', 'auditoria-inventario-libre'
   ]);
   const adminRoutes = new Set(['carga-productos', 'usuarios']);
-  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx', 'auditoria', 'distribuir-inventario']);
+  const adminOrAuditorRoutes = new Set(['administrar-depositos', 'carga-xlsx', 'auditoria', 'distribuir-inventario', 'auditoria-inventario-libre']);
   const previewOnly = window.DEPOSITO_PREVIEW_ONLY === true;
   const embedMode = new URLSearchParams(location.search).get('embed') === '1';
   const authContainer = document.getElementById('depositoNavAuth');

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><title>Inventario libre | Deposito</title>
+  <script src="../../js/deposito-api-config.js"></script>
+  <link rel="stylesheet" href="../../css/deposito.css?v=20261205-2">
+  <link rel="stylesheet" href="../../css/deposito-palette.css?v=20261205-4">
+  <link rel="stylesheet" href="../../css/inventario.css?v=20261205-3">
+  <link rel="stylesheet" href="../../css/inventario-libre.css?v=20261205-7">
+</head>
+<body class="deposito-inventario-libre-page">
+<main class="deposito-main"><section class="deposito-panel libre-panel">
+  <a class="libre-back" href="../">&larr; Deposito</a>
+  <div class="libre-heading"><div><p class="deposito-eyebrow">DEPOSITO &middot; REGISTRO INDEPENDIENTE</p><h1>Inventario libre</h1><p>Organiza conteos independientes por deposito y version.</p></div><nav aria-label="Acciones de inventario"><a class="libre-button" id="libre-report-link" href="../reporte-inventario-libre/">Ver reporte</a><button class="libre-button libre-primary" id="libre-add" type="button" hidden>&plus; Agregar item</button></nav></div>
+  <div class="libre-context-controls">
+    <label>Deposito<select id="libre-deposito" aria-label="Seleccionar deposito"></select></label>
+    <label>Version<select id="libre-version" aria-label="Seleccionar version del inventario"></select></label>
+    <span id="libre-write-status" role="status" aria-live="polite"></span>
+    <div class="libre-context-actions"><button class="libre-button" id="libre-new-version" type="button" hidden>Nuevo inventario</button><button class="libre-button" id="libre-restore-version" type="button" hidden>Restaurar historial</button><button class="libre-button" id="libre-toggle-write" type="button" hidden>Bloquear escritura</button><a class="libre-button" id="libre-manage-deposits" href="../administrar-depositos/" hidden>Administrar depositos</a></div>
+  </div>
+  <p id="libre-status" role="status" aria-live="polite">Cargando&#8230;</p>
+  <div class="libre-table-wrap"><table><thead><tr><th>Codigo</th><th>Cantidad</th><th>Obra</th><th>Ubicacion</th><th>Observacion</th></tr></thead><tbody id="libre-body"></tbody></table></div>
+</section></main>
+<div class="libre-modal" id="libre-modal" aria-hidden="true"><section role="dialog" aria-modal="true" aria-labelledby="libre-title"><button class="libre-x" id="libre-close" type="button" aria-label="Cerrar">&times;</button><h2 id="libre-title">Agregar item</h2><form id="libre-form"><label>Codigo<input name="codigo" maxlength="50" required></label><label>Cantidad inicial<input name="cantidad" type="number" min="0" step="0.01" value="0" required></label><label>Obra<input name="obra" maxlength="255"></label><label>Ubicacion<input name="ubicacion" maxlength="5000"></label><label>Observacion<textarea name="observacion" maxlength="5000" rows="3"></textarea></label><p id="libre-form-status" role="alert"></p><button class="libre-button libre-primary" type="submit">Guardar</button></form></section></div>
+<div class="libre-modal" id="libre-version-modal" aria-hidden="true"><section role="dialog" aria-modal="true" aria-labelledby="libre-version-title"><button class="libre-x" id="libre-version-close" type="button" aria-label="Cerrar">&times;</button><h2 id="libre-version-title">Crear nuevo inventario</h2><p>La version actual pasara al historial y comenzara una lista vacia.</p><form id="libre-version-form"><label>Nombre del inventario<input name="nombre" maxlength="255" placeholder="Maquinas, herramientas..." required></label><p id="libre-version-status" role="alert"></p><button class="libre-button libre-primary" type="submit">Crear version actual</button></form></section></div>
+<div id="inventario-modal" role="dialog" aria-modal="true" aria-labelledby="inventario-modal-title" aria-describedby="inventario-modal-info inventario-modal-help" aria-hidden="true"><div id="inventario-modal-content"><button type="button" id="inventario-modal-close" aria-label="Cerrar ventana de actualizacion">&times;</button><h3 id="inventario-modal-title">Actualizar dato</h3><p id="inventario-modal-info"></p><form id="inventario-modal-form"><label id="inventario-modal-label" for="inventario-modal-input">Nuevo valor</label><input type="text" id="inventario-modal-input" required><p id="inventario-modal-help" class="inventario-modal-help" hidden>Ingrese un valor positivo para sumar o negativo para restar. Ejemplos: 5 suma 5; -1 resta 1.</p><p id="libre-field-error" role="alert"></p><div class="inventario-modal-actions"><button type="button" id="inventario-modal-cancel">Cancelar</button><button type="submit" id="inventario-modal-save">Guardar</button></div></form></div></div>
+<script src="../../js/deposito-layout.js?v=20261205-6"></script><script src="../../js/deposito-auth.js?v=20261205-4"></script><script src="../../js/deposito-inventario-libre.js?v=20261205-7"></script>
+</body></html>
