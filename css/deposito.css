@@ -16,8 +16,7 @@ body {
   display: flex;
   flex-direction: column;
   background-color: #EAE7E1;
-  background-image: linear-gradient(rgb(234 231 225 / 48%), rgb(234 231 225 / 48%)),
-    url("../img/WDespósito.png");
+  background-image: url("../img/WDespósito.png");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;

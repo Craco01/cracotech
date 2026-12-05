@@ -10,14 +10,12 @@
 body {
   color: var(--deposito-onyx);
   background-color: var(--deposito-yellow);
-  background-image: linear-gradient(rgb(234 231 225 / 90%), rgb(234 231 225 / 90%)),
-    url("../img/WDespósito.png");
+  background-image: url("../img/WDespósito.png");
 }
 
 body.deposito-reporte-page {
   background-color: var(--deposito-yellow);
-  background-image: linear-gradient(rgb(234 231 225 / 90%), rgb(234 231 225 / 90%)),
-    url("../img/WDespósito.png");
+  background-image: url("../img/WDespósito.png");
 }
 
 .deposito-nav {
