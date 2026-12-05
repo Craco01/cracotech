@@ -32,8 +32,7 @@
   }
 
   body.tools-layout:not(.tools-embed) {
-    background-image: linear-gradient(rgb(238 227 204 / 84%), rgb(238 227 204 / 84%)),
-      url("../img/WHerramientas.png");
+    background-image: url("../img/WHerramientas.png");
   }
 
   body.tools-layout.tools-embed {
