@@ -31,7 +31,7 @@
       <section class="users-card">
         <div class="users-section-heading">
           <div>
-            <h2>Crear usuario</h2>
+            <h2 id="user-form-title">Crear usuario</h2>
             <p>Las cuentas internas acceden con usuario y contrasena. Los visitantes completan un CAPTCHA para enviar su ficha.</p>
           </div>
         </div>
@@ -40,7 +40,10 @@
             <input name="username" minlength="3" maxlength="80" pattern="[A-Za-z0-9._-]+" autocomplete="off" required>
           </label>
           <label id="password-field">Contraseña inicial
-            <input name="password" type="password" minlength="12" maxlength="200" autocomplete="new-password" required>
+            <input name="password" type="password" minlength="6" maxlength="200" autocomplete="new-password" required>
+          </label>
+          <label id="password-confirm-field">Confirmar contrasena
+            <input name="passwordConfirm" type="password" minlength="6" maxlength="200" autocomplete="new-password" required>
           </label>
           <label>Rol
             <select name="rol" required>
@@ -48,9 +51,16 @@
               <option value="administrador">Administrador</option>
             </select>
           </label>
+          <label id="active-field" hidden>Estado
+            <select name="activo">
+              <option value="true">Activo</option>
+              <option value="false">Desactivado</option>
+            </select>
+          </label>
           <p class="user-form-hint" id="password-hint" hidden>Las cuentas de usuario requieren una contraseña.</p>
           <div class="user-form-actions">
             <button class="users-button" id="save-user" type="submit">Crear usuario</button>
+            <button class="users-button users-button-secondary" id="cancel-edit" type="button" hidden>Cancelar</button>
           </div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
@@ -64,7 +74,7 @@
         <div class="users-table-wrap">
           <table>
             <caption class="sr-only">Cuentas de Recursos Humanos registradas</caption>
-            <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th></tr></thead>
+            <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
             <tbody id="users-table"></tbody>
           </table>
         </div>

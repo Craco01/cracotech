@@ -94,8 +94,8 @@
       <section><button type="button" class="rrhh-auth-close" data-close-password aria-label="Cerrar">&times;</button>
         <p class="sobretitulo">CUENTA DE RECURSOS HUMANOS</p><h2 id="rrhhPasswordTitle">Cambiar contrase&ntilde;a</h2>
         <form id="rrhhPasswordForm"><label>Contrase&ntilde;a actual<input name="passwordActual" type="password" autocomplete="current-password" required></label>
-          <label>Nueva contrase&ntilde;a<input name="passwordNueva" type="password" autocomplete="new-password" minlength="12" required></label>
-          <label>Repetir nueva contrase&ntilde;a<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+          <label>Nueva contrase&ntilde;a<input name="passwordNueva" type="password" autocomplete="new-password" minlength="6" required></label>
+          <label>Repetir nueva contrase&ntilde;a<input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required></label>
           <button type="submit">Actualizar contrase&ntilde;a</button><p id="rrhhPasswordMessage" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -191,7 +191,7 @@
     const button = passwordForm.querySelector('button[type="submit"]');
     button.disabled = true;
     try {
-      const response = await fetch(`${apiBase}/api/auth/password`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenValue()}` }, body: JSON.stringify({ passwordActual, passwordNueva }) });
+      const response = await fetch(`${apiBase}/api/auth/password`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenValue()}` }, body: JSON.stringify({ passwordActual, passwordNueva, confirmPassword }) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || `Error HTTP ${response.status}`);
       message.textContent = result.mensaje || 'Contrase&ntilde;a actualizada.';
