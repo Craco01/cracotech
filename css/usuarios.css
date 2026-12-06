@@ -5,6 +5,24 @@
   font: 14px/1.5 "Segoe UI", sans-serif;
 }
 
+.rrhh-users-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rrhh-users-page .user-form-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #6b7280;
+}
+
 .users-page *,
 .users-page *::before,
 .users-page *::after {

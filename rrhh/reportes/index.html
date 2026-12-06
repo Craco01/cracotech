@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Consulta de fichas · Recursos Humanos</title>
+  <link rel="stylesheet" href="../../css/rrhh-reportes.css">
+  <link rel="stylesheet" href="../../css/rrhh-inicio.css">
+  <link rel="stylesheet" href="../../css/rrhh-tema.css">
+  <link rel="stylesheet" href="../../css/rrhh-layout.css">
+  <script src="../../js/rrhh-config.js"></script>
+  <script src="../../js/rrhh-reportes.js" defer></script>
+</head>
+<body>
+  <main class="contenedor rrhh-inicio rrhh-reportes-page">
+    <section class="rrhh-home-hero" aria-labelledby="rrhh-reports-title">
+      <div>
+        <p class="sobretitulo">ACCESO AUTORIZADO</p>
+        <h2 id="rrhh-reports-title">Consulta de fichas</h2>
+        <p>Buscá fichas recibidas por empresa, nombre, apellido o número de cédula. Iniciá sesión para acceder a los datos y abrir los reportes PDF.</p>
+      </div>
+    </section>
+
+    <section id="reportes-panel" class="panel rrhh-reportes-panel" aria-labelledby="reportes-titulo" hidden>
+      <div class="barra-panel">
+        <div>
+          <p class="sobretitulo">CONSULTA INTERNA</p>
+          <h2 id="reportes-titulo">Fichas recibidas</h2>
+          <p id="usuario-actual" class="texto-secundario"></p>
+        </div>
+      </div>
+      <section class="control-recoleccion" aria-labelledby="recoleccion-titulo">
+        <div>
+          <h3 id="recoleccion-titulo">Recepción de formularios</h3>
+          <p id="recoleccion-resumen" class="texto-secundario" role="status" aria-live="polite">Consultando el estado…</p>
+        </div>
+        <button id="alternar-recoleccion" type="button" disabled>Consultando…</button>
+      </section>
+      <div class="barra-filtros">
+        <label class="buscador">Buscar en todas las columnas
+          <input id="busqueda-general" type="search" placeholder="Empresa, nombre, apellido o cédula" autocomplete="off">
+        </label>
+      </div>
+      <p id="reportes-estado" class="estado" role="status" aria-live="polite"></p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Empresa</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Apellido</th>
+              <th scope="col">Número de cédula</th>
+            </tr>
+            <tr class="filtros" aria-label="Filtrar columnas">
+              <th>
+                <label class="solo-lectores" for="filtro-empresa">Filtrar empresa</label>
+                <select id="filtro-empresa">
+                  <option value="">Todas las empresas</option>
+                  <option>Metalúrgica Vera SAE</option>
+                  <option>Galvamax SA</option>
+                  <option>Rackpar SA</option>
+                </select>
+              </th>
+              <th><label class="solo-lectores" for="filtro-nombre">Filtrar nombre</label><input id="filtro-nombre" type="search" autocomplete="off"></th>
+              <th><label class="solo-lectores" for="filtro-apellido">Filtrar apellido</label><input id="filtro-apellido" type="search" autocomplete="off"></th>
+              <th><label class="solo-lectores" for="filtro-cedula">Filtrar cédula</label><input id="filtro-cedula" type="search" inputmode="numeric" autocomplete="off"></th>
+            </tr>
+          </thead>
+          <tbody id="fichas">
+            <tr><td colspan="4">Las fichas aparecerán aquí.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="reportes-estado-final" class="rrhh-home-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <dialog id="filas-modal" class="rrhh-admin-dialog" aria-labelledby="filas-titulo">
+      <section class="panel">
+        <div class="barra-panel"><div><h2 id="filas-titulo">Renglones de la ficha</h2><p id="filas-subtitulo" class="texto-secundario"></p></div><button class="boton-secundario" type="button" data-cerrar-dialog="filas-modal">Cerrar</button></div>
+        <p id="filas-estado" class="estado" role="status" aria-live="polite"></p>
+        <div id="filas-contenido" class="filas-admin"></div>
+      </section>
+    </dialog>
+
+    <p id="inicio-estado" class="estado rrhh-home-status" role="status" aria-live="polite"></p>
+
+  </main>
+  <script src="../../js/rrhh-layout.js"></script>
+</body>
+</html>

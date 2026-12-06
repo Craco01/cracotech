@@ -1,12 +1,10 @@
 'use strict';
 
-const depositoLocalPreview = ['127.0.0.1', 'localhost'].includes(window.location.hostname) &&
-  window.location.port === '5500';
-const DEPOSITO_PREVIEW_ONLY = window.DEPOSITO_PREVIEW_ONLY === true ||
-  (depositoLocalPreview && !window.DEPOSITO_API_BASE_URL);
+const depositoLocalHost = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
+const DEPOSITO_PREVIEW_ONLY = window.DEPOSITO_PREVIEW_ONLY === true;
 const DEPOSITO_API_BASE_URL = window.DEPOSITO_API_BASE_URL ||
-  (DEPOSITO_PREVIEW_ONLY
-    ? `${window.location.origin}/api/deposito`
+  (depositoLocalHost
+    ? 'http://127.0.0.1:3000/api/deposito'
     : 'https://api.cracotech.com/api/deposito');
 const DEPOSITO_READ_ONLY = window.DEPOSITO_READ_ONLY === true;
 const DEPOSITO_AUTH_TOKEN_KEY = 'deposito_token';
@@ -46,9 +44,13 @@ async function API_FETCH(path, options = {}) {
   const isInventoryWrite = (method === 'PUT' || method === 'DELETE') &&
     /^\/inventario\/[^/]+$/.test(apiPath);
   const isInventoryAdditional = method === 'POST' && apiPath === '/inventario/adicional';
+  const isFreeInventoryWrite = (method === 'POST' || method === 'PUT') && (
+    /^\/inventario-libre(?:\/[^/]+)?$/.test(apiPath) ||
+    /^\/inventario-libre\/cargas\/[1-9]\d*\/activar$/.test(apiPath)
+  );
   if (DEPOSITO_READ_ONLY && !['GET', 'HEAD', 'OPTIONS'].includes(method) &&
       !(method === 'POST' && isLoginRequest) &&
-      !isWriteAccessControl && !isDepositoCreation &&
+      !isWriteAccessControl && !isDepositoCreation && !isFreeInventoryWrite &&
       !isInventoryLoadWrite && !isInventoryWrite && !isInventoryAdditional) {
     return new Response(JSON.stringify({
       error: 'La versión local de Depósito está en modo solo lectura.'

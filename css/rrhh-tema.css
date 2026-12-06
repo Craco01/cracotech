@@ -1,11 +1,18 @@
 :root {
-  --craco-blue: #072885;
-  --craco-green: #0a6b0a;
-  --craco-green-light: #1d8a1d;
-  --craco-ink: #1e293b;
-  --craco-muted: #526173;
-  --craco-line: #cbd5e1;
-  --craco-surface: rgba(248, 250, 252, .97);
+  --craco-blue: #273746;
+  --craco-green: #2A9DAD;
+  --craco-green-light: #2A9DAD;
+  --craco-ink: #273746;
+  --craco-muted: #59636D;
+  --craco-line: #CFD6DA;
+  --craco-surface: rgba(236, 239, 241, .97);
+  --tinta: #273746;
+  --papel: #F7F8F8;
+  --fondo: #ECEFF1;
+  --acento: #2A9DAD;
+  --acento-suave: rgba(42, 157, 173, .18);
+  --borde: #CFD6DA;
+  --ok: #273746;
 }
 
 @media screen {
@@ -18,7 +25,7 @@
     min-height: 100vh;
     margin: 0;
     color: var(--craco-ink);
-    background-color: #334f85;
+    background-color: #ECEFF1;
     /*background-image: url("../img/grupomv.jpg");
     background-position: center top;
     background-size: cover;
@@ -38,7 +45,7 @@ no m
     align-items: center;
     gap: 8px 18px;
     padding: 0 clamp(12px, 3vw, 32px);
-    background: linear-gradient(90deg, var(--craco-green), var(--craco-green-light));
+    background: var(--craco-green);
     box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
   }
 
@@ -188,12 +195,14 @@ no m
   .lista-pasos li.actual {
     border-color: var(--craco-blue);
     background: var(--craco-blue);
-    box-shadow: 0 0 0 3px rgba(7, 40, 133, .12);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(39, 55, 70, .12);
   }
 
   .lista-pasos li.completado {
     border-color: var(--craco-green);
     background: var(--craco-green);
+    color: var(--craco-ink);
   }
 
   .seccion {
@@ -219,7 +228,7 @@ no m
   textarea:focus-visible,
   button:focus-visible,
   a:focus-visible {
-    outline: 3px solid rgba(29, 138, 29, .35);
+    outline: 3px solid rgba(42, 157, 173, .55);
     outline-offset: 2px;
   }
 
@@ -243,13 +252,15 @@ no m
   .barra .boton {
     border-radius: 6px;
     background: var(--craco-green);
+    color: var(--craco-ink);
     font-family: Arial, Helvetica, sans-serif;
   }
 
   button:hover,
   .boton-pdf:hover,
   .barra .boton:hover {
-    background: #075407;
+    background: var(--craco-blue);
+    color: #fff;
   }
 
   button.secundario,
@@ -261,7 +272,8 @@ no m
 
   button.secundario:hover,
   .boton-secundario:hover {
-    background: #eaf0ff;
+    background: #ECEFF1;
+    color: var(--craco-blue);
   }
 
   .acciones button.secundario {
@@ -269,7 +281,7 @@ no m
   }
 
   .estado.ok {
-    color: #176b2c;
+    color: var(--craco-blue);
   }
 
   .estado.error {
@@ -277,7 +289,7 @@ no m
   }
 
   .panel {
-    border-color: rgba(7, 40, 133, .3);
+    border-color: rgba(39, 55, 70, .3);
   }
 
   #login-panel {
@@ -306,7 +318,7 @@ no m
 
   .filtros th,
   th {
-    background: #e8eef9;
+    background: #ECEFF1;
     color: var(--craco-blue);
   }
 

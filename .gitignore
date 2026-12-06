@@ -1,1 +1,17 @@
 /administrar-usuarios.local.html
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+/data/local/
+/storage/
+/root.txt
+/local-data/
