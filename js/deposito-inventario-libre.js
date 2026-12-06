@@ -97,6 +97,7 @@
     return input;
   }
   function renderItemRows() {
+    if (!body) return;
     body.replaceChildren();
     if (!rows.length) {
       body.innerHTML = '<tr><td colspan="5">No hay articulos en esta version.</td></tr>';

@@ -9,6 +9,7 @@
   <link rel="icon" href="../../img/Logo.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="../../css/deposito.css?v=20261204-5">
   <link rel="stylesheet" href="../../css/usuarios.css?v=20261130-1">
+  <link rel="stylesheet" href="../../css/inventario-libre.css?v=20261205-7">
   <link rel="stylesheet" href="../../css/site-dialogs.css">
   <script src="../../js/deposito-api-config.js"></script>
   <script src="../../js/site-dialogs.js"></script>
@@ -32,6 +33,39 @@
 
     <div id="adminContent" hidden>
       <p class="users-notice" id="adminNotice" role="status" aria-live="polite" hidden></p>
+
+      <section class="users-card" aria-labelledby="libreAdminTitle">
+        <div class="users-section-heading">
+          <div>
+            <h2 id="libreAdminTitle">Control de inventario libre</h2>
+            <p>Selecciona el dep&#243;sito y la versi&#243;n para crear inventarios, restaurar el historial o bloquear la escritura.</p>
+          </div>
+        </div>
+        <div class="libre-context-controls">
+          <label>Dep&#243;sito<select id="libre-deposito" aria-label="Seleccionar dep&#243;sito"></select></label>
+          <label>Versi&#243;n<select id="libre-version" aria-label="Seleccionar versi&#243;n del inventario"></select></label>
+          <span id="libre-write-status" role="status" aria-live="polite"></span>
+          <div class="libre-context-actions">
+            <button class="libre-button" id="libre-new-version" type="button" hidden>Nuevo inventario</button>
+            <button class="libre-button" id="libre-restore-version" type="button" hidden>Restaurar historial</button>
+            <button class="libre-button" id="libre-toggle-write" type="button" hidden>Bloquear escritura</button>
+          </div>
+        </div>
+        <p id="libre-status" role="status" aria-live="polite">Cargando&#8230;</p>
+      </section>
+
+      <div class="libre-modal" id="libre-version-modal" aria-hidden="true">
+        <section role="dialog" aria-modal="true" aria-labelledby="libre-version-title">
+          <button class="libre-x" id="libre-version-close" type="button" aria-label="Cerrar">&times;</button>
+          <h2 id="libre-version-title">Crear nuevo inventario</h2>
+          <p>La versi&#243;n actual pasar&#225; al historial y comenzar&#225; una lista vac&#237;a.</p>
+          <form id="libre-version-form">
+            <label>Nombre del inventario<input name="nombre" maxlength="255" placeholder="M&#225;quinas, herramientas..." required></label>
+            <p id="libre-version-status" role="alert"></p>
+            <button class="libre-button libre-primary" type="submit">Crear versi&#243;n actual</button>
+          </form>
+        </section>
+      </div>
 
       <section class="users-card">
         <div class="users-section-heading">
@@ -75,5 +109,6 @@
   <script src="../../js/deposito-layout.js?v=20261204-5"></script>
   <script src="../../js/deposito-auth.js"></script>
   <script src="../../js/deposito-depositos-admin.js"></script>
+  <script src="../../js/deposito-inventario-libre.js?v=20261206-1"></script>
 </body>
 </html>
