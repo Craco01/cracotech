@@ -27,6 +27,9 @@ button:disabled { opacity: .65; cursor: wait; }
 .boton-secundario:hover { background: #ECEFF1; color: #273746; }
 .estado { min-height: 1.4rem; margin: .75rem 0 0; color: #a1261e; }
 .barra-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.acciones-panel { display: flex; flex-wrap: wrap; gap: .6rem; }
+.control-recoleccion { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; padding: 1rem; border: 1px solid #CFD6DA; border-left: 4px solid #2A9DAD; border-radius: 5px; background: #fff; }
+.control-recoleccion h3 { margin: 0; font-size: 1rem; }
 .texto-secundario { margin: .3rem 0 0; font-size: .9rem; }
 .barra-filtros { width: 100%; max-width: none; margin: 1rem 0; }
 .buscador { color: #273746; font-size: .9rem; }
@@ -40,6 +43,17 @@ th { background: #f3f7f8; color: #31454d; font-size: .9rem; }
 .celda-cedula { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
 .boton-pdf { min-height: 2rem; padding: .25rem .6rem; font-size: .85rem; white-space: nowrap; }
 .vacio { padding: 1.5rem; text-align: center; color: #59636D; }
+.rrhh-admin-dialog { width: min(900px, calc(100% - 2rem)); max-width: 900px; max-height: min(90vh, 900px); padding: 0; border: 0; background: transparent; color: inherit; }
+.rrhh-admin-dialog::backdrop { background: rgb(18 31 39 / 60%); }
+.rrhh-admin-dialog .panel { max-width: none; max-height: 90vh; overflow: auto; }
+.filas-admin { display: grid; gap: 1.2rem; }
+.grupo-filas-admin h3 { margin: 0 0 .5rem; }
+.fila-admin { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem; border: 1px solid #d9e1e4; border-radius: 4px; }
+.fila-admin p { margin: .15rem 0; }
+.boton-eliminar-fila { flex: 0 0 auto; background: #9f3027; color: #fff; }
+.boton-eliminar-fila:hover { background: #70211b; }
+.boton-gestionar-filas { border: 1px solid #2A9DAD; background: transparent; color: #273746; }
+.boton-gestionar-filas:hover { background: #273746; color: #fff; }
 footer { margin-top: 1.25rem; text-align: center; }
 footer a { color: #273746; }
 [hidden] { display: none !important; }
@@ -47,5 +61,7 @@ footer a { color: #273746; }
   .contenedor { width: min(100% - 1rem, 1050px); padding: 1.5rem 0; }
   .panel { padding: 1rem; }
   .barra-panel { align-items: flex-start; flex-direction: column; }
+  .control-recoleccion { align-items: flex-start; flex-direction: column; }
+  .fila-admin { align-items: flex-start; flex-direction: column; }
   th, td { padding: .6rem .45rem; }
 }

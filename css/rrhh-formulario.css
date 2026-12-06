@@ -35,6 +35,21 @@ body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.45
 /* Secciones */
 .seccion { min-width: 0; margin: 0 0 1.25rem; padding: 1.25rem; background: var(--papel); border: 1px solid var(--borde); border-top: 4px solid var(--acento); border-radius: 4px; }
 .seccion[hidden] { display: none; }
+.recoleccion-estado { padding: 1rem; border: 1px solid #CFD6DA; border-left: 4px solid #273746; border-radius: 6px; background: #fff; font-style: normal; }
+#ficha[hidden], .recoleccion-estado[hidden] { display: none !important; }
+.acceso-encuestado { margin: 0 0 1.25rem; padding: 1.25rem; border: 1px solid var(--borde); border-top: 4px solid var(--acento); border-radius: 6px; background: var(--papel); }
+.acceso-encuestado[hidden] { display: none !important; }
+.acceso-encuestado h2 { margin: 0 0 .4rem; }
+.acceso-encuestado > p { margin: 0 0 1rem; color: #4a5a62; }
+.encuestado-session { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; padding: .75rem 1rem; border: 1px solid var(--borde); border-radius: 5px; background: var(--papel); }
+.encuestado-session[hidden] { display: none !important; }
+#encuestado-login { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: end; gap: .85rem 1rem; }
+#encuestado-login label { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; font-weight: 600; }
+.captcha-control { display: flex; min-height: 2.7rem; grid-column: 1 / -1; align-items: center; justify-content: flex-start; gap: .75rem; }
+.captcha-imagen { display: block; width: min(270px, 100%); height: auto; border: 1px solid var(--borde); border-radius: 6px; background: #edf1ee; }
+.captcha-imagen[hidden] { display: none; }
+.captcha-estado { grid-column: 1 / -1; min-height: 1.2em; margin: 0; color: #4a5a62; font-size: .9rem; }
+#encuestado-login .estado { grid-column: 1 / -1; margin: 0; }
 .seccion legend { padding: 0 .5rem; font-size: 1.05rem; font-weight: 700; color: var(--acento); }
 .seccion h2 { margin: 1.5rem 0 .75rem; font-size: .98rem; font-weight: 700; }
 .nota { margin: .75rem 0; font-size: .92rem; color: #4a5a62; }
@@ -82,6 +97,8 @@ button.secundario { color: var(--acento); background: transparent; border: 1px s
 @media (max-width: 600px) {
   .pagina { padding: .6rem; }
   .seccion { padding: .75rem; }
+  .captcha-control { align-items: flex-start; flex-direction: column; }
+  .encuestado-session { align-items: flex-start; flex-direction: column; }
   .cabecera { grid-template-columns: 1fr; }
   .control { border-left: 0; border-top: 2px solid var(--acento); grid-auto-flow: column; }
   .control div + div { border-top: 0; border-left: 1px solid var(--borde); }

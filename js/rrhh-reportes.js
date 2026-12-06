@@ -2,14 +2,16 @@
 
 const TOKEN_KEY = 'rrhh_reports_token';
 const TOKEN_EXPIRY_KEY = 'rrhh_reports_token_expires_at';
-const loginModal = document.getElementById('login-modal');
-const loginForm = document.getElementById('login-form');
-const loginEstado = document.getElementById('login-estado');
 const inicioEstado = document.getElementById('inicio-estado');
 const reportesPanel = document.getElementById('reportes-panel');
-const navLogin = document.getElementById('rrhhNavLogin');
 const reportesEstado = document.getElementById('reportes-estado');
 const filas = document.getElementById('fichas');
+const filasModal = document.getElementById('filas-modal');
+const filasContenido = document.getElementById('filas-contenido');
+const filasEstado = document.getElementById('filas-estado');
+const filasSubtitulo = document.getElementById('filas-subtitulo');
+const recoleccionResumen = document.getElementById('recoleccion-resumen');
+const alternarRecoleccion = document.getElementById('alternar-recoleccion');
 const apiBaseUrl = window.RRHH_API_BASE_URL;
 const abrirLoginAlCargar = window.location.hash === '#login';
 if (abrirLoginAlCargar) history.replaceState(null, '', `${location.pathname}${location.search}`);
@@ -24,6 +26,8 @@ const filtros = {
 let token = sessionStorage.getItem(TOKEN_KEY);
 let solicitudFichas = 0;
 let temporizadorFiltro;
+let usuarioActual = null;
+let recoleccionHabilitada = null;
 if (Number(sessionStorage.getItem(TOKEN_EXPIRY_KEY)) <= Date.now()) {
   sessionStorage.removeItem(TOKEN_KEY);
   sessionStorage.removeItem(TOKEN_EXPIRY_KEY);
@@ -56,20 +60,36 @@ async function api(url, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 
+async function cargarEstadoRecoleccion() {
+  alternarRecoleccion.disabled = true;
+  recoleccionResumen.textContent = 'Consultando el estado…';
+  try {
+    const estado = await api('/api/configuracion/recoleccion');
+    recoleccionHabilitada = estado.habilitada;
+    recoleccionResumen.textContent = recoleccionHabilitada
+      ? 'El formulario está habilitado y puede recibir nuevas respuestas.'
+      : 'La recepción está pausada. No se guardarán nuevas respuestas.';
+    alternarRecoleccion.textContent = recoleccionHabilitada ? 'Pausar recepción' : 'Habilitar recepción';
+    alternarRecoleccion.disabled = false;
+  } catch (error) {
+    recoleccionResumen.textContent = `No se pudo consultar el estado: ${error.message}`;
+    alternarRecoleccion.textContent = 'Reintentar';
+    alternarRecoleccion.disabled = false;
+  }
+}
+
 function abrirLogin(mensaje = '') {
-  loginEstado.textContent = mensaje;
-  loginEstado.className = 'estado';
-  if (!loginModal.open) loginModal.showModal();
-  requestAnimationFrame(() => loginForm.elements.username.focus());
+  if (mensaje) inicioEstado.textContent = mensaje;
+  window.rrhhOpenLogin?.();
 }
 
 function mostrarReportes(usuario) {
-  if (loginModal.open) loginModal.close();
+  usuarioActual = usuario;
   inicioEstado.textContent = '';
   reportesPanel.hidden = false;
-  navLogin.textContent = 'Ver fichas';
-  document.getElementById('usuario-actual').textContent = `Sesión: ${usuario.username}`;
+  document.getElementById('usuario-actual').textContent = `Sesion: ${usuario.username} - ${usuario.rol === 'administrador' ? 'Administrador' : 'Operador'}`;
   cargarFichas();
+  cargarEstadoRecoleccion();
 }
 
 async function cargarFichas() {
@@ -112,6 +132,15 @@ async function cargarFichas() {
       enlace.textContent = 'Ver ficha PDF';
       enlace.setAttribute('aria-label', `Ver ficha de ${ficha.nombres} ${ficha.apellidos} en PDF`);
       contenido.append(numero, enlace);
+      if (usuarioActual?.rol === 'administrador') {
+        const gestionar = document.createElement('button');
+        gestionar.type = 'button';
+        gestionar.className = 'boton-pdf boton-gestionar-filas';
+        gestionar.dataset.manageFicha = String(ficha.id);
+        gestionar.dataset.nombreFicha = `${ficha.nombres} ${ficha.apellidos}`;
+        gestionar.textContent = 'Administrar renglones';
+        contenido.append(gestionar);
+      }
       cedula.append(contenido);
       tr.append(cedula);
       filas.append(tr);
@@ -122,12 +151,77 @@ async function cargarFichas() {
       limpiarToken();
       filas.replaceChildren();
       reportesPanel.hidden = true;
-      navLogin.textContent = 'Iniciar sesión';
+      document.dispatchEvent(new CustomEvent('rrhh:auth-change', { detail: { user: null } }));
       abrirLogin('La sesión expiró. Iniciá sesión nuevamente para consultar los reportes.');
       return;
     }
     reportesEstado.textContent = error.message;
   }
+}
+
+const etiquetasFilas = {
+  contactos: ['Contactos de emergencia', ['Nombre', 'Apellido', 'Parentesco', 'Celular', 'Línea baja', 'Correo']],
+  beneficiarios: ['Beneficiarios', ['Nombre y apellido', 'Cédula', 'Fecha de nacimiento', 'Parentesco']],
+  familiares: ['Familiares', ['Parentesco', 'Nombre y apellido', 'Cédula', 'Fecha de nacimiento', 'Edad', 'Ocupación', 'Lugar de trabajo', 'A cargo']],
+  cursos: ['Cursos y capacitaciones', ['Curso']]
+};
+const camposFilas = {
+  contactos: ['nombre', 'apellido', 'parentesco', 'celular', 'linea_baja', 'correo'],
+  beneficiarios: ['nombre_apellido', 'cedula', 'fecha_nacimiento', 'parentesco'],
+  familiares: ['parentesco', 'nombre_apellido', 'cedula', 'fecha_nacimiento', 'edad', 'ocupacion', 'lugar_trabajo', 'a_cargo'],
+  cursos: ['curso']
+};
+
+function renderizarFilas(ficha) {
+  filasContenido.replaceChildren();
+  let total = 0;
+  for (const [grupo, [titulo, etiquetas]] of Object.entries(etiquetasFilas)) {
+    const items = ficha[grupo] || [];
+    if (!items.length) continue;
+    total += items.length;
+    const seccion = document.createElement('section');
+    seccion.className = 'grupo-filas-admin';
+    const encabezado = document.createElement('h3');
+    encabezado.textContent = titulo;
+    seccion.append(encabezado);
+    items.forEach(item => {
+      const articulo = document.createElement('article');
+      articulo.className = 'fila-admin';
+      const texto = document.createElement('div');
+      camposFilas[grupo].forEach((campo, indice) => {
+        const valor = item[campo];
+        if (valor === null || valor === undefined || valor === '') return;
+        const detalle = document.createElement('p');
+        const nombreCampo = document.createElement('strong');
+        nombreCampo.textContent = `${etiquetas[indice]}: `;
+        detalle.append(nombreCampo, document.createTextNode(String(valor)));
+        texto.append(detalle);
+      });
+      const borrar = document.createElement('button');
+      borrar.type = 'button';
+      borrar.className = 'boton-eliminar-fila';
+      borrar.textContent = 'Eliminar renglón';
+      borrar.dataset.deleteGroup = grupo;
+      borrar.dataset.deleteRow = String(item.id);
+      articulo.append(texto, borrar);
+      seccion.append(articulo);
+    });
+    filasContenido.append(seccion);
+  }
+  if (!total) filasContenido.textContent = 'Esta ficha no contiene renglones repetibles para administrar.';
+}
+
+async function abrirAdministracionFilas(id, nombre) {
+  filasSubtitulo.dataset.fichaId = String(id);
+  filasSubtitulo.textContent = nombre;
+  filasEstado.textContent = 'Cargando renglones…';
+  filasContenido.replaceChildren();
+  filasModal.showModal();
+  try {
+    const ficha = await api(`/api/fichas/${encodeURIComponent(id)}`);
+    renderizarFilas(ficha);
+    filasEstado.textContent = '';
+  } catch (error) { filasEstado.textContent = error.message; }
 }
 
 function programarBusqueda() {
@@ -138,64 +232,60 @@ Object.values(filtros).forEach(input => {
   input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', programarBusqueda);
 });
 
-navLogin.addEventListener('click', event => {
-  event.preventDefault();
-  if (reportesPanel.hidden) abrirLogin();
-  else reportesPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-document.getElementById('cerrar-login').addEventListener('click', () => loginModal.close());
-loginModal.addEventListener('click', event => {
-  if (event.target === loginModal) loginModal.close();
+alternarRecoleccion.addEventListener('click', async () => {
+  if (recoleccionHabilitada === null) return cargarEstadoRecoleccion();
+  alternarRecoleccion.disabled = true;
+  recoleccionResumen.textContent = 'Actualizando el estado…';
+  try {
+    const result = await api('/api/configuracion/recoleccion', {
+      method: 'PUT',
+      body: JSON.stringify({ habilitada: !recoleccionHabilitada })
+    });
+    recoleccionHabilitada = result.habilitada;
+    recoleccionResumen.textContent = recoleccionHabilitada
+      ? 'El formulario está habilitado y puede recibir nuevas respuestas.'
+      : 'La recepción está pausada. No se guardarán nuevas respuestas.';
+    alternarRecoleccion.textContent = recoleccionHabilitada ? 'Pausar recepción' : 'Habilitar recepción';
+  } catch (error) {
+    recoleccionResumen.textContent = `No se pudo cambiar el estado: ${error.message}`;
+  } finally { alternarRecoleccion.disabled = false; }
 });
 
-loginForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  const submit = loginForm.querySelector('button[type="submit"]');
-  submit.disabled = true;
-  loginEstado.textContent = 'Verificando acceso…';
+document.querySelectorAll('[data-cerrar-dialog]').forEach(button => {
+  button.addEventListener('click', () => document.getElementById(button.dataset.cerrarDialog).close());
+});
+filas.addEventListener('click', event => {
+  const button = event.target.closest('[data-manage-ficha]');
+  if (button) abrirAdministracionFilas(button.dataset.manageFicha, button.dataset.nombreFicha);
+});
+filasContenido.addEventListener('click', async event => {
+  const button = event.target.closest('[data-delete-group]');
+  if (!button) return;
+  const { deleteGroup: grupo, deleteRow: filaId } = button.dataset;
+  if (!window.confirm('¿Eliminar este renglón de la ficha? Esta acción no se puede deshacer.')) return;
+  button.disabled = true;
+  filasEstado.textContent = 'Eliminando renglón…';
   try {
-    const result = await api('/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify(Object.fromEntries(new FormData(loginForm)))
-    });
-    if (!result.token || !Number.isFinite(result.expiresIn)) throw new Error('El servidor no devolvió un token válido.');
-    token = result.token;
-    sessionStorage.setItem(TOKEN_KEY, token);
-    sessionStorage.setItem(TOKEN_EXPIRY_KEY, String(Date.now() + result.expiresIn * 1000));
-    loginForm.reset();
-    mostrarReportes(result);
+    await api(`/api/fichas/${encodeURIComponent(filasSubtitulo.dataset.fichaId)}/filas/${encodeURIComponent(grupo)}/${encodeURIComponent(filaId)}`, { method: 'DELETE' });
+    const ficha = await api(`/api/fichas/${encodeURIComponent(filasSubtitulo.dataset.fichaId)}`);
+    renderizarFilas(ficha);
+    filasEstado.textContent = 'Renglón eliminado.';
   } catch (error) {
-    loginEstado.textContent = error.message;
-  } finally {
-    submit.disabled = false;
+    filasEstado.textContent = error.message;
+    button.disabled = false;
   }
 });
 
-document.getElementById('cerrar-sesion').addEventListener('click', async () => {
-  try {
-    await api('/api/auth/logout', { method: 'POST' });
-  } catch (error) {
-    if (error.status !== 401) reportesEstado.textContent = error.message;
-  } finally {
-    limpiarToken();
+document.addEventListener('rrhh:auth-change', event => {
+  const user = event.detail?.user;
+  if (user && ['administrador', 'operador'].includes(user.rol)) {
+    token = sessionStorage.getItem(TOKEN_KEY);
+    mostrarReportes(user);
+  } else {
+    usuarioActual = null;
     reportesPanel.hidden = true;
-    navLogin.textContent = 'Iniciar sesión';
-    inicioEstado.textContent = 'La sesión se cerró correctamente.';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    inicioEstado.textContent = 'Inicia sesión desde el menú superior para consultar las fichas.';
   }
 });
-
-if (token) {
-  api('/api/auth/session')
-    .then(result => {
-      if (result.authenticated) mostrarReportes(result.user);
-      else { limpiarToken(); abrirLogin('La sesión no es válida. Iniciá sesión para consultar las fichas.'); }
-    })
-    .catch(error => {
-      if (error.status === 401) limpiarToken();
-      inicioEstado.textContent = `No fue posible conectar con Recursos Humanos: ${error.message}`;
-      if (abrirLoginAlCargar || !token) abrirLogin();
-    });
-} else {
-  abrirLogin();
-}
+if (abrirLoginAlCargar) window.rrhhOpenLogin?.();
+else if (window.rrhhCurrentUser) mostrarReportes(window.rrhhCurrentUser);

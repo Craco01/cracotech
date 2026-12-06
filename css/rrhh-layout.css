@@ -29,8 +29,27 @@
 .rrhh-nav-links a { display: inline-flex; min-height: 48px; align-items: center; padding: 0 14px; border-bottom: 3px solid transparent; color: #e5e7eb; font-size: 14px; font-weight: 650; text-decoration: none; text-transform: uppercase; }
 .rrhh-nav-links a:hover, .rrhh-nav-links a:focus-visible, .rrhh-nav-links a[aria-current="page"] { background: rgb(255 255 255 / 12%); color: #fff; }
 .rrhh-nav-links a[aria-current="page"] { border-bottom-color: #2A9DAD; }
-.rrhh-nav-auth { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; margin-left: auto; padding: 0 14px; border: 1px solid #2A9DAD; border-radius: 5px; background: #2A9DAD; color: #273746; font-size: 13px; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+.rrhh-nav-auth-container { display: flex; align-items: center; justify-content: flex-end; margin-left: auto; }
+.rrhh-nav-auth { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; margin-left: auto; padding: 0 14px; border: 1px solid #2A9DAD; border-radius: 5px; background: #2A9DAD; color: #273746; font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; text-transform: uppercase; cursor: pointer; }
 .rrhh-nav-auth:hover, .rrhh-nav-auth:focus-visible { background: #ECEFF1; color: #273746; }
+.rrhh-user-menu { position: relative; }
+.rrhh-user-toggle { max-width: min(34vw, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 9px 14px; border: 1px solid #2A9DAD; border-radius: 5px; background: #2A9DAD; color: #273746; font: inherit; font-weight: 700; cursor: pointer; }
+.rrhh-account-menu { position: absolute; top: calc(100% + 5px); right: 0; z-index: 1002; min-width: 190px; padding: 6px; border: 1px solid #CFD6DA; border-radius: 6px; background: #fff; box-shadow: 0 8px 20px rgb(0 0 0 / 18%); }
+.rrhh-account-menu[hidden] { display: none; }
+.rrhh-account-menu button { display: block; width: 100%; padding: 10px; border: 0; border-radius: 4px; background: transparent; color: #273746; text-align: left; cursor: pointer; }
+.rrhh-account-menu button:hover, .rrhh-account-menu button:focus-visible { background: #ECEFF1; color: #273746; }
+.rrhh-auth-dialog { width: min(440px, calc(100% - 28px)); max-width: none; padding: 0; border: 1px solid #CFD6DA; border-radius: 10px; color: #273746; box-shadow: 0 18px 55px rgb(0 0 0 / 28%); }
+.rrhh-auth-dialog::backdrop { background: rgb(20 32 42 / 62%); }
+.rrhh-auth-dialog > section { position: relative; padding: 30px; }
+.rrhh-auth-dialog h2 { margin: 4px 0 12px; }
+.rrhh-auth-dialog form { display: grid; gap: 14px; }
+.rrhh-auth-dialog form label { display: grid; gap: 6px; font-weight: 650; }
+.rrhh-auth-dialog form label.rrhh-remember-user { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+.rrhh-auth-dialog form label.rrhh-remember-user input { width: 16px; min-height: 16px; margin: 0; accent-color: #2A9DAD; }
+.rrhh-auth-dialog input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #b8c2c9; border-radius: 5px; font: inherit; }
+.rrhh-auth-dialog form button { min-height: 42px; padding: 8px 14px; }
+.rrhh-auth-dialog form p { min-height: 1.3em; margin: 0; color: #9b1c1c; }
+.rrhh-auth-close { position: absolute; top: 10px; right: 12px; padding: 3px 10px; border: 0; background: transparent !important; color: #273746 !important; font-size: 24px; cursor: pointer; }
 .rrhh-nav-toggle { display: none; margin: 0; padding: 7px 11px; border: 1px solid #9ca3af; border-radius: 6px; background: transparent; color: #fff; font: inherit; }
 .rrhh-banner { display: flex; min-height: 118px; align-items: center; gap: 20px; padding: 17px clamp(18px, 5vw, 58px); background: var(--rrhh-secondary); color: #fff; }
 .rrhh-banner > img { box-sizing: border-box; width: 70px; height: 70px; padding: 7px; border-radius: 8px; background: #fff; object-fit: contain; }
@@ -38,8 +57,9 @@
 .rrhh-banner h1 { margin: 0; color: #fff; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
 .rrhh-banner span { display: block; margin-top: 5px; color: #e5e7eb; font-size: 14px; }
 .rrhh-layout .contenedor,
-.rrhh-layout .pagina { width: min(96vw, 1320px); max-width: 1320px; margin: 25px auto 36px; padding: clamp(18px, 3vw, 36px); border: 1px solid #CFD6DA; border-radius: 12px; background: #ECEFF1; box-shadow: 0 8px 22px rgb(39 55 70 / 10%); }
-.rrhh-layout .pagina { width: min(96vw, 1060px); }
+.rrhh-layout .pagina { max-width: 1600px; margin: 25px auto 36px; padding: clamp(18px, 3vw, 36px); border: 1px solid #CFD6DA; border-radius: 12px; background: #ECEFF1; box-shadow: 0 8px 22px rgb(39 55 70 / 10%); }
+.rrhh-layout .contenedor { width: min(80vw, 1600px); }
+.rrhh-layout .pagina { width: min(96vw, 1060px); max-width: 1060px; }
 .rrhh-layout .contenedor { min-height: 360px; }
 .rrhh-layout .encabezado { margin-left: 0; }
 .rrhh-layout .encabezado h1,
@@ -109,6 +129,8 @@
   .rrhh-nav-links.is-open { display: flex; }
   .rrhh-nav-links a { min-height: 42px; padding: 0 12px; border: 0; border-radius: 5px; }
   .rrhh-nav-auth { min-height: 36px; margin-left: auto; padding: 0 10px; font-size: 11px; }
+  .rrhh-user-toggle { max-width: 42vw; padding: 8px 10px; font-size: 12px; }
+  .rrhh-auth-dialog > section { padding: 24px 18px; }
   .rrhh-banner { min-height: 96px; gap: 12px; padding: 14px 16px; }
   .rrhh-banner > img { width: 52px; height: 52px; }
   .rrhh-banner span { font-size: 12px; }

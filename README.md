@@ -81,9 +81,9 @@ Desde este directorio, inicia el servidor estático local:
 node .\server.js
 ```
 
-Ejecuta `node .\server.js` desde este directorio y abre `http://127.0.0.1:5500/mantenimiento/`, `http://127.0.0.1:5500/herramientas/` o `http://127.0.0.1:5500/deposito/`. El servidor sirve los archivos estáticos y reenvía las solicitudes `/api/*` a producción (`https://api.cracotech.com`) por defecto. Para apuntar temporalmente al backend de desarrollo, define `API_TARGET=http://127.0.0.1:3000` y `PROD_ORIGIN=http://127.0.0.1:5500`. Tras cambiar cualquiera de los valores, reinicia `node .\server.js`. No copies credenciales ni archivos `.env` de otros entornos.
+Ejecuta `node .\server.js` desde este directorio y abre `http://127.0.0.1:5500/mantenimiento/`, `http://127.0.0.1:5500/herramientas/` o `http://127.0.0.1:5500/deposito/`. Este servidor `frontend dev` reenvía `/api/*` y `/rrhh/api/*` al backend local `http://127.0.0.1:3000` por defecto. Primero inicia el backend de desarrollo; luego inicia el frontend. Si cambias puertos, configura `API_TARGET`, `FRONT_HOST` y `FRONT_PORT` antes de iniciar el servidor. No copies credenciales ni archivos `.env` de otros entornos.
 
-En Depósito, el proxy local permite consultar las tablas al iniciar sesión. Cuando apunta a producción, permite las cargas versionadas del inventario (auditor y administrador), crear depósitos y las operaciones de inventario expresamente habilitadas; el backend sigue validando roles y el control de escritura, y las demás escrituras permanecen bloqueadas. Al apuntar `API_TARGET` al backend local de desarrollo, se habilitan las operaciones según los permisos del usuario.
+En Depósito, el proxy local permite consultar las tablas al iniciar sesión. El servidor de `frontend dev` apunta al backend local, por lo que las operaciones disponibles dependen de los permisos del usuario en ese backend.
 
 Auditor y administrador pueden consultar `/deposito/auditoria/`. La vista consulta `GET /api/deposito/inventario/auditoria` con filtros opcionales de depósito y código, y páginas de 50 registros. El backend aplica los permisos por rol, devuelve el total de coincidencias y ordena por fecha e ID descendente.
 
@@ -96,14 +96,12 @@ El backend y frontend Dev se ejecutan desde los repositorios hermanos `backend-d
 Con el backend iniciado en `127.0.0.1:3000`, sirve el frontend con su proxy local desde este directorio:
 
 ```powershell
-$env:API_TARGET='http://127.0.0.1:3000'
-$env:PROD_ORIGIN='http://127.0.0.1:5500'
 node .\server.js
 ```
 
 Abre `http://127.0.0.1:5500/deposito/`. El servidor reenvia `/api/*` al backend local e inyecta la configuracion local de Deposito. Para Inventario libre, Reporte y Auditoria abre `/deposito/inventario-libre/`, `/deposito/reporte-inventario-libre/` y `/deposito/auditoria-inventario-libre/`.
 
-Inventario libre admite el mismo codigo en distintas ubicaciones. En la vista de gestion, los campos se editan con el modal del inventario normal y la cantidad se ajusta con un delta positivo o negativo. Cada deposito conserva una version actual y su historial de Inventario libre; crear un conteo con otro nombre pasa el actual al historial. El bloqueo de escritura usa el permiso existente del deposito. El reporte es de solo lectura y permite exportar a Excel; la auditoria por deposito y version se presenta en filas y muestra altas y modificaciones de articulos con su detalle anterior y nuevo. El proxy por defecto apunta a produccion si no se define `API_TARGET`; configura siempre el destino local antes de iniciar el servidor para las pruebas. No subas secretos, `.env`, dumps o datos de MariaDB al repositorio.
+Inventario libre admite el mismo codigo en distintas ubicaciones. En la vista de gestion, los campos se editan con el modal del inventario normal y la cantidad se ajusta con un delta positivo o negativo. Cada deposito conserva una version actual y su historial de Inventario libre; crear un conteo con otro nombre pasa el actual al historial. El bloqueo de escritura usa el permiso existente del deposito. El reporte es de solo lectura y permite exportar a Excel; la auditoria por deposito y version se presenta en filas y muestra altas y modificaciones de articulos con su detalle anterior y nuevo. El proxy de `frontend dev` apunta al backend local por defecto. No subas secretos, `.env`, dumps o datos de MariaDB al repositorio.
 
 ## Publicación
 

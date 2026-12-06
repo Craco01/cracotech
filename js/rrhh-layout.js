@@ -18,6 +18,8 @@
   }
   const pageTitle = page === 'actualizacion'
     ? 'Actualización de datos del personal · FR-158'
+    : page === 'usuarios'
+      ? 'Administración de usuarios'
     : page === 'ficha'
       ? 'Ficha imprimible · FR-158'
       : page === 'reportes'
@@ -25,8 +27,8 @@
         : 'Gestión de personas y fichas FR-158';
   const links = [
     { label: 'Inicio', href: moduleRoot, active: page === 'rrhh' && !location.hash },
-    { label: 'Actualización de datos · FR-158', href: `${moduleRoot}#fr158`, active: page === 'rrhh' && location.hash === '#fr158' },
-    { label: 'Evaluación de desempeño', href: `${moduleRoot}#evaluacion-desempeno`, active: page === 'rrhh' && location.hash === '#evaluacion-desempeno' },
+    { label: 'Datos', href: `${moduleRoot}#fr158`, active: page === 'rrhh' && location.hash === '#fr158' },
+    { label: 'Desempeño', href: `${moduleRoot}#evaluacion-desempeno`, active: page === 'rrhh' && location.hash === '#evaluacion-desempeno' },
     { label: 'Contacto', href: `${moduleRoot}#contacto` },
     { label: 'Autor', href: route('./') }
   ];
@@ -40,8 +42,9 @@
         <button class="rrhh-nav-toggle" type="button" aria-expanded="false" aria-controls="rrhhNavLinks" aria-label="Abrir men&uacute;">&#9776;</button>
         <div class="rrhh-nav-links" id="rrhhNavLinks">
           ${links.map(link => `<a href="${link.href}"${link.active ? ' aria-current="page"' : ''}>${link.label}</a>`).join('')}
+          <a id="rrhhUsersLink" href="${route('rrhh/usuarios/')}" hidden>Usuarios</a>
         </div>
-        <a class="rrhh-nav-auth" id="rrhhNavLogin" href="${route('rrhh/reportes/')}#login">Iniciar sesi&oacute;n</a>
+        <div class="rrhh-nav-auth-container" id="rrhhNavAuth"></div>
       </div>
     </nav>
     <div class="rrhh-banner">
@@ -64,6 +67,166 @@
       header.querySelector('.rrhh-nav-links').classList.remove('is-open');
     });
   });
+
+  const TOKEN_KEY = 'rrhh_reports_token';
+  const TOKEN_EXPIRY_KEY = 'rrhh_reports_token_expires_at';
+  const authContainer = header.querySelector('#rrhhNavAuth');
+  const usersLink = header.querySelector('#rrhhUsersLink');
+  const isLocalDevHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const apiBase = window.RRHH_API_BASE_URL || (isLocalDevHost
+    ? `${window.location.origin}/rrhh`
+    : 'https://api.cracotech.com/rrhh');
+  window.RRHH_API_BASE_URL = apiBase;
+  const authModals = document.createElement('div');
+  authModals.innerHTML = `
+    <dialog class="rrhh-auth-dialog" id="rrhhLoginDialog" aria-labelledby="rrhhLoginTitle">
+      <section><button type="button" class="rrhh-auth-close" data-close-login aria-label="Cerrar">&times;</button>
+        <p class="sobretitulo">ACCESO A RECURSOS HUMANOS</p><h2 id="rrhhLoginTitle">Iniciar sesi&oacute;n</h2>
+        <p>Ingresa con tu cuenta de usuario de Recursos Humanos.</p>
+        <form id="rrhhLoginForm"><label>Usuario<input name="username" autocomplete="username" required></label>
+          <label class="rrhh-remember-user"><input type="checkbox" name="rememberUser"> Recordar usuario</label>
+          <label>Contrase&ntilde;a<input name="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Iniciar sesi&oacute;n</button><p id="rrhhLoginMessage" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+    </dialog>
+    <dialog class="rrhh-auth-dialog" id="rrhhPasswordDialog" aria-labelledby="rrhhPasswordTitle">
+      <section><button type="button" class="rrhh-auth-close" data-close-password aria-label="Cerrar">&times;</button>
+        <p class="sobretitulo">CUENTA DE RECURSOS HUMANOS</p><h2 id="rrhhPasswordTitle">Cambiar contrase&ntilde;a</h2>
+        <form id="rrhhPasswordForm"><label>Contrase&ntilde;a actual<input name="passwordActual" type="password" autocomplete="current-password" required></label>
+          <label>Nueva contrase&ntilde;a<input name="passwordNueva" type="password" autocomplete="new-password" minlength="12" required></label>
+          <label>Repetir nueva contrase&ntilde;a<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+          <button type="submit">Actualizar contrase&ntilde;a</button><p id="rrhhPasswordMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </dialog>`;
+  document.body.append(authModals);
+
+  const loginDialog = authModals.querySelector('#rrhhLoginDialog');
+  const passwordDialog = authModals.querySelector('#rrhhPasswordDialog');
+  const loginForm = authModals.querySelector('#rrhhLoginForm');
+  const rememberedUsernameKey = 'rrhh_usuario_recordado';
+  const loginUsername = loginForm.elements.username;
+  const rememberUsername = loginForm.elements.rememberUser;
+  const passwordForm = authModals.querySelector('#rrhhPasswordForm');
+  const tokenValue = () => sessionStorage.getItem(TOKEN_KEY);
+  function restoreRememberedUsername() {
+    loginUsername.value = localStorage.getItem(rememberedUsernameKey) || '';
+    rememberUsername.checked = Boolean(loginUsername.value);
+  }
+  const notifyAuth = user => document.dispatchEvent(new CustomEvent('rrhh:auth-change', { detail: { user } }));
+  function renderAuth(user) {
+    window.rrhhCurrentUser = user || null;
+    usersLink.hidden = user?.rol !== 'administrador';
+    if (!user) {
+      authContainer.innerHTML = '<button class="rrhh-nav-auth" type="button" id="rrhhLoginOpen">Iniciar sesi&oacute;n</button>';
+      authContainer.querySelector('#rrhhLoginOpen').addEventListener('click', () => loginDialog.showModal());
+      return;
+    }
+    authContainer.innerHTML = `<div class="rrhh-user-menu"><button class="rrhh-user-toggle" id="rrhhAccountToggle" type="button" aria-expanded="false"></button>
+      <div class="rrhh-account-menu" id="rrhhAccountMenu" hidden><button type="button" data-change-password>Cambiar contrase&ntilde;a</button><button type="button" data-logout>Cerrar sesi&oacute;n</button></div></div>`;
+    const toggleAccount = authContainer.querySelector('#rrhhAccountToggle');
+    toggleAccount.textContent = user.username;
+    toggleAccount.setAttribute('aria-label', `Cuenta de ${user.username}`);
+    toggleAccount.addEventListener('click', () => {
+      const menu = authContainer.querySelector('#rrhhAccountMenu');
+      menu.hidden = !menu.hidden;
+      toggleAccount.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    authContainer.querySelector('[data-change-password]').addEventListener('click', () => {
+      authContainer.querySelector('#rrhhAccountMenu').hidden = true;
+      passwordForm.reset();
+      authModals.querySelector('#rrhhPasswordMessage').textContent = '';
+      passwordDialog.showModal();
+    });
+    authContainer.querySelector('[data-logout]').addEventListener('click', async () => {
+      try { await fetch(`${apiBase}/api/auth/logout`, { method: 'POST', headers: { Authorization: `Bearer ${tokenValue()}` } }); } catch {}
+      sessionStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_EXPIRY_KEY);
+      renderAuth(null);
+      notifyAuth(null);
+    });
+  }
+  const closeLogin = () => {
+    loginDialog.close();
+    loginForm.reset();
+    restoreRememberedUsername();
+    authModals.querySelector('#rrhhLoginMessage').textContent = '';
+  };
+  const openLogin = () => {
+    restoreRememberedUsername();
+    loginDialog.showModal();
+    loginUsername.focus();
+  };
+  authModals.querySelector('[data-close-login]').addEventListener('click', closeLogin);
+  authModals.querySelector('[data-close-password]').addEventListener('click', () => passwordDialog.close());
+  loginForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const username = loginUsername.value.trim();
+    loginUsername.value = username;
+    if (rememberUsername.checked) localStorage.setItem(rememberedUsernameKey, username);
+    else localStorage.removeItem(rememberedUsernameKey);
+    const button = loginForm.querySelector('button[type="submit"]');
+    const message = authModals.querySelector('#rrhhLoginMessage');
+    button.disabled = true;
+    message.textContent = 'Verificando acceso…';
+    try {
+      const response = await fetch(`${apiBase}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password: loginForm.elements.password.value }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || `Error HTTP ${response.status} en ${response.url}`);
+      sessionStorage.setItem(TOKEN_KEY, result.token);
+      sessionStorage.setItem(TOKEN_EXPIRY_KEY, String(Date.now() + result.expiresIn * 1000));
+      closeLogin();
+      renderAuth(result);
+      notifyAuth(result);
+    } catch (error) { message.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+  passwordForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const message = authModals.querySelector('#rrhhPasswordMessage');
+    const { passwordActual, passwordNueva, confirmPassword } = Object.fromEntries(new FormData(passwordForm));
+    if (passwordNueva !== confirmPassword) { message.textContent = 'Las nuevas contrase&ntilde;as no coinciden.'; return; }
+    if (new TextEncoder().encode(passwordNueva).length > 72) { message.textContent = 'La contrase&ntilde;a no puede superar 72 bytes.'; return; }
+    const button = passwordForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const response = await fetch(`${apiBase}/api/auth/password`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenValue()}` }, body: JSON.stringify({ passwordActual, passwordNueva }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || `Error HTTP ${response.status}`);
+      message.textContent = result.mensaje || 'Contrase&ntilde;a actualizada.';
+      passwordForm.reset();
+    } catch (error) { message.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+
+  async function restoreAuth() {
+    const token = tokenValue();
+    if (!token || Number(sessionStorage.getItem(TOKEN_EXPIRY_KEY)) <= Date.now()) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_EXPIRY_KEY);
+      renderAuth(null);
+      notifyAuth(null);
+      return;
+    }
+    try {
+      const response = await fetch(`${apiBase}/api/auth/session`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+      const session = await response.json();
+      if (!response.ok || !session.authenticated || !['administrador', 'operador'].includes(session.user?.rol)) throw new Error('Sesion expirada.');
+      renderAuth(session.user);
+      notifyAuth(session.user);
+    } catch {
+      sessionStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_EXPIRY_KEY);
+      renderAuth(null);
+      notifyAuth(null);
+    }
+  }
+  renderAuth(null);
+  restoreRememberedUsername();
+  document.addEventListener('rrhh:auth-change', event => renderAuth(event.detail?.user || null));
+  restoreAuth();
+  window.rrhhOpenLogin = openLogin;
 
   const whatsapp = document.createElement('div');
   whatsapp.innerHTML = `

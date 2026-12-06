@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administración de usuarios · Recursos Humanos</title>
+  <link rel="stylesheet" href="../../css/usuarios.css">
+  <link rel="stylesheet" href="../../css/rrhh-tema.css">
+  <link rel="stylesheet" href="../../css/rrhh-layout.css">
+  <script src="../../js/rrhh-config.js"></script>
+</head>
+<body class="rrhh-users-page">
+  <main class="users-page">
+    <header class="users-heading">
+      <div>
+        <p class="users-eyebrow">ADMINISTRACIÓN DE RECURSOS HUMANOS</p>
+        <h1>Usuarios</h1>
+        <p>Crear cuentas de Administrador y Operador para acceder a Recursos Humanos.</p>
+      </div>
+    </header>
+
+    <section class="users-card" id="admin-gate" aria-live="polite">
+      <h2>Acceso exclusivo para administradores</h2>
+      <p id="admin-gate-message">Verificando permisos…</p>
+      <a class="users-button" id="login-admin" href="../reportes/#login" hidden>Iniciar sesión</a>
+    </section>
+
+    <div id="admin-content" hidden>
+      <p class="users-notice" id="users-notice" role="status" aria-live="polite" hidden></p>
+      <section class="users-card">
+        <div class="users-section-heading">
+          <div>
+            <h2>Crear usuario</h2>
+            <p>Las cuentas internas acceden con usuario y contrasena. Los visitantes completan un CAPTCHA para enviar su ficha.</p>
+          </div>
+        </div>
+        <form id="user-form" class="user-form">
+          <label>Usuario
+            <input name="username" minlength="3" maxlength="80" pattern="[A-Za-z0-9._-]+" autocomplete="off" required>
+          </label>
+          <label id="password-field">Contraseña inicial
+            <input name="password" type="password" minlength="12" maxlength="200" autocomplete="new-password" required>
+          </label>
+          <label>Rol
+            <select name="rol" required>
+              <option value="operador">Operador</option>
+              <option value="administrador">Administrador</option>
+            </select>
+          </label>
+          <p class="user-form-hint" id="password-hint" hidden>Las cuentas de usuario requieren una contraseña.</p>
+          <div class="user-form-actions">
+            <button class="users-button" id="save-user" type="submit">Crear usuario</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="users-card">
+        <div class="users-section-heading">
+          <div><h2>Usuarios registrados</h2><p id="user-count">Cargando usuarios…</p></div>
+          <label class="filter-field">Buscar usuario<input id="user-filter" type="search" placeholder="Usuario o rol" autocomplete="off"></label>
+        </div>
+        <div class="users-table-wrap">
+          <table>
+            <caption class="sr-only">Cuentas de Recursos Humanos registradas</caption>
+            <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th></tr></thead>
+            <tbody id="users-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="../../js/rrhh-users-admin.js"></script>
+  <script src="../../js/rrhh-layout.js"></script>
+</body>
+</html>

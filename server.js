@@ -6,8 +6,16 @@ const path = require('path');
 const ROOT = __dirname;
 const HOST = process.env.FRONT_HOST || '127.0.0.1';
 const PORT = Number(process.env.FRONT_PORT || 5500);
-const API_TARGET = (process.env.API_TARGET || 'https://api.cracotech.com').replace(/\/+$/, '');
-const PROD_ORIGIN = process.env.PROD_ORIGIN || 'https://cracotech.com';
+// Este servidor pertenece a frontend dev: por defecto nunca debe llamar a producción.
+const configuredApiTarget = new URL(process.env.API_TARGET || 'http://127.0.0.1:3000');
+if (configuredApiTarget.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(configuredApiTarget.hostname)) {
+  throw new Error('Frontend Dev solo puede conectarse a un backend local por HTTP (127.0.0.1 o localhost).');
+}
+if (!['', '/', '/rrhh', '/rrhh/'].includes(configuredApiTarget.pathname)) {
+  throw new Error('API_TARGET debe apuntar a la raíz del backend local, por ejemplo http://127.0.0.1:3000.');
+}
+const API_TARGET = configuredApiTarget.origin;
+const FRONT_ORIGIN = process.env.FRONT_ORIGIN || `http://${HOST}:${PORT}`;
 const DEPOSITO_READ_ONLY = new URL(API_TARGET).hostname === 'api.cracotech.com';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -20,7 +28,7 @@ async function proxy(req, res) {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const body = chunks.length ? Buffer.concat(chunks) : undefined;
-  const headers = { ...req.headers, origin: PROD_ORIGIN, referer: PROD_ORIGIN + '/' };
+  const headers = { ...req.headers, origin: FRONT_ORIGIN, referer: FRONT_ORIGIN + '/' };
   delete headers.host;
   delete headers['content-length'];
   delete headers['accept-encoding'];
@@ -42,6 +50,7 @@ async function proxy(req, res) {
     res.writeHead(response.status, responseHeaders);
     res.end(Buffer.from(await response.arrayBuffer()));
   } catch (error) {
+    console.error(`Error de proxy ${req.method} ${req.url} hacia ${API_TARGET}: ${error.message}`);
     res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ error: 'No se pudo contactar al backend de desarrollo: ' + error.message }));
   }
@@ -79,4 +88,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
   });
-}).listen(PORT, HOST, () => console.log(`Frontend + API de desarrollo en http://${HOST}:${PORT}`));
+}).listen(PORT, HOST, () => console.log(`Frontend Dev en http://${HOST}:${PORT}; proxy API -> ${API_TARGET}`));

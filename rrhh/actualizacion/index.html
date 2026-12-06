@@ -21,7 +21,32 @@
 </header>
 <p class="aviso">Todos los datos aquí consignados son tratados con confidencialidad.</p>
 
-<form id="ficha" autocomplete="on" novalidate>
+<p id="recoleccion-estado" class="aviso recoleccion-estado" role="status" aria-live="polite">Verificando si la recepción está habilitada…</p>
+
+<section id="encuestado-access" class="acceso-encuestado" hidden aria-labelledby="encuestado-login-title">
+  <h2 id="encuestado-login-title">Acceso a la encuesta</h2>
+  <p>Resuelve el CAPTCHA para habilitar una sesión de una hora y completar la ficha.</p>
+  <form id="encuestado-login" autocomplete="on">
+    <div class="captcha-control">
+      <img id="captcha-imagen" class="captcha-imagen" alt="" hidden>
+      <button type="button" id="renovar-captcha" class="secundario">Nueva imagen</button>
+    </div>
+    <p id="captcha-estado" class="captcha-estado" role="status" aria-live="polite">Cargando CAPTCHA...</p>
+    <label>Escribe los 6 caracteres de la imagen
+      <input name="captchaAnswer" inputmode="text" pattern="[A-Za-z0-9]{6}" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+    </label>
+    <input type="hidden" name="captchaToken">
+    <button type="submit" id="ingresar-encuestado">Continuar</button>
+    <p id="encuestado-login-estado" class="estado" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<div id="encuestado-session" class="encuestado-session" hidden>
+  <span id="encuestado-session-user"></span>
+  <button type="button" id="cerrar-sesion-encuestado" class="secundario">Cerrar sesión</button>
+</div>
+
+<form id="ficha" autocomplete="on" novalidate hidden>
 
 <section class="progreso-contenedor" aria-label="Progreso del formulario">
   <div class="progreso-resumen">

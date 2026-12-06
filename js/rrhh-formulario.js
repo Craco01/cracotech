@@ -2,6 +2,10 @@
 
 // Endpoint de tu API que recibe la ficha (POST multipart: "datos" = JSON, "cedula_frente" y "cedula_reverso" = archivos)
 const API_URL = `${window.RRHH_API_BASE_URL}/api/fichas-actualizacion`;
+const RECOLECCION_URL = `${window.RRHH_API_BASE_URL}/api/configuracion/recoleccion`;
+const AUTH_URL = `${window.RRHH_API_BASE_URL}/api/auth`;
+const RESPONDENT_TOKEN_KEY = 'rrhh_survey_token';
+const RESPONDENT_EXPIRY_KEY = 'rrhh_survey_token_expires_at';
 const MAX_ARCHIVO = 2 * 1024 * 1024;
 const CENTRO_MAPA = [-25.2867, -57.647]; // Asunción; el mapa se mueve al marcar o usar el GPS
 
@@ -39,6 +43,14 @@ const GRUPOS = {
 
 const form = document.getElementById('ficha');
 const estado = document.getElementById('estado');
+const respondentAccess = document.getElementById('encuestado-access');
+const respondentLogin = document.getElementById('encuestado-login');
+const respondentLoginStatus = document.getElementById('encuestado-login-estado');
+const captchaImage = document.getElementById('captcha-imagen');
+const captchaStatus = document.getElementById('captcha-estado');
+const recoleccionStatus = document.getElementById('recoleccion-estado');
+const respondentSession = document.getElementById('encuestado-session');
+const respondentSessionUser = document.getElementById('encuestado-session-user');
 const boton = document.getElementById('enviar');
 const pasos = [...form.querySelectorAll('.seccion')];
 const progreso = document.getElementById('progreso');
@@ -383,8 +395,25 @@ form.addEventListener('submit', async e => {
   boton.disabled = true;
   mostrar('', 'Enviando…');
   try {
-    const r = await fetch(API_URL, { method: 'POST', body: cuerpo, credentials: 'include' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const surveyToken = sessionStorage.getItem(RESPONDENT_TOKEN_KEY);
+    const r = await fetch(API_URL, {
+      method: 'POST',
+      body: cuerpo,
+      credentials: 'omit',
+      headers: surveyToken ? { Authorization: `Bearer ${surveyToken}` } : {}
+    });
+    if (!r.ok) {
+      const result = await r.json().catch(() => ({}));
+      if (r.status === 401) {
+        cerrarSesionEncuestado();
+        respondentAccess.hidden = false;
+        respondentSession.hidden = true;
+        form.hidden = true;
+        await cargarCaptcha();
+      }
+      if (r.status === 403) await verificarRecoleccion();
+      throw new Error(result.error || 'HTTP ' + r.status);
+    }
     form.reset();
     setTimeout(() => mostrar('ok', 'Ficha enviada correctamente.'), 0);
   } catch (err) {
@@ -409,3 +438,124 @@ construirSiNo();
 cargarDepartamentos();
 construirNavegacionPasos();
 fechaHoy();
+
+async function verificarRecoleccion() {
+  try {
+    const response = await fetch(RECOLECCION_URL, { credentials: 'omit' });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+    if (result.habilitada) {
+      recoleccionStatus.hidden = true;
+      return true;
+    }
+    recoleccionStatus.textContent = 'La recepción de formularios está pausada por Recursos Humanos. Por el momento no se pueden enviar respuestas.';
+    recoleccionStatus.hidden = false;
+    respondentAccess.hidden = true;
+    form.hidden = true;
+    return false;
+  } catch (error) {
+    recoleccionStatus.textContent = `No se pudo verificar si el formulario está habilitado (${error.message}). Intente nuevamente más tarde.`;
+    recoleccionStatus.hidden = false;
+    respondentAccess.hidden = true;
+    form.hidden = true;
+    return false;
+  }
+}
+
+function cerrarSesionEncuestado() {
+  sessionStorage.removeItem(RESPONDENT_TOKEN_KEY);
+  sessionStorage.removeItem(RESPONDENT_EXPIRY_KEY);
+}
+
+async function cargarCaptcha() {
+  captchaImage.hidden = true;
+  captchaImage.removeAttribute('src');
+  captchaStatus.textContent = 'Cargando CAPTCHA...';
+  respondentLogin.elements.captchaToken.value = '';
+  try {
+    const response = await fetch(`${AUTH_URL}/captcha`, { credentials: 'omit', cache: 'no-store' });
+    const challenge = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(challenge.error || `HTTP ${response.status}`);
+    if (typeof challenge.image !== 'string' || !challenge.image.startsWith('data:image/svg+xml;base64,')) {
+      throw new Error('El servidor no devolvio una imagen CAPTCHA valida.');
+    }
+    captchaImage.src = challenge.image;
+    captchaImage.alt = 'CAPTCHA alfanumerico de seis caracteres';
+    captchaImage.hidden = false;
+    captchaStatus.textContent = '';
+    respondentLogin.elements.captchaToken.value = challenge.token;
+  } catch (error) {
+    captchaStatus.textContent = `No se pudo cargar el CAPTCHA: ${error.message}`;
+  }
+}
+async function iniciarSesionEncuestado() {
+  const habilitada = await verificarRecoleccion();
+  if (!habilitada) return;
+  const token = sessionStorage.getItem(RESPONDENT_TOKEN_KEY);
+  const expiry = Number(sessionStorage.getItem(RESPONDENT_EXPIRY_KEY));
+  if (token && expiry > Date.now()) {
+    try {
+      const response = await fetch(`${AUTH_URL}/session`, {
+        credentials: 'omit',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const session = await response.json().catch(() => ({}));
+      if (response.ok && session.authenticated && session.user?.rol === 'encuestado') {
+        respondentAccess.hidden = true;
+        respondentSessionUser.textContent = 'Sesión de visitante activa por una hora.';
+        respondentSession.hidden = false;
+        form.hidden = false;
+        return;
+      }
+    } catch { /* Solicita una sesión nueva si no se pudo validar la anterior. */ }
+    cerrarSesionEncuestado();
+  } else {
+    cerrarSesionEncuestado();
+  }
+  respondentAccess.hidden = false;
+  form.hidden = true;
+  await cargarCaptcha();
+}
+
+document.getElementById('renovar-captcha').addEventListener('click', cargarCaptcha);
+respondentLogin.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = document.getElementById('ingresar-encuestado');
+  submit.disabled = true;
+  respondentLoginStatus.textContent = 'Verificando…';
+  try {
+    const response = await fetch(`${AUTH_URL}/encuestado-login`, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(respondentLogin)))
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+    sessionStorage.setItem(RESPONDENT_TOKEN_KEY, result.token);
+    sessionStorage.setItem(RESPONDENT_EXPIRY_KEY, String(Date.now() + result.expiresIn * 1000));
+    respondentSessionUser.textContent = 'Sesión de visitante activa por una hora.';
+    respondentLogin.reset();
+    respondentLoginStatus.textContent = '';
+    respondentAccess.hidden = true;
+    respondentSession.hidden = false;
+    form.hidden = false;
+  } catch (error) {
+    respondentLoginStatus.textContent = error.message;
+    await cargarCaptcha();
+  } finally { submit.disabled = false; }
+});
+
+document.getElementById('cerrar-sesion-encuestado').addEventListener('click', async () => {
+  cerrarSesionEncuestado();
+  form.reset();
+  estado.textContent = '';
+  estado.className = 'estado';
+  respondentSession.hidden = true;
+  form.hidden = true;
+  respondentAccess.hidden = false;
+  respondentLoginStatus.textContent = 'La sesión se cerró.';
+  await cargarCaptcha();
+});
+
+iniciarSesionEncuestado();
