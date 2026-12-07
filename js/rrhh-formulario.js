@@ -448,7 +448,7 @@ async function verificarRecoleccion() {
       recoleccionStatus.hidden = true;
       return true;
     }
-    recoleccionStatus.textContent = 'La recepción de formularios está pausada por Recursos Humanos. Por el momento no se pueden enviar respuestas.';
+    recoleccionStatus.textContent = 'La recepción de formularios está pausada por Desarrollo Organizacional. Por el momento no se pueden enviar respuestas.';
     recoleccionStatus.hidden = false;
     respondentAccess.hidden = true;
     form.hidden = true;

@@ -48,8 +48,8 @@
       </div>
     </nav>
     <div class="rrhh-banner">
-      <img src="${route('img/Logo MV Vertical SAE.png')}" alt="" width="68" height="68">
-      <div><p>GESTIÓN DE PERSONAS · FR-158</p><h1>Recursos Humanos</h1><span>${pageTitle}</span></div>
+      <img src="${route('img/rrhh-logo-blanco.png')}" alt="" width="160" height="90">
+      <div><p>GESTIÓN DE PERSONAS · FR-158</p><h1>Desarrollo Organizacional</h1><span>${pageTitle}</span></div>
     </div>`;
   document.body.insertBefore(header, document.body.firstChild);
 
@@ -81,8 +81,8 @@
   authModals.innerHTML = `
     <dialog class="rrhh-auth-dialog" id="rrhhLoginDialog" aria-labelledby="rrhhLoginTitle">
       <section><button type="button" class="rrhh-auth-close" data-close-login aria-label="Cerrar">&times;</button>
-        <p class="sobretitulo">ACCESO A RECURSOS HUMANOS</p><h2 id="rrhhLoginTitle">Iniciar sesi&oacute;n</h2>
-        <p>Ingresa con tu cuenta de usuario de Recursos Humanos.</p>
+        <p class="sobretitulo">ACCESO A Desarrollo Organizacional</p><h2 id="rrhhLoginTitle">Iniciar sesi&oacute;n</h2>
+        <p>Ingresa con tu cuenta de usuario de Desarrollo Organizacional.</p>
         <form id="rrhhLoginForm"><label>Usuario<input name="username" autocomplete="username" required></label>
           <label class="rrhh-remember-user"><input type="checkbox" name="rememberUser"> Recordar usuario</label>
           <label>Contrase&ntilde;a<input name="password" type="password" autocomplete="current-password" required></label>
@@ -92,7 +92,7 @@
     </dialog>
     <dialog class="rrhh-auth-dialog" id="rrhhPasswordDialog" aria-labelledby="rrhhPasswordTitle">
       <section><button type="button" class="rrhh-auth-close" data-close-password aria-label="Cerrar">&times;</button>
-        <p class="sobretitulo">CUENTA DE RECURSOS HUMANOS</p><h2 id="rrhhPasswordTitle">Cambiar contrase&ntilde;a</h2>
+        <p class="sobretitulo">CUENTA DE Desarrollo Organizacional</p><h2 id="rrhhPasswordTitle">Cambiar contrase&ntilde;a</h2>
         <form id="rrhhPasswordForm"><label>Contrase&ntilde;a actual<input name="passwordActual" type="password" autocomplete="current-password" required></label>
           <label>Nueva contrase&ntilde;a<input name="passwordNueva" type="password" autocomplete="new-password" minlength="6" required></label>
           <label>Repetir nueva contrase&ntilde;a<input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required></label>
@@ -233,7 +233,7 @@
     <button class="maintenance-whatsapp-button" id="rrhhWaButton" type="button"
       aria-label="Elegir contacto por WhatsApp" aria-haspopup="dialog"
       aria-controls="rrhhWaModal" aria-expanded="false">
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <img src="${route('img/WhatsApp-grafito.png')}" alt="" aria-hidden="true">
     </button>
     <div class="maintenance-whatsapp-overlay rrhh-wa-overlay" id="rrhhWaModal" role="dialog"
       aria-modal="true" aria-labelledby="rrhhWaTitle" aria-hidden="true">
