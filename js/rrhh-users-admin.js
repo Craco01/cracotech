@@ -147,7 +147,7 @@
 
   async function verifyAdmin() {
     if (!token) {
-      gateMessage.textContent = 'Inicia sesi\u00f3n con una cuenta administradora de Recursos Humanos.';
+      gateMessage.textContent = 'Inicia sesi\u00f3n con una cuenta administradora de Desarrollo Organizacional.';
       loginLink.hidden = false;
       return;
     }

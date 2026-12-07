@@ -51,8 +51,8 @@
 .rrhh-auth-dialog form p { min-height: 1.3em; margin: 0; color: #9b1c1c; }
 .rrhh-auth-close { position: absolute; top: 10px; right: 12px; padding: 3px 10px; border: 0; background: transparent !important; color: #273746 !important; font-size: 24px; cursor: pointer; }
 .rrhh-nav-toggle { display: none; margin: 0; padding: 7px 11px; border: 1px solid #9ca3af; border-radius: 6px; background: transparent; color: #fff; font: inherit; }
-.rrhh-banner { display: flex; min-height: 118px; align-items: center; gap: 20px; padding: 17px clamp(18px, 5vw, 58px); background: var(--rrhh-secondary); color: #fff; }
-.rrhh-banner > img { box-sizing: border-box; width: 70px; height: 70px; padding: 7px; border-radius: 8px; background: #fff; object-fit: contain; }
+.rrhh-banner { display: flex; min-height: 126px; align-items: center; gap: 20px; padding: 18px clamp(18px, 5vw, 58px); background: var(--rrhh-secondary); color: #fff; font-family: "Segoe UI", Arial, sans-serif; }
+.rrhh-banner > img { box-sizing: border-box; width: 160px; height: 90px; flex: 0 0 160px; padding: 0; border-radius: 0; background: transparent; object-fit: contain; }
 .rrhh-banner p { margin: 0 0 4px; color: #2A9DAD; font-size: 11px; font-weight: 800; letter-spacing: .13em; }
 .rrhh-banner h1 { margin: 0; color: #fff; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
 .rrhh-banner span { display: block; margin-top: 5px; color: #e5e7eb; font-size: 14px; }
@@ -77,8 +77,8 @@
 .rrhh-layout button.boton-secundario:hover { background: #ECEFF1; color: #273746; }
 .rrhh-layout #rrhhWaButton,
 .rrhh-layout #rrhhWaButton:hover,
-.rrhh-layout #rrhhWaButton:focus-visible { width: 60px; height: 60px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--rrhh-accent); }
-.rrhh-layout #rrhhWaButton i { color: var(--rrhh-accent); font-size: 54px; line-height: 1; }
+.rrhh-layout #rrhhWaButton:focus-visible { width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--rrhh-accent); }
+.rrhh-layout #rrhhWaButton img { display: block; width: 60px; height: 60px; object-fit: contain; }
 .rrhh-layout #rrhhWaButton:focus-visible { outline: 3px solid var(--rrhh-accent); outline-offset: 3px; }
 .rrhh-layout .rrhh-contact-footer {
   display: flex;
@@ -131,9 +131,9 @@
   .rrhh-nav-auth { min-height: 36px; margin-left: auto; padding: 0 10px; font-size: 11px; }
   .rrhh-user-toggle { max-width: 42vw; padding: 8px 10px; font-size: 12px; }
   .rrhh-auth-dialog > section { padding: 24px 18px; }
-  .rrhh-banner { min-height: 96px; gap: 12px; padding: 14px 16px; }
-  .rrhh-banner > img { width: 52px; height: 52px; }
-  .rrhh-banner span { font-size: 12px; }
+  .rrhh-banner { min-height: 102px; gap: 12px; padding: 17px 16px; }
+  .rrhh-banner > img { width: 120px; height: 68px; flex-basis: 120px; }
+  .rrhh-banner span { font-size: 13px; }
   .rrhh-layout .contenedor, .rrhh-layout .pagina { width: calc(100% - 16px); margin: 12px auto 20px; padding: 14px; }
   .rrhh-layout .rrhh-contact-footer { flex-direction: column; align-items: center; text-align: center; }
   .rrhh-layout .rrhh-contact-footer ul { margin: 0 auto; }
