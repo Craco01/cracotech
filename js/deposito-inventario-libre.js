@@ -107,8 +107,8 @@
       const tr = document.createElement('tr');
       tr.dataset.itemId = String(item.ID);
       for (const [field, label, key] of [
-        ['codigo', 'Codigo', 'Codigo'], ['cantidad', 'Cantidad', 'Cantidad'],
-        ['obra', 'Obra', 'Obra'], ['ubicacion', 'Ubicacion', 'Ubicacion'],
+        ['obra', 'Obra', 'Obra'], ['codigo', 'Codigo', 'Codigo'],
+        ['cantidad', 'Cantidad', 'Cantidad'], ['ubicacion', 'Ubicacion', 'Ubicacion'],
         ['observacion', 'Observacion', 'Observacion']
       ]) {
         const td = document.createElement('td');
@@ -219,7 +219,7 @@
       const now = new Date();
       const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const slug = (selectedVersion?.nombre || 'inventario-libre').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
-      window.exportarReporteDepositoExcel({ filename: `inventario-libre-${slug}-${date}.xlsx`, sheetName: selectedVersion?.nombre || 'Inventario libre', headers: ['Codigo', 'Cantidad', 'Obra', 'Ubicacion', 'Observacion'], rows: rows.map(item => [item.Codigo ?? '', Number(item.Cantidad) || 0, item.Obra ?? '', item.Ubicacion ?? '', item.Observacion ?? '']), widths: [20, 14, 28, 34, 48] });
+      window.exportarReporteDepositoExcel({ filename: `inventario-libre-${slug}-${date}.xlsx`, sheetName: selectedVersion?.nombre || 'Inventario libre', headers: ['Obra', 'Codigo', 'Cantidad', 'Ubicacion', 'Observacion'], rows: rows.map(item => [item.Obra ?? '', item.Codigo ?? '', Number(item.Cantidad) || 0, item.Ubicacion ?? '', item.Observacion ?? '']), widths: [28, 20, 14, 34, 48] });
     } catch (error) { status.textContent = error.message || 'No se pudo exportar el archivo Excel.'; status.classList.add('libre-status-error'); }
   }
   function openField(item, field, label) {
