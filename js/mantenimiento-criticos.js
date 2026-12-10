@@ -33,12 +33,25 @@ function initMantenimientoCriticos() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const fields = Array.from(form.querySelectorAll('[required]'));
-    const invalidField = fields.find((field) => !field.checkValidity());
+    const readingFields = Array.from(form.querySelectorAll('input[type="number"]'));
+    const invalidField = readingFields.find((field) => field.value.trim() && !field.checkValidity());
     if (invalidField) {
       const invalidStep = steps.findIndex((step) => step.contains(invalidField));
       if (invalidStep >= 0) showStep(invalidStep);
       invalidField.reportValidity();
+      return;
+    }
+
+    const generatorCount = ['horometro_generador_660', 'horometro_generador_220']
+      .filter((name) => form.elements[name].value.trim()).length;
+    const compressorCount = ['horometro_compresor_100hp', 'horometro_compresor_75hp']
+      .filter((name) => form.elements[name].value.trim()).length;
+    const validReadingCount = (generatorCount === 2 || compressorCount === 2) &&
+      (generatorCount + compressorCount === 2 || generatorCount + compressorCount === 4);
+    if (!validReadingCount) {
+      await window.siteDialog.alert(
+        'Para guardar, complete las dos lecturas de generadores o las dos de compresores. También puede completar las cuatro; no se aceptan registros con una o tres lecturas.'
+      );
       return;
     }
 
@@ -57,7 +70,8 @@ function initMantenimientoCriticos() {
       form.reset();
       idempotencyKey = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       showStep(0);
-      await window.siteDialog.alert(data.duplicate ? 'Este registro ya había sido recibido.' : 'Mantenimiento crítico registrado correctamente.');
+      await window.siteDialog.alert(data.duplicate ? 'Esta lectura ya había sido guardada.' : 'Lectura guardada correctamente.');
+      window.location.assign(new URL('../', window.location.href).href);
     } catch (error) {
       await window.siteDialog.alert(error.message || 'No se pudo registrar el mantenimiento crítico.');
     } finally {

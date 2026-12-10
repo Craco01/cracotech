@@ -8,7 +8,7 @@
     },
     criticos: {
       template: 'horometros-criticos',
-      script: 'mantenimiento-criticos.js',
+      script: 'mantenimiento-criticos.js?v=20261210-1',
       title: 'Registro de mantenimientos críticos'
     }
   };
