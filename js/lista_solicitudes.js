@@ -80,6 +80,26 @@ async function cargarOrdenes({ busqueda = busquedaActiva, pagina = paginaActual 
     parametros.set('sortOrder', ordenAsc ? 'asc' : 'desc');
     if (busquedaActiva) parametros.set('search', busquedaActiva);
 
+    const linkedOrderId = new URLSearchParams(window.location.search).get('orden');
+    if (linkedOrderId && busquedaActiva === linkedOrderId && paginaActual === 0) {
+      const response = await API_FETCH(`/api/ordenes/${encodeURIComponent(linkedOrderId)}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`No se pudo cargar la solicitud ${linkedOrderId} (${response.status})`);
+      const row = await response.json();
+      if (cargaActual !== solicitudCarga) return;
+      datos = [row];
+      totalOrdenes = 1;
+      filaSeleccionadaId = null;
+      filaSeleccionada = null;
+      renderTabla(datos);
+      renderPaginacion();
+      const targetRow = document.querySelector(`#tablaOrdenes tbody tr[data-order-id="${CSS.escape(linkedOrderId)}"]`);
+      if (targetRow) {
+        seleccionarFila(row, targetRow);
+        targetRow.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      }
+      return;
+    }
+
     const res = await API_FETCH(`/api/ordenes/paginadas?${parametros.toString()}`);
     if (!res.ok) throw new Error(`No se pudieron cargar las órdenes (${res.status})`);
     const result = await res.json();
@@ -100,6 +120,14 @@ async function cargarOrdenes({ busqueda = busquedaActiva, pagina = paginaActual 
     renderTabla(datos);
     renderPaginacion();
     document.querySelector('.table-scroll').scrollTop = 0;
+    const targetOrderId = new URLSearchParams(window.location.search).get('orden');
+    if (targetOrderId && paginaActual === 0 && datos.length === 1 && String(datos[0].id) === targetOrderId) {
+      const targetRow = document.querySelector(`#tablaOrdenes tbody tr[data-order-id="${CSS.escape(targetOrderId)}"]`);
+      if (targetRow) {
+        seleccionarFila(datos[0], targetRow);
+        targetRow.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      }
+    }
   } catch (err) {
     console.error("Error cargando ordenes:", err);
     if (cargaActual === solicitudCarga) {
@@ -174,6 +202,7 @@ function renderTabla(data) {
   tbody.innerHTML = "";
   data.forEach(row => {
     const tr = document.createElement("tr");
+    tr.dataset.orderId = String(row.id);
     const claseEstado = claseEstadoFila(row);
     if (claseEstado) tr.classList.add(claseEstado);
     if (String(row.id) === String(filaSeleccionadaId)) tr.classList.add("fila-seleccionada");
@@ -302,5 +331,11 @@ asignarSolicitud.addEventListener('click', () => abrirFormularioSolicitud('asign
 cerrarSolicitud.addEventListener('click', () => abrirFormularioSolicitud('cierre'));
 reprogramarSolicitud.addEventListener('click', () => abrirFormularioSolicitud('reprogramar'));
 
-// Ejecutar carga inicial
-cargarOrdenes();
+// Ejecutar carga inicial; los avisos enlazan directamente a un ID concreto.
+const ordenEnlazada = new URLSearchParams(window.location.search).get('orden');
+if (ordenEnlazada && /^\d+$/.test(ordenEnlazada)) {
+  buscador.value = ordenEnlazada;
+  cargarOrdenes({ busqueda: ordenEnlazada, pagina: 0 });
+} else {
+  cargarOrdenes();
+}

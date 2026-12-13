@@ -18,11 +18,21 @@ const modalSolicitudCreada = document.getElementById("modalSolicitudCreada");
 const formReprogramarPedido = document.getElementById("formReprogramarPedido");
 const formReprogramacion = document.getElementById("formReprogramacion");
 const pedidoReprogramar = document.getElementById("pedidoReprogramar");
+const tablaReprogramacion = document.querySelector("#tablaHerramientasReprogramacion tbody");
+const modificarDetallesPedido = document.getElementById("modificarDetallesPedido");
+const detallesPedidoEditables = document.getElementById("detallesPedidoEditables");
+const otReprogramacion = document.getElementById("reprogramOt");
+const nombreObraReprogramacion = document.getElementById("reprogramNombreObra");
+const punteroReprogramacion = document.getElementById("reprogramPuntero");
+const tipoSolicitudReprogramacion = document.getElementById("reprogramTipoSolicitud");
+const trasladoReprogramacion = document.getElementById("reprogramTraslado");
+const btnAgregarHerramientaReprogramacion = document.getElementById("btnAgregarHerramientaReprogramacion");
 const fechaNecesidadNueva = fechaNecesidad;
 const motivoReprogramacion = document.getElementById("motivoReprogramacion");
 const mensajeErrorReprogramacion = document.getElementById("mensajeErrorReprogramacion");
 const btnReprogramarPedido = document.getElementById("btnReprogramarPedido");
 let claveReprogramacionPendiente = null;
+let detallesOriginalesPedido = null;
 let claveSolicitudPendiente = null;
 let fechaSeleccionada = "";
 let fechaMesMostrado = null;
@@ -33,7 +43,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (modoReprogramar) {
         document.title = "Reprogramar pedido | Herramientas";
         document.querySelector(".header h1").textContent = "Reprogramar pedido";
-        document.querySelector(".header p").textContent = "Selecciona un pedido activo, indica la nueva fecha de necesidad y explica el motivo.";
+        document.querySelector(".header p").textContent = "Selecciona un pedido activo, edita sus datos y herramientas, indica la nueva fecha de necesidad y explica el motivo.";
         formulario.hidden = true;
         formReprogramacion.hidden = false;
         configurarFechaMinima();
@@ -58,6 +68,7 @@ function actualizarAccesoReprogramacion() {
     }
 
     controles.forEach(control => { control.disabled = false; });
+    sincronizarDetallesReprogramacion();
     if (!sessionStorage.getItem(AUTH_TOKEN_KEY)) {
         pedidoReprogramar.replaceChildren(new Option("Inicia sesión para cargar pedidos", ""));
         mostrarErrorReprogramacion("No tienes autorización para reprogramar pedidos.");
@@ -65,6 +76,14 @@ function actualizarAccesoReprogramacion() {
     }
     mostrarErrorReprogramacion("");
     cargarPedidosReprogramables();
+}
+
+function sincronizarDetallesReprogramacion() {
+    const editar = modificarDetallesPedido.checked && Boolean(detallesOriginalesPedido);
+    detallesPedidoEditables.hidden = !editar;
+    detallesPedidoEditables.querySelectorAll("input, select, textarea, button").forEach(control => {
+        control.disabled = !editar;
+    });
 }
 
 function mostrarErrorReprogramacion(texto, tipo = "error", campoForzado = null) {
@@ -83,6 +102,12 @@ function campoErrorReprogramacion(texto) {
     if (texto.includes("fechaNecesidad")) return fechaNecesidadVista;
     if (texto.includes("motivo")) return motivoReprogramacion;
     if (texto.includes("pedido")) return pedidoReprogramar;
+    if (texto.includes("nombreObra")) return nombreObraReprogramacion;
+    if (texto.includes("puntero")) return punteroReprogramacion;
+    if (texto.includes("tipoSolicitud")) return tipoSolicitudReprogramacion;
+    if (texto.includes("herramientas[")) return tablaReprogramacion.querySelector("input");
+    if (texto.includes("herramientas")) return btnAgregarHerramientaReprogramacion;
+    if (texto.includes("ot:")) return otReprogramacion;
     return null;
 }
 
@@ -147,6 +172,75 @@ async function cargarPedidosReprogramables() {
         mostrarErrorReprogramacion(error.message || "No se pudieron cargar los pedidos.");
     }
 }
+
+async function cargarDetallePedidoReprogramar() {
+    claveReprogramacionPendiente = null;
+    detallesOriginalesPedido = null;
+    modificarDetallesPedido.checked = false;
+    sincronizarDetallesReprogramacion();
+    const pedidoId = pedidoReprogramar.value;
+    tablaReprogramacion.replaceChildren();
+    otReprogramacion.value = "";
+    nombreObraReprogramacion.value = "";
+    punteroReprogramacion.value = "";
+    tipoSolicitudReprogramacion.value = "";
+    trasladoReprogramacion.value = "No";
+    if (!pedidoId) {
+        btnReprogramarPedido.disabled = false;
+        return;
+    }
+
+    btnReprogramarPedido.disabled = true;
+    mostrarErrorReprogramacion("Cargando los datos del pedido...", "success");
+    try {
+        const response = await API_FETCH(`/api/pedidos/${encodeURIComponent(pedidoId)}`);
+        const pedido = await response.json();
+        if (pedidoReprogramar.value !== pedidoId) return;
+        if (!response.ok) throw new Error(pedido.error || "No se pudieron cargar los datos del pedido.");
+
+        const necesitaTraslado = pedido.necesita_traslado === 1 || pedido.necesita_traslado === true || pedido.necesita_traslado === "1" || pedido.necesita_traslado === "Sí";
+        detallesOriginalesPedido = {
+            ot: pedido.ot_obra || "",
+            nombreObra: pedido.nombre_obra || "",
+            puntero: pedido.puntero_asignado || "",
+            tipoSolicitud: pedido.tipo_solicitud || "",
+            traslado: necesitaTraslado ? "Sí" : "No",
+            herramientas: (pedido.herramientas || []).map(item => ({
+                herramienta: item.herramienta || "",
+                cantidad: item.cantidad,
+                unidadMedida: item.unidad_medida || "",
+                observacion: item.observacion || ""
+            }))
+        };
+        otReprogramacion.value = detallesOriginalesPedido.ot;
+        nombreObraReprogramacion.value = detallesOriginalesPedido.nombreObra;
+        punteroReprogramacion.value = detallesOriginalesPedido.puntero;
+        tipoSolicitudReprogramacion.value = detallesOriginalesPedido.tipoSolicitud;
+        trasladoReprogramacion.value = detallesOriginalesPedido.traslado;
+        for (const item of detallesOriginalesPedido.herramientas) {
+            agregarFilaHerramienta({
+                herramienta: item.herramienta,
+                cantidad: item.cantidad,
+                unidadMedida: item.unidadMedida,
+                observacion: item.observacion
+            }, tablaReprogramacion);
+        }
+        if (!tablaReprogramacion.children.length) agregarFilaHerramienta({}, tablaReprogramacion);
+        sincronizarDetallesReprogramacion();
+        mostrarErrorReprogramacion("");
+    } catch (error) {
+        if (pedidoReprogramar.value === pedidoId) {
+            mostrarErrorReprogramacion(error.message || "No se pudieron cargar los datos del pedido.");
+        }
+    } finally {
+        if (pedidoReprogramar.value === pedidoId) btnReprogramarPedido.disabled = false;
+    }
+}
+
+modificarDetallesPedido.addEventListener("change", () => {
+    claveReprogramacionPendiente = null;
+    sincronizarDetallesReprogramacion();
+});
 
 function ventanaDelDia(fecha) {
     const dia = fecha.getDay();
@@ -458,7 +552,7 @@ function validarFecha() {
     return true;
 }
 
-function agregarFilaHerramienta(item = {}) {
+function agregarFilaHerramienta(item = {}, destino = tabla) {
     const fila = document.createElement("tr");
     fila.innerHTML = `
         <td data-label="Herramienta">
@@ -485,10 +579,24 @@ function agregarFilaHerramienta(item = {}) {
     const campos = fila.querySelectorAll("input");
     if (item.herramienta !== undefined) campos[0].value = item.herramienta;
     if (item.cantidad !== undefined) campos[1].value = item.cantidad;
-    if (item.unidad !== undefined) campos[2].value = item.unidad;
+    const unidad = item.unidadMedida ?? item.unidad_medida ?? item.unidad;
+    if (unidad !== undefined) campos[2].value = unidad;
     if (item.observacion !== undefined) campos[3].value = item.observacion;
-    tabla.appendChild(fila);
+    destino.appendChild(fila);
 }
+
+pedidoReprogramar.addEventListener("change", cargarDetallePedidoReprogramar);
+btnAgregarHerramientaReprogramacion.addEventListener("click", () => {
+    agregarFilaHerramienta({}, tablaReprogramacion);
+    claveReprogramacionPendiente = null;
+});
+tablaReprogramacion.addEventListener("click", event => {
+    const button = event.target.closest(".btnEliminar");
+    if (button) {
+        button.closest("tr").remove();
+        claveReprogramacionPendiente = null;
+    }
+});
 
 fechaNecesidadVista.addEventListener("click", abrirSelectorFecha);
 fechaNecesidadVista.addEventListener("keydown", event => {
@@ -676,9 +784,11 @@ formulario.addEventListener("change", event => {
 });
 formReprogramacion.addEventListener("input", event => {
     if (event.target instanceof HTMLElement) event.target.classList.remove("input-error");
+    claveReprogramacionPendiente = null;
 });
 formReprogramacion.addEventListener("change", event => {
     if (event.target instanceof HTMLElement) event.target.classList.remove("input-error");
+    claveReprogramacionPendiente = null;
 });
 
 btnLimpiar.addEventListener("click", async () => {
@@ -696,7 +806,7 @@ formReprogramacion.addEventListener("submit", async event => {
         mostrarErrorReprogramacion(errorFecha, "error", fechaNecesidadVista);
         return;
     }
-    if (!motivoReprogramacion.reportValidity()) return;
+    if (!formReprogramacion.reportValidity()) return;
     if (!sessionStorage.getItem(AUTH_TOKEN_KEY)) {
         mostrarErrorReprogramacion("Inicia sesión para reprogramar el pedido.");
         window.abrirLoginHerramientas?.();
@@ -707,7 +817,29 @@ formReprogramacion.addEventListener("submit", async event => {
         mostrarErrorReprogramacion("Selecciona un pedido activo.");
         return;
     }
+    if (!detallesOriginalesPedido) {
+        mostrarErrorReprogramacion("Espera a que se carguen los datos del pedido.");
+        return;
+    }
     if (!claveReprogramacionPendiente) claveReprogramacionPendiente = crypto.randomUUID();
+    const detalles = modificarDetallesPedido.checked
+        ? {
+            ot: otReprogramacion.value.trim(),
+            nombreObra: nombreObraReprogramacion.value.trim(),
+            puntero: punteroReprogramacion.value.trim(),
+            tipoSolicitud: tipoSolicitudReprogramacion.value,
+            traslado: trasladoReprogramacion.value,
+            herramientas: Array.from(tablaReprogramacion.querySelectorAll("tr"), fila => {
+                const campos = fila.querySelectorAll("input");
+                return {
+                    herramienta: campos[0].value.trim(),
+                    cantidad: Number(campos[1].value),
+                    unidadMedida: campos[2].value.trim(),
+                    observacion: campos[3].value.trim()
+                };
+            })
+        }
+        : detallesOriginalesPedido;
     btnReprogramarPedido.disabled = true;
     mostrarErrorReprogramacion("Guardando la reprogramación...", "success");
     try {
@@ -716,7 +848,8 @@ formReprogramacion.addEventListener("submit", async event => {
             headers: { ...API_JSON_HEADERS, "Idempotency-Key": claveReprogramacionPendiente },
             body: JSON.stringify({
                 fechaNecesidad: fechaNecesidadNueva.value,
-                motivo: motivoReprogramacion.value.trim()
+                motivo: motivoReprogramacion.value.trim(),
+                ...detalles
             })
         });
         const result = await response.json();

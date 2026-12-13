@@ -99,6 +99,23 @@ body{
     grid-column:auto;
 }
 
+.checkbox-reprogramacion label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+}
+
+.checkbox-reprogramacion input[type="checkbox"]{
+    width:auto;
+    margin:0;
+    padding:0;
+}
+
+.reprogramacion-detalles[hidden]{
+    display:none;
+}
+
 .reprogramacion-motivo textarea{
     min-height:112px;
 }
@@ -201,13 +218,15 @@ input[type="file"]{
     overflow-x:auto;
 }
 
-#tablaHerramientas{
+#tablaHerramientas,
+#tablaHerramientasReprogramacion{
     width:100%;
     border-collapse:collapse;
     min-width:600px;
 }
 
-#tablaHerramientas th{
+#tablaHerramientas th,
+#tablaHerramientasReprogramacion th{
     background:var(--primary);
     color:#fff;
     text-align:left;
@@ -215,7 +234,8 @@ input[type="file"]{
     font-size:14px;
 }
 
-#tablaHerramientas td{
+#tablaHerramientas td,
+#tablaHerramientasReprogramacion td{
     padding:10px;
     border-bottom:1px solid #e5e7eb;
 }
@@ -653,11 +673,13 @@ button:disabled{
     }
 
     /* La tabla pasa a tarjetas apiladas */
-    #tablaHerramientas{
+    #tablaHerramientas,
+    #tablaHerramientasReprogramacion{
         min-width:0;
     }
 
-    #tablaHerramientas thead{
+    #tablaHerramientas thead,
+    #tablaHerramientasReprogramacion thead{
         position:absolute;
         width:1px;
         height:1px;
@@ -666,14 +688,19 @@ button:disabled{
     }
 
     #tablaHerramientas,
+    #tablaHerramientasReprogramacion,
     #tablaHerramientas tbody,
+    #tablaHerramientasReprogramacion tbody,
     #tablaHerramientas tr,
-    #tablaHerramientas td{
+    #tablaHerramientasReprogramacion tr,
+    #tablaHerramientas td,
+    #tablaHerramientasReprogramacion td{
         display:block;
         width:100%;
     }
 
-    #tablaHerramientas tr{
+    #tablaHerramientas tr,
+    #tablaHerramientasReprogramacion tr{
         border:2px solid #d4d4d8;
         border-left:5px solid var(--accent);
         border-radius:10px;
@@ -682,12 +709,14 @@ button:disabled{
         background:#fff;
     }
 
-    #tablaHerramientas td{
+    #tablaHerramientas td,
+    #tablaHerramientasReprogramacion td{
         border:none;
         padding:6px 0;
     }
 
-    #tablaHerramientas td[data-label]::before{
+    #tablaHerramientas td[data-label]::before,
+    #tablaHerramientasReprogramacion td[data-label]::before{
         content:attr(data-label);
         display:block;
         font-size:13px;
@@ -695,7 +724,8 @@ button:disabled{
         margin-bottom:4px;
     }
 
-    #tablaHerramientas td .btn-danger{
+    #tablaHerramientas td .btn-danger,
+    #tablaHerramientasReprogramacion td .btn-danger{
         width:100%;
     }
 }
