@@ -132,6 +132,123 @@ body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hov
 body.maintenance-layout .global-shell-header #nav-login .nav-user-toggle:is(:hover, [aria-expanded="true"]) :is(.nav-user-icon, .nav-user-name, .nav-user-caret) {
   color: var(--maintenance-blue);
 }
+
+body.maintenance-layout .maintenance-notification-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+body.maintenance-layout .maintenance-nav-account-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+body.maintenance-layout .maintenance-nav-account-group #nav-login {
+  flex: 0 1 auto;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+body.maintenance-layout .maintenance-notification-badge {
+  position: relative;
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+body.maintenance-layout .maintenance-notification-badge:hover,
+body.maintenance-layout .maintenance-notification-badge:focus-visible {
+  background: rgba(255,255,255,.14);
+  color: #fff;
+}
+
+body.maintenance-layout .maintenance-notification-badge svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+body.maintenance-layout .maintenance-notification-count {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 17px;
+  padding: 1px 4px;
+  border-radius: 10px;
+  background: #d32f2f;
+  color: white;
+  font: 700 11px/1.35 "Segoe UI", Arial, sans-serif;
+  text-align: center;
+}
+
+body.maintenance-layout .maintenance-notification-count[hidden] { display: none !important; }
+
+body.maintenance-layout .maintenance-notifications-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, .42);
+}
+
+body.maintenance-layout .maintenance-notifications-drawer {
+  position: fixed;
+  z-index: 2001;
+  inset: 0 0 0 auto;
+  display: flex;
+  width: min(30vw, 520px);
+  min-width: 360px;
+  height: 100dvh;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -10px 0 32px rgba(0,0,0,.22);
+  color: #172033;
+}
+
+body.maintenance-layout .maintenance-notifications-drawer[hidden],
+body.maintenance-layout .maintenance-notifications-backdrop[hidden],
+body.maintenance-layout .maintenance-notification-badges[hidden] { display: none !important; }
+
+body.maintenance-layout .maintenance-notifications-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid #dce2eb;
+}
+
+body.maintenance-layout .maintenance-notifications-drawer__header h2 { margin: 0; font-size: 20px; }
+body.maintenance-layout .maintenance-notifications-drawer__header p { margin: 5px 0 0; color: #667085; font-size: 13px; }
+body.maintenance-layout .maintenance-notifications-drawer__header button { border: 0; background: transparent; color: #344054; font-size: 28px; cursor: pointer; }
+body.maintenance-layout .maintenance-notifications-list { overflow: auto; padding: 12px 16px 24px; }
+body.maintenance-layout a.maintenance-notification-card { display: block; margin: 8px 0; padding: 14px; border: 1px solid #e1e6ee; border-radius: 10px; background: #fff; color: #172033; text-decoration: none; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+body.maintenance-layout a.maintenance-notification-card:hover,
+body.maintenance-layout a.maintenance-notification-card:focus-visible { border-color: var(--maintenance-blue); background: #f6f8fc; box-shadow: 0 2px 10px rgba(7,40,133,.12); }
+body.maintenance-layout .maintenance-notification-card h3 { margin: 0 0 8px; color: var(--maintenance-blue); font-size: 16px; }
+body.maintenance-layout .maintenance-notification-card p { margin: 5px 0; overflow-wrap: anywhere; font-size: 13px; }
+body.maintenance-layout .maintenance-notifications-empty { padding: 20px 8px; color: #667085; text-align: center; }
+
+@media (max-width: 760px) {
+  body.maintenance-layout .maintenance-notifications-drawer { width: 100vw; min-width: 0; }
+  body.maintenance-layout .maintenance-notification-badges { gap: 3px; }
+  body.maintenance-layout .maintenance-nav-account-group { gap: 4px; }
+  body.maintenance-layout .maintenance-notification-badge { width: 32px; height: 32px; }
+}
 body.maintenance-layout .timeline .content {
   background-color: var(--maintenance-green);
   color: var(--maintenance-smoke);

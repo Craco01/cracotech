@@ -20,6 +20,50 @@
   --border: #d1d5db;
 }
 
+/* Los diálogos globales también adoptan la paleta neutral de Herramientas. */
+.tools-layout .site-dialog-layer {
+  background: rgba(17, 24, 39, 0.62);
+}
+
+.tools-layout .site-dialog {
+  border-color: #d1d5db;
+  border-top-color: var(--primary);
+  background: #f9fafb;
+  box-shadow: 0 20px 56px rgba(17, 24, 39, 0.3);
+  color: var(--text);
+}
+
+.tools-layout .site-dialog h2 {
+  color: var(--primary-hover);
+}
+
+.tools-layout .site-dialog__message {
+  color: #374151;
+}
+
+.tools-layout .site-dialog__accept {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tools-layout .site-dialog__accept:hover {
+  background: var(--primary-hover);
+}
+
+.tools-layout .site-dialog__cancel {
+  border-color: var(--border) !important;
+  background: var(--detail);
+  color: var(--text);
+}
+
+.tools-layout .site-dialog__cancel:hover {
+  background: #e5e7eb;
+}
+
+.tools-layout .site-dialog__actions button:focus-visible {
+  outline-color: rgba(55, 65, 81, 0.32);
+}
+
 .tools-layout [hidden] {
   display: none !important;
 }
@@ -155,6 +199,8 @@
   font-weight: 800;
   line-height: 1;
 }
+
+.tools-notification-badge[hidden] { display: none !important; }
 
 .tools-auth-trigger {
   display: inline-flex;

@@ -1,4 +1,5 @@
 /administrar-usuarios.local.html
+credenciales.local.txt
 .env
 .env.*
 !.env.example

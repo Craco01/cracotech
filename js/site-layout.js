@@ -11,7 +11,7 @@
   const mapUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3601.6318628140593!2d-57.49297322382588!3d-25.48396533503066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945c525ca4d7e83b%3A0xa27d522bed160530!2sMetal%C3%BArgica%20Vera%20S.R.L!5e0!3m2!1ses!2spy!4v1781532505861!5m2!1ses!2spy';
 
   function ensureContactStyles() {
-    ['css/footer-estilo.css?v=20261201-2', 'css/login-modulos.css', 'css/mantenimiento-palette.css?v=20261204-4'].forEach(path => {
+    ['css/footer-estilo.css?v=20261201-2', 'css/login-modulos.css', 'css/mantenimiento-palette.css?v=20261213-maintenance-icon-style-1'].forEach(path => {
       const stylesheetUrl = new URL(path, siteRoot);
       const alreadyLoaded = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
         .some(link => link.href === stylesheetUrl.href);
@@ -131,7 +131,17 @@
               <li id="adminUsersNavItem" hidden><a href="${maintenanceRoot}administrar-usuarios/">Usuarios</a></li>
               <li><a href="/">Autor</a></li>
             </ul>
-            <div id="nav-login"></div>
+            <div class="maintenance-nav-account-group">
+              <div id="maintenanceNotificationBadges" class="maintenance-notification-badges" hidden>
+                <button type="button" class="maintenance-notification-badge" data-notification-type="vencidas" aria-label="Solicitudes que vencen hoy o ya vencieron" aria-controls="maintenanceNotificationsDrawer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="maintenance-notification-count" data-notification-count="vencidas" hidden>0</span>
+                </button>
+                <button type="button" class="maintenance-notification-badge" data-notification-type="reprogramadas" aria-label="Solicitudes reprogramadas" aria-controls="maintenanceNotificationsDrawer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4m10-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg><span class="maintenance-notification-count" data-notification-count="reprogramadas" hidden>0</span>
+                </button>
+              </div>
+              <div id="nav-login"></div>
+            </div>
           </div>
         </nav>
 
@@ -161,6 +171,11 @@
             <div id="loginMensaje" role="status" aria-live="polite"></div>
           </div>
         </div>
+        <div id="maintenanceNotificationsBackdrop" class="maintenance-notifications-backdrop" hidden></div>
+        <aside id="maintenanceNotificationsDrawer" class="maintenance-notifications-drawer" role="dialog" aria-modal="true" aria-labelledby="maintenanceNotificationsTitle" aria-hidden="true" hidden>
+          <header class="maintenance-notifications-drawer__header"><div><h2 id="maintenanceNotificationsTitle">Solicitudes</h2><p id="maintenanceNotificationsSubtitle">Avisos de mantenimiento</p></div><button type="button" id="closeMaintenanceNotifications" aria-label="Cerrar avisos">&times;</button></header>
+          <div id="maintenanceNotificationsList" class="maintenance-notifications-list" aria-live="polite"></div>
+        </aside>
       </header>
     `;
   }
@@ -211,6 +226,9 @@
 
   ensureLayout();
   ensureContactStyles();
+  const notificationScript = document.createElement('script');
+  notificationScript.src = new URL('js/mantenimiento-notificaciones.js?v=20261213-notification-links-1', siteRoot).href;
+  document.body.appendChild(notificationScript);
   const isEmbeddedView = new URLSearchParams(window.location.search).get('embed') === '1';
   if (!isEmbeddedView) {
     ensureWhatsApp();

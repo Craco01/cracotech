@@ -294,6 +294,7 @@
     const badge = trigger?.querySelector('.tools-notification-badge');
     if (!trigger || !badge) return;
     badge.textContent = count > 99 ? '99+' : String(count);
+    badge.hidden = count <= 0;
     trigger.setAttribute('aria-label', `Notificaciones: ${count} pedido${count === 1 ? '' : 's'}`);
   };
   const closeNotifications = (restoreFocus = true) => {
@@ -471,7 +472,7 @@
     notificationTrigger.setAttribute('aria-label', 'Notificaciones: cargando');
     notificationTrigger.setAttribute('aria-haspopup', 'dialog');
     notificationTrigger.setAttribute('aria-controls', 'toolsNotificationsModal');
-    notificationTrigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg><span class="tools-notification-badge" aria-hidden="true">0</span>';
+    notificationTrigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg><span class="tools-notification-badge" aria-hidden="true" hidden>0</span>';
     notificationTrigger.addEventListener('click', openNotifications);
     const navAccount = document.createElement('div');
     navAccount.className = 'tools-nav-account';
