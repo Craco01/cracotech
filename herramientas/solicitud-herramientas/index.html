@@ -8,7 +8,7 @@
   <meta name="description" content="Solicitud de Herramientas. Informacion y herramientas de gestion para mantenimiento industrial en Metalurgica Vera.">
     <link rel="icon" href="../../img/Logo_MV_obra.png" type="image/png">
     <link rel="stylesheet" href="../../css/solicitud-herramientas.css">
-    <link rel="stylesheet" href="../../css/herramientas-layout.css?v=20261204-3">
+    <link rel="stylesheet" href="../../css/herramientas-layout.css?v=20261213-notifications-3">
     <link rel="stylesheet" href="../../css/site-dialogs.css">
 </head>
 
@@ -158,6 +158,66 @@
                             <option value="">Cargando pedidos...</option>
                         </select>
                     </div>
+                    <div class="form-group checkbox-reprogramacion">
+                        <label for="modificarDetallesPedido">
+                            <input type="checkbox" id="modificarDetallesPedido">
+                            Modificar detalles del pedido
+                        </label>
+                    </div>
+                    <div id="detallesPedidoEditables" class="reprogramacion-detalles" hidden>
+                        <div class="grid">
+                            <div class="form-group">
+                                <label for="reprogramOt">OT de la Obra <span class="req">*</span></label>
+                                <input type="text" id="reprogramOt" maxlength="50" required placeholder="Ej: 12345">
+                            </div>
+                            <div class="form-group">
+                                <label for="reprogramNombreObra">Nombre de la obra <span class="req">*</span></label>
+                                <input type="text" id="reprogramNombreObra" maxlength="150" required placeholder="Nombre o descripción de la obra">
+                            </div>
+                            <div class="form-group">
+                                <label for="reprogramPuntero">Puntero asignado <span class="req">*</span></label>
+                                <input type="text" id="reprogramPuntero" maxlength="150" required placeholder="Nombre y apellido del puntero">
+                            </div>
+                            <div class="form-group">
+                                <label for="reprogramTipoSolicitud">Tipo de Solicitud <span class="req">*</span></label>
+                                <select id="reprogramTipoSolicitud" required>
+                                    <option value="">Seleccione un tipo...</option>
+                                    <option>Herramientas para Ingreso a Obra</option>
+                                    <option>Reposición de Herramientas (Herramientas averiadas o extraviadas)</option>
+                                    <option>Herramientas Adicionales</option>
+                                    <option>Herramientas para Puntero Nuevo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reprogramTraslado">Necesita traslado</label>
+                                <select id="reprogramTraslado">
+                                    <option>No</option>
+                                    <option>Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group reprogramacion-herramientas">
+                                <div class="section-header">
+                                    <h3>Herramientas solicitadas</h3>
+                                    <button type="button" id="btnAgregarHerramientaReprogramacion">+ Agregar herramienta</button>
+                                </div>
+                                <div class="table-wrap">
+                                    <table id="tablaHerramientasReprogramacion">
+                                        <caption class="sr-only">Herramientas incluidas en el pedido reprogramado</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Herramienta</th>
+                                                <th scope="col">Cantidad</th>
+                                                <th scope="col">Unidad de medida</th>
+                                                <th scope="col">Observación</th>
+                                                <th scope="col"><span class="sr-only">Acciones</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="form-group">
                         <label for="fechaNecesidadNuevaVista">Nueva fecha de necesidad <span class="req">*</span></label>
                         <input type="text" id="fechaNecesidadNuevaVista" readonly aria-haspopup="dialog"
@@ -276,11 +336,11 @@
     </dialog>
 
     <script src="../../js/herramientas-api-config.js"></script>
-    <script src="../../js/herramientas-layout.js?v=20261204-3"></script>
+    <script src="../../js/herramientas-layout.js?v=20261213-notifications-3"></script>
     <script src="../../js/login-herramientas.js"></script>
     <script src="../../js/site-dialogs.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="../../js/solicitud-herramientas.js?v=20261116-excel-1"></script>
+    <script src="../../js/solicitud-herramientas.js?v=20261213-reprogramacion-edit-2"></script>
 
 </body>
 

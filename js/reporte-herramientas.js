@@ -56,6 +56,7 @@ function puntos(p) {
 }
 
 const puedeGestionarEnvios = () => ['gestor', 'administrador'].includes(sessionStorage.getItem('herramientas_rol'));
+const puedeImprimirReporte = () => ['solicitante', 'gestor', 'administrador'].includes(sessionStorage.getItem('herramientas_rol'));
 const esAdministradorHerramientas = () => sessionStorage.getItem('herramientas_rol') === 'administrador';
 
 function normalizarPedido(p) {
@@ -187,7 +188,7 @@ function pedidosDelPeriodo(lista) {
 }
 
 async function imprimirPeriodo() {
-  if (!puedeGestionarEnvios()) return;
+  if (!puedeImprimirReporte()) return;
   const lista = pedidosDelPeriodo(filtrados());
   const esDia = vista === 'dia';
   const periodo = esDia ? `Programación diaria · ${titulo()}` : `Programación semanal · ${titulo()}`;
@@ -234,7 +235,7 @@ function render() {
   kpis(filtrados(false));
   $('#vista').innerHTML = { tabla: vTabla, mes: vMes, semana: vSemana, dia: vDia }[vista](l);
   $('#nav').classList.toggle('oculto', vista === 'tabla');
-  $('#imprimir').hidden = !['semana', 'dia'].includes(vista) || !puedeGestionarEnvios();
+  $('#imprimir').hidden = !['semana', 'dia'].includes(vista) || !puedeImprimirReporte();
   $('#imprimir').textContent = vista === 'dia' ? 'Imprimir día A4' : 'Imprimir semana A4';
   $('#nav .titulo')?.remove();
   if (vista !== 'tabla') $('#hoy').insertAdjacentHTML('beforebegin', `<span class="titulo">${titulo()}</span>`);
