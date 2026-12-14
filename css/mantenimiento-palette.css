@@ -173,6 +173,9 @@ body.maintenance-layout .maintenance-notification-badge:focus-visible {
   color: #fff;
 }
 
+body.maintenance-layout .maintenance-notification-badge[data-notification-type="vencidas"] .maintenance-notification-count { background: #b42318; }
+body.maintenance-layout .maintenance-notification-badge[data-notification-type="reprogramadas"] .maintenance-notification-count { background: #c65d12; }
+
 body.maintenance-layout .maintenance-notification-badge svg {
   width: 19px;
   height: 19px;
@@ -214,9 +217,24 @@ body.maintenance-layout .maintenance-notifications-drawer {
   min-width: 360px;
   height: 100dvh;
   flex-direction: column;
-  background: #fff;
+  background: #f5f5f5;
   box-shadow: -10px 0 32px rgba(0,0,0,.22);
   color: #172033;
+  --notification-accent: var(--maintenance-green);
+  --notification-accent-soft: #edf7ed;
+  --notification-accent-border: #b8dcb8;
+}
+
+body.maintenance-layout .maintenance-notifications-drawer[data-notification-type="vencidas"] {
+  --notification-accent: #b42318;
+  --notification-accent-soft: #fff2ef;
+  --notification-accent-border: #f2b9b2;
+}
+
+body.maintenance-layout .maintenance-notifications-drawer[data-notification-type="reprogramadas"] {
+  --notification-accent: #c65d12;
+  --notification-accent-soft: #fff4e8;
+  --notification-accent-border: #f3c59f;
 }
 
 body.maintenance-layout .maintenance-notifications-drawer[hidden],
@@ -229,17 +247,20 @@ body.maintenance-layout .maintenance-notifications-drawer__header {
   justify-content: space-between;
   gap: 16px;
   padding: 20px;
-  border-bottom: 1px solid #dce2eb;
+  border-bottom: 4px solid var(--notification-accent);
+  background: var(--maintenance-blue);
+  color: #fff;
 }
 
 body.maintenance-layout .maintenance-notifications-drawer__header h2 { margin: 0; font-size: 20px; }
-body.maintenance-layout .maintenance-notifications-drawer__header p { margin: 5px 0 0; color: #667085; font-size: 13px; }
-body.maintenance-layout .maintenance-notifications-drawer__header button { border: 0; background: transparent; color: #344054; font-size: 28px; cursor: pointer; }
+body.maintenance-layout .maintenance-notifications-drawer__header p { margin: 5px 0 0; color: #dbeafe; font-size: 13px; }
+body.maintenance-layout .maintenance-notifications-drawer__header button { border: 0; background: transparent; color: #fff; font-size: 28px; cursor: pointer; }
 body.maintenance-layout .maintenance-notifications-list { overflow: auto; padding: 12px 16px 24px; }
-body.maintenance-layout a.maintenance-notification-card { display: block; margin: 8px 0; padding: 14px; border: 1px solid #e1e6ee; border-radius: 10px; background: #fff; color: #172033; text-decoration: none; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+body.maintenance-layout a.maintenance-notification-card { display: block; margin: 8px 0; padding: 14px; border: 1px solid var(--notification-accent-border); border-left: 4px solid var(--notification-accent); border-radius: 10px; background: #fff; color: #172033; text-decoration: none; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
 body.maintenance-layout a.maintenance-notification-card:hover,
-body.maintenance-layout a.maintenance-notification-card:focus-visible { border-color: var(--maintenance-blue); background: #f6f8fc; box-shadow: 0 2px 10px rgba(7,40,133,.12); }
-body.maintenance-layout .maintenance-notification-card h3 { margin: 0 0 8px; color: var(--maintenance-blue); font-size: 16px; }
+body.maintenance-layout a.maintenance-notification-card:focus-visible { border-color: var(--notification-accent); background: var(--notification-accent-soft); box-shadow: 0 2px 10px rgba(7,40,133,.12); }
+body.maintenance-layout a.maintenance-notification-card:hover { border-color: var(--notification-accent); background: var(--notification-accent-soft); box-shadow: 0 2px 10px rgba(7,40,133,.12); }
+body.maintenance-layout .maintenance-notification-card h3 { margin: 0 0 8px; color: var(--notification-accent); font-size: 16px; }
 body.maintenance-layout .maintenance-notification-card p { margin: 5px 0; overflow-wrap: anywhere; font-size: 13px; }
 body.maintenance-layout .maintenance-notifications-empty { padding: 20px 8px; color: #667085; text-align: center; }
 

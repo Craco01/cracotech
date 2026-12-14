@@ -83,6 +83,7 @@
 
   async function openDetails(type) {
     activeType = type;
+    drawer.dataset.notificationType = type;
     title.textContent = type === 'vencidas' ? 'Vencen hoy o ya vencieron' : 'Solicitudes reprogramadas';
     subtitle.textContent = 'Selecciona una solicitud para verla en el reporte.';
     list.replaceChildren();
