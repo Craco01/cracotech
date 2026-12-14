@@ -124,6 +124,11 @@ header {
     padding: 0 16px;
     box-sizing: border-box;
 }
+
+body.maintenance-layout .global-shell-header .nav-bar {
+    background-color: #072885;
+}
+
 .nav-menu-wrap {
     display: flex;
     align-items: center;
@@ -265,7 +270,8 @@ header {
     cursor: not-allowed;
 }
 .list-bar a,
-.nav-btn {
+.nav-btn,
+.maintenance-resources-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -319,7 +325,7 @@ header {
 }
 
 /* 📱 Navegación compacta */
-@media (max-width: 1140px) {
+@media (max-width: 768px) {
     .nav-bar {
         padding: 0 12px;
     }
@@ -361,7 +367,8 @@ header {
     }
 
     .list-bar a,
-    .nav-btn {
+    .nav-btn,
+    .maintenance-resources-toggle {
         width: 100%;
         justify-content: flex-start;
         padding: 8px 10px;
@@ -412,11 +419,91 @@ header {
 }
 
 .nav-bar.is-compact .list-bar a,
-.nav-bar.is-compact .nav-btn {
+.nav-bar.is-compact .nav-btn,
+.nav-bar.is-compact .maintenance-resources-toggle {
     width: 100%;
     justify-content: flex-start;
     padding: 8px 10px;
     border-radius: 4px;
+}
+
+.maintenance-resources-nav {
+    position: relative;
+}
+
+.maintenance-resources-toggle {
+    gap: 8px;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(12px, 1.6vw, 15px);
+}
+
+.maintenance-resources-toggle:hover,
+.maintenance-resources-toggle[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.maintenance-resources-toggle i {
+    font-size: 10px;
+    transition: transform 0.2s ease;
+}
+
+.maintenance-resources-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.maintenance-resources-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1100;
+    display: flex;
+    min-width: 190px;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #072885;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.maintenance-resources-menu[hidden] {
+    display: none !important;
+}
+
+.maintenance-resources-menu li {
+    width: 100%;
+    height: 40px;
+    padding: 0;
+}
+
+.maintenance-resources-menu a {
+    width: 100%;
+    justify-content: flex-start;
+    white-space: nowrap;
+}
+
+.nav-bar.is-compact .maintenance-resources-menu {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding: 0 0 0 12px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.nav-bar.is-compact .maintenance-resources-nav {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.nav-bar.is-compact .maintenance-resources-menu li {
+    height: 42px;
 }
 
 /* Estilos para la sección de inicio */
@@ -2475,4 +2562,8 @@ padding: 0 0 20px 0;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+@media (max-width: 768px) {
+  body { background-image: url('../img/fondo-movil.webp'); background-attachment: scroll; }
 }

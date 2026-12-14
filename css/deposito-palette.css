@@ -447,3 +447,7 @@ body:is(.deposito-users-page, .deposito-admin-page) .users-page tbody tr:nth-chi
 }
 .site-dialog__cancel:hover { background: var(--deposito-fuchsia); }
 .site-dialog__actions button:focus-visible { outline-color: var(--deposito-fuchsia); }
+
+@media (max-width: 768px) {
+  body, body.deposito-reporte-page { background-image: url('../img/deposito-movil.webp'); background-attachment: scroll; }
+}
