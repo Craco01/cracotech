@@ -556,3 +556,5 @@ body.deposito-reporte-page {
   }
 
 }
+
+@media (max-width: 768px) { body { background-image: url('../img/deposito-movil.webp'); background-attachment: scroll; } }

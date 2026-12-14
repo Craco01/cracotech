@@ -1128,3 +1128,5 @@
     row-gap: 12px;
   }
 }
+
+@media (max-width: 768px) { body.tools-layout:not(.tools-embed) { background-image: url('../img/WHerramientas-movil.webp'); background-attachment: scroll; } }

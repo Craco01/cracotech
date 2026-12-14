@@ -121,12 +121,19 @@
             <ul class="list-bar">
               <li><a href="${maintenanceRoot}">Inicio</a></li>
               <li><a href="${maintenanceRoot}#solicitudes">Solicitudes</a></li>
-              <li><a href="${maintenanceRoot}#informacion-tecnica">Informaci&#243;n</a></li>
-              <li><a href="${maintenanceRoot}#fr172">FR-172</a></li>
               <li><a href="${maintenanceRoot}#mpp">MPP</a></li>
               <li><a href="${maintenanceRoot}#informaciones">Panel</a></li>
-              <li><a href="${maintenanceRoot}#form-adds">Formularios</a></li>
-              <li><a href="${maintenanceRoot}proyectos/">Proyectos</a></li>
+              <li class="maintenance-resources-nav">
+                <button class="maintenance-resources-toggle" type="button" aria-expanded="false" aria-controls="maintenanceResourcesMenu">
+                  Recursos <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <ul class="maintenance-resources-menu" id="maintenanceResourcesMenu" hidden>
+                  <li><a href="${maintenanceRoot}#informacion-tecnica">Informaci&#243;n</a></li>
+                  <li><a href="${maintenanceRoot}#fr172">FR-172</a></li>
+                  <li><a href="${maintenanceRoot}#form-adds">Formularios</a></li>
+                  <li><a href="${maintenanceRoot}proyectos/">Proyectos</a></li>
+                </ul>
+              </li>
               <li><a href="${maintenanceRoot}#contacto">Contacto</a></li>
               <li id="adminUsersNavItem" hidden><a href="${maintenanceRoot}administrar-usuarios/">Usuarios</a></li>
               <li><a href="/">Autor</a></li>

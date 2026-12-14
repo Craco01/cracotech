@@ -254,3 +254,5 @@
   }
   body.tools-layout .maintenance-whatsapp-card :focus-visible { outline-color: var(--turquesa-surf); }
 }
+
+@media (max-width: 768px) { body.tools-layout:not(.tools-embed) { background-image: url('../img/WHerramientas-movil.webp'); background-attachment: scroll; } }

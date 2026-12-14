@@ -368,3 +368,7 @@ body.deposito-reporte-page {
     display: table-header-group;
   }
 }
+
+@media (max-width: 768px) {
+  body.deposito-reporte-page { background-image: linear-gradient(rgb(255 255 255 / 48%), rgb(255 255 255 / 48%)), url('../img/deposito-movil.webp'); background-attachment: scroll; }
+}

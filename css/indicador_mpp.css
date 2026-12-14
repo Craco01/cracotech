@@ -271,4 +271,4 @@ header {
 .preview-bar div { display: flex; gap: 8px; }
 #previewFrame { flex: 1; width: 100%; border: 0; background: #fff; }
 
-
+@media (max-width: 768px) { body { background-image: url('../img/fondo-movil.webp'); background-attachment: scroll; } }

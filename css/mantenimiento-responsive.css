@@ -14,6 +14,13 @@
     overflow: visible;
 }
 
+.technical-card picture {
+    display: block;
+    flex: 0 0 140px;
+    width: 100%;
+    overflow: hidden;
+}
+
 .technical-card img {
     display: block;
     flex: 0 0 140px;
