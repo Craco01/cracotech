@@ -37,6 +37,8 @@
   let selectedVersion = null;
   let rows = [];
   let currentPage = 1;
+  let sortField = '';
+  let sortDirection = 'asc';
   const pageSize = 60;
   let addingItem = false;
   let editingItem = null;
@@ -117,7 +119,16 @@
       return;
     }
     const term = printAll ? '' : normalizeSearch(searchInput?.value);
-    const filteredRows = term ? rows.filter(item => [item.Obra, item.Codigo, item.Ubicacion].some(value => normalizeSearch(value).includes(term))) : rows;
+    const sortedRows = sortField ? [...rows].sort((first, second) => {
+      const a = first[sortField];
+      const b = second[sortField];
+      const numeric = sortField === 'Cantidad';
+      const comparison = numeric
+        ? (Number(a) || 0) - (Number(b) || 0)
+        : String(a ?? '').localeCompare(String(b ?? ''), 'es', { numeric: true, sensitivity: 'base' });
+      return (sortDirection === 'asc' ? comparison : -comparison) || Number(first.ID) - Number(second.ID);
+    }) : rows;
+    const filteredRows = term ? sortedRows.filter(item => [item.Obra, item.Codigo, item.Ubicacion].some(value => normalizeSearch(value).includes(term))) : sortedRows;
     const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
     currentPage = Math.min(currentPage, totalPages);
     const startIndex = (currentPage - 1) * pageSize;
@@ -148,6 +159,38 @@
     }
     if (previousPageButton) previousPageButton.disabled = currentPage <= 1;
     if (nextPageButton) nextPageButton.disabled = currentPage >= totalPages;
+  }
+  function configureSortableHeaders() {
+    const table = body?.closest('table');
+    const fields = ['Obra', 'Codigo', 'Cantidad', 'Ubicacion', 'Observacion'];
+    table?.querySelectorAll('thead th').forEach((th, index) => {
+      const field = fields[index];
+      if (!field) return;
+      const label = th.textContent.trim();
+      const button = document.createElement('button');
+      const icon = document.createElement('span');
+      button.type = 'button';
+      button.className = 'inventario-sort';
+      button.dataset.sort = field;
+      button.append(document.createTextNode(`${label} `), icon);
+      button.addEventListener('click', () => {
+        sortDirection = sortField === field && sortDirection === 'asc' ? 'desc' : 'asc';
+        sortField = field;
+        currentPage = 1;
+        renderItemRows();
+        updateSortIndicators();
+      });
+      th.replaceChildren(button);
+      th.setAttribute('scope', 'col');
+      th.setAttribute('aria-sort', 'none');
+    });
+  }
+  function updateSortIndicators() {
+    body?.closest('table')?.querySelectorAll('.inventario-sort').forEach(button => {
+      const active = button.dataset.sort === sortField;
+      button.closest('th').setAttribute('aria-sort', active ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none');
+      button.querySelector('span').textContent = active ? (sortDirection === 'asc' ? '▲' : '▼') : '';
+    });
   }
   async function loadData() {
     if (!selectedDeposit || !selectedVersion) {
@@ -282,6 +325,7 @@
     if (item) openField(item, input.dataset.field, input.dataset.label);
   });
   body?.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.libre-input--modal')) { event.preventDefault(); event.target.click(); } });
+  configureSortableHeaders();
   searchInput?.addEventListener('input', () => { currentPage = 1; renderItemRows(); });
   previousPageButton?.addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; renderItemRows(); } });
   nextPageButton?.addEventListener('click', () => {
