@@ -38,6 +38,7 @@
   let rows = [];
   let currentPage = 1;
   const pageSize = 60;
+  let addingItem = false;
   let editingItem = null;
   let editingField = null;
 
@@ -262,7 +263,7 @@
     if (!canEdit) return;
     editingItem = item; editingField = field; fieldError.textContent = '';
     const isQuantity = field === 'cantidad';
-    document.getElementById('inventario-modal-title').textContent = isQuantity ? `Ajustar Cantidad (actual: ${item.Cantidad})` : `Actualizar ${label}`;
+    document.getElementById('inventario-modal-title').textContent = isQuantity ? `Actualizar cantidad contada (actual: ${item.Cantidad})` : `Actualizar ${label}`;
     document.getElementById('inventario-modal-info').textContent = `${item.Codigo} - ${item.Ubicacion || item.Obra || 'sin ubicacion'}`;
     document.getElementById('inventario-modal-label').textContent = isQuantity ? 'Cantidad a sumar o restar' : 'Nuevo valor';
     const help = document.getElementById('inventario-modal-help');
@@ -302,8 +303,28 @@
   addForm?.addEventListener('submit', async event => {
     event.preventDefault(); addStatus.textContent = '';
     const item = Object.fromEntries(new FormData(addForm)); item.cantidad = Number(item.cantidad); item.depositoId = selectedDeposit?.id; item.cargaId = selectedVersion?.id;
-    try { await request('', { method: 'POST', headers: API_JSON_HEADERS, body: JSON.stringify(item) }); addModal.setAttribute('aria-hidden', 'true'); await loadVersions(selectedDeposit.id, selectedVersion.id); }
-    catch (error) { addStatus.textContent = error.message; }
+    if (addingItem) return;
+    const code = normalizeSearch(item.codigo);
+    const obra = normalizeSearch(item.obra);
+    const existingItem = rows.find(row => normalizeSearch(row.Codigo) === code && normalizeSearch(row.Obra) === obra);
+    if (existingItem) {
+      if (window.confirm(`Ya existe una entrada para obra ${existingItem.Obra || '(sin obra)'} y código ${existingItem.Codigo}. No se agregará otra fila. ¿Quieres actualizar solo la cantidad contada?`)) {
+        addModal.setAttribute('aria-hidden', 'true');
+        openField(existingItem, 'cantidad', 'Cantidad');
+      } else {
+        addStatus.textContent = 'No se agregó una nueva fila. Si hace falta, puedes actualizar solo la cantidad de la entrada existente.';
+      }
+      return;
+    }
+    addingItem = true;
+    const saveButton = addForm.querySelector('button[type="submit"]');
+    if (saveButton) saveButton.disabled = true;
+    try {
+      await request('', { method: 'POST', headers: API_JSON_HEADERS, body: JSON.stringify(item) });
+      addModal.setAttribute('aria-hidden', 'true');
+      await loadVersions(selectedDeposit.id, selectedVersion.id);
+    } catch (error) { addStatus.textContent = error.message; }
+    finally { addingItem = false; if (saveButton) saveButton.disabled = false; }
   });
   newVersionButton?.addEventListener('click', () => { versionStatus.textContent = ''; versionForm.reset(); versionModal.setAttribute('aria-hidden', 'false'); versionForm.elements.nombre.focus(); });
   document.getElementById('libre-version-close')?.addEventListener('click', () => versionModal.setAttribute('aria-hidden', 'true'));
