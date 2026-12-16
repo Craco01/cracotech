@@ -328,6 +328,29 @@ body.maintenance-layout .global-shell-header .nav-bar {
     padding: 4px;
 }
 
+.nav-toggle-icon {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    border-radius: inherit;
+    background: currentColor;
+    content: "";
+}
+
+.nav-toggle-icon::before { top: -7px; }
+.nav-toggle-icon::after { top: 7px; }
+
 /* 📱 Navegación compacta */
 @media (max-width: 768px) {
     .nav-bar {
@@ -2304,6 +2327,122 @@ padding: 0 0 20px 0;
   cursor: not-allowed;
 }
 
+@media (max-width: 640px) {
+  .solicitud-habilitacion .campo-ancho {
+    min-width: 0;
+  }
+
+  .solicitud-habilitacion .info-averia {
+    margin: 4px 0 6px;
+  }
+
+  .solicitud-habilitacion #costeoTitle {
+    margin: 6px 0 12px;
+  }
+
+  .solicitud-habilitacion .tabla-costos {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    box-shadow: none;
+  }
+
+  .solicitud-habilitacion .tabla-costos thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .solicitud-habilitacion .tabla-costos tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .solicitud-habilitacion .tabla-costos tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px;
+    border: 1px solid #d7deea;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 35, 75, 0.09);
+  }
+
+  .solicitud-habilitacion .tabla-costos tbody tr:nth-child(even),
+  .solicitud-habilitacion .tabla-costos tbody tr:hover {
+    background: #fff;
+  }
+
+  .solicitud-habilitacion .tabla-costos td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .solicitud-habilitacion .tabla-costos td::before {
+    color: #53627c;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .solicitud-habilitacion .tabla-costos td:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .solicitud-habilitacion .tabla-costos td:nth-child(1)::before { content: "Producto"; }
+  .solicitud-habilitacion .tabla-costos td:nth-child(2)::before { content: "Cantidad"; }
+  .solicitud-habilitacion .tabla-costos td:nth-child(3)::before { content: "Costo unitario"; }
+  .solicitud-habilitacion .tabla-costos td:nth-child(4)::before { content: "Total"; }
+  .solicitud-habilitacion .tabla-costos td:nth-child(5)::before { content: "Acción"; }
+
+  .solicitud-habilitacion .tabla-costos .producto-buscador,
+  .solicitud-habilitacion .tabla-costos .producto-buscador .select-buscador-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .solicitud-habilitacion .tabla-costos input,
+  .solicitud-habilitacion .tabla-costos .select-buscador-input {
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #9aa9c2;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .solicitud-habilitacion .tabla-costos input:read-only {
+    background-color: #f2f5fa;
+  }
+
+  .solicitud-habilitacion .tabla-costos td:nth-child(5) {
+    align-items: flex-start;
+  }
+
+  .solicitud-habilitacion .tabla-costos .remove-btn {
+    min-width: 44px;
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 1rem;
+  }
+}
+
 .remove-btn {
   background: red;
   color: white;
@@ -2370,6 +2509,15 @@ padding: 0 0 20px 0;
 .habilitacion-comparacion output.habilitaciones-porcentaje--alto { color: #c62828; }
 
 @media (max-width: 640px) {
+  .solicitud,
+  .solicitud-habilitacion {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    border-radius: 0;
+  }
+
   .habilitacion-comparacion {
     grid-template-columns: 1fr;
   }
@@ -2569,4 +2717,52 @@ padding: 0 0 20px 0;
 
 @media (max-width: 768px) {
   body { background-image: url('../img/fondo-movil.webp'); background-attachment: scroll; }
+}
+
+.formulario-simple .formulario-directo {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  select {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .formulario-simple {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 16px 0;
+    padding: 0 12px;
+  }
+
+  .formulario-simple .iformulario {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: min(85dvh, 1000px);
+    min-height: 600px;
+  }
+
+  .formulario-simple .formulario-directo {
+    display: flex;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #072885;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .formulario-simple .formulario-directo[hidden] {
+    display: none;
+  }
 }

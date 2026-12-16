@@ -112,6 +112,11 @@ h2 {
   font-size: 14px;
 }
 
+#tablaOrdenes th[data-col="NE"],
+#tablaOrdenes td:nth-child(2) {
+  display: none;
+}
+
 thead th {
   background-color: #007bff;
   color: white;
@@ -216,4 +221,178 @@ th, td {
   white-space: normal;       /* permite saltos de línea */
   word-wrap: break-word;     /* corta palabras largas */
   overflow-wrap: break-word; /* asegura que se acomode */
+}
+
+@media (max-width: 760px) {
+  #solicitudes-app {
+    padding: 0;
+  }
+
+  #solicitudes-app > .solicitudes-reporte {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #solicitudes-app .solicitudes-reporte > .table-scroll {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 12px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  #tablaOrdenes {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    table-layout: auto;
+  }
+
+  #tablaOrdenes thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  #tablaOrdenes tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  #tablaOrdenes tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 10px 12px;
+    border: 1px solid #d5deea;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(15, 35, 75, 0.08);
+  }
+
+  #tablaOrdenes tbody tr:hover {
+    box-shadow: 0 3px 12px rgba(15, 35, 75, 0.08);
+  }
+
+  #tablaOrdenes th,
+  #tablaOrdenes td {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #tablaOrdenes td {
+    color: #1e293b;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  #tablaOrdenes td::before {
+    display: block;
+    margin-bottom: 2px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #tablaOrdenes td:nth-child(1) {
+    grid-column: 1;
+    color: #0f3f91;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  #tablaOrdenes td:nth-child(1)::before { content: "ID"; }
+  #tablaOrdenes td:nth-child(3)::before { content: "Código"; }
+  #tablaOrdenes td:nth-child(4)::before { content: "Máquina / equipo"; }
+  #tablaOrdenes td:nth-child(5)::before { content: "Nombre declarado"; }
+  #tablaOrdenes td:nth-child(6)::before { content: "Avería"; }
+  #tablaOrdenes td:nth-child(7)::before { content: "Prioridad"; }
+  #tablaOrdenes td:nth-child(8)::before { content: "Solicitado"; }
+  #tablaOrdenes td:nth-child(9)::before { content: "Sector"; }
+  #tablaOrdenes td:nth-child(10)::before { content: "Registrado"; }
+  #tablaOrdenes td:nth-child(11)::before { content: "Fecha inicio"; }
+  #tablaOrdenes td:nth-child(12)::before { content: "Fecha vencimiento"; }
+  #tablaOrdenes td:nth-child(13)::before { content: "Fecha final"; }
+  #tablaOrdenes td:nth-child(14)::before { content: "Fecha entrega"; }
+  #tablaOrdenes td:nth-child(15)::before { content: "Reparación"; }
+  #tablaOrdenes td:nth-child(16)::before { content: "Responsable"; }
+  #tablaOrdenes td:nth-child(17)::before { content: "Apoyo"; }
+
+  #tablaOrdenes td:nth-child(2),
+  #tablaOrdenes td:nth-child(n + 18) {
+    display: none;
+  }
+
+  #tablaOrdenes td:nth-child(4),
+  #tablaOrdenes td:nth-child(5),
+  #tablaOrdenes td:nth-child(6),
+  #tablaOrdenes td:nth-child(15) {
+    grid-column: 1 / -1;
+  }
+
+  .modal-entrega--solicitudes {
+    box-sizing: border-box;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .modal-entrega--solicitudes .modal-entrega__contenido {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100dvh - 24px);
+    padding: 18px 16px;
+    overflow-y: auto;
+    border-radius: 10px;
+  }
+
+  .modal-entrega--solicitudes .modal-entrega__contenido h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+
+  .modal-entrega--solicitudes .modal-entrega__contenido p {
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-entrega--solicitudes .modal-entrega__acciones {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .modal-entrega--solicitudes .modal-entrega__acciones button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    flex: 0 0 auto;
+    justify-content: center;
+    padding: 10px 12px;
+    white-space: normal;
+  }
 }

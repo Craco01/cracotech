@@ -323,8 +323,10 @@ html.deposito-dashboard-embedded .deposito-dashboard-progress {
 
 @media (max-width: 640px) {
   .deposito-dashboard-main {
-    width: calc(100% - 28px);
-    margin: 18px auto;
+    width: 100%;
+    max-width: none;
+    margin: 18px 0;
+    border-radius: 0;
   }
 
   .deposito-dashboard-context {

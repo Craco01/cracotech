@@ -705,6 +705,14 @@ function init() {
   $('#prev').onclick = () => mover(-1); $('#next').onclick = () => mover(1);
   $('#hoy').onclick = () => { ref = new Date(); ref.setHours(0, 0, 0, 0); render(); };
   $('#imprimir').addEventListener('click', imprimirPeriodo);
+  $('#toggleFiltros').addEventListener('click', event => {
+    const button = event.currentTarget;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    $('#filtrosReporte').classList.toggle('filtros-abiertos', open);
+    button.querySelector('span').textContent = open ? 'Ocultar filtros' : 'Mostrar filtros';
+    button.querySelector('.filtros-toggle-icon').textContent = open ? '⌃' : '⌄';
+  });
   ['#q', '#fEstado', '#fTipo', '#fHerr'].forEach(s => $(s).addEventListener('input', render));
   ['#fAnio', '#fMes'].forEach(s => $(s).addEventListener('change', render));
   $('#vista').addEventListener('click', e => {
