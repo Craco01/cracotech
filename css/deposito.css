@@ -392,7 +392,13 @@ body.deposito-modal-open {
 }
 
 @media (max-width: 640px) {
-  .deposito-main { width: calc(100% - 28px); }
+  .deposito-main {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    border-radius: 0;
+  }
 }
 
 .deposito-panel {

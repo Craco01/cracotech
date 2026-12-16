@@ -210,6 +210,14 @@ tr:focus-visible,
   gap: 10px;
 }
 
+.filtros-toggle {
+  display: none;
+}
+
+.filtros-avanzados {
+  display: contents;
+}
+
 .filtros input,
 .filtros select {
   display: block;
@@ -1043,6 +1051,16 @@ dialog::backdrop {
     padding: 14px;
   }
 
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container > .header { order: 1; }
+  .container > .barra { order: 2; }
+  .container > #vista { order: 3; }
+  .container > .kpis { order: 4; }
+
   .header {
     margin-bottom: 16px;
     padding: 18px;
@@ -1093,6 +1111,40 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 
+  .filtros-toggle {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f3f6f9;
+    color: var(--primary);
+    text-align: left;
+  }
+
+  .filtros-toggle-icon {
+    font-size: 20px;
+    line-height: 1;
+    transition: transform .15s ease;
+  }
+
+  .filtros-abiertos .filtros-toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .filtros-avanzados {
+    display: none;
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+
+  .filtros-abiertos .filtros-avanzados {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
   .filtros input {
     grid-column: auto;
   }
@@ -1137,6 +1189,108 @@ dialog::backdrop {
 
   .m dd {
     margin-bottom: 9px;
+  }
+
+  #vista .cont {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  #vista .cont > table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #vista .cont > table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  #vista .cont > table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  #vista .cont > table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 10px 12px;
+    border: 1px solid #d5deea;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 35, 75, 0.08);
+  }
+
+  #vista .cont > table tbody tr.fila-completada { background: #e8f5e9; }
+  #vista .cont > table tbody tr.fila-cancelada { background: #f1f3f5; }
+  #vista .cont > table tbody tr.fila-vencida { background: #ffebee; }
+  #vista .cont > table tbody tr.fila-envio-parcial { background: #fff8e1; }
+
+  #vista .cont > table tbody tr:hover {
+    box-shadow: 0 2px 8px rgba(15, 35, 75, 0.08);
+  }
+
+  #vista .cont > table td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: #1e293b;
+    font-size: 12px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+
+  #vista .cont > table td::before {
+    display: block;
+    margin-bottom: 2px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  #vista .cont > table td:nth-child(1) {
+    grid-column: 1;
+    color: #102a43;
+    font-size: 15px;
+  }
+
+  #vista .cont > table td:nth-child(1)::before { content: "ID"; }
+  #vista .cont > table td:nth-child(2)::before { content: "OT / Obra"; }
+  #vista .cont > table td:nth-child(3)::before { content: "Puntero"; }
+  #vista .cont > table td:nth-child(4)::before { content: "Solicitante"; }
+  #vista .cont > table td:nth-child(5)::before { content: "Tipo"; }
+  #vista .cont > table td:nth-child(6)::before { content: "Necesidad"; }
+  #vista .cont > table td:nth-child(7)::before,
+  #vista .cont > table td:nth-child(8)::before { content: ""; display: none; }
+
+  #vista .cont > table td:nth-child(2),
+  #vista .cont > table td:nth-child(8) {
+    grid-column: 1 / -1;
+  }
+
+  #vista .cont > table td:nth-child(7) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  #vista .cont > table td:nth-child(8) .pts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 }
 

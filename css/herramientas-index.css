@@ -661,9 +661,11 @@ html.tools-panel-embedded .tools-panel-date-filters {
 
 @media (max-width: 640px) {
   .tools-home {
-    width: calc(100% - 28px);
+    width: 100%;
+    max-width: none;
     gap: 30px;
-    margin: 18px auto;
+    margin: 18px 0;
+    border-radius: 0;
   }
 
   .tools-home-section,

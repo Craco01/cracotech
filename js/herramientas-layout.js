@@ -261,6 +261,8 @@
   }
 
   const nav = shell.querySelector('.tools-nav');
+  const navInner = shell.querySelector('.tools-nav-inner');
+  const navMenu = shell.querySelector('.tools-nav-menu');
   const navItems = shell.querySelector('#toolsNavItems');
   const toggle = shell.querySelector('.tools-nav-toggle');
   const modal = shell.querySelector('#toolsAuthModal');
@@ -269,6 +271,13 @@
   const notificationsList = shell.querySelector('#toolsNotificationsList');
   const notificationsSummary = shell.querySelector('#toolsNotificationsSummary');
   const authContainer = shell.querySelector('#toolsNavAuth');
+  const mobileNav = window.matchMedia('(max-width: 760px)');
+  function placeNavAuth() {
+    if (mobileNav.matches) navInner.append(authContainer);
+    else navMenu.append(authContainer);
+  }
+  placeNavAuth();
+  mobileNav.addEventListener('change', placeNavAuth);
   const rememberedToolsUserKey = 'herramientas_usuario_recordado';
   const usernameInput = modal.querySelector('#username');
   const rememberUser = modal.querySelector('#toolsRememberUser');

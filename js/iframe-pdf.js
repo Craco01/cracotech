@@ -86,8 +86,124 @@ function cargarGrupo(nombreGrupo) {
     option.textContent = doc.nombre;
     lista.appendChild(option);
   });
+  prepararSelectorDocumentos(lista);
   document.getElementById("visor").src = ""; // limpiar iframe
 }
+
+function prepararSelectorDocumentos(lista) {
+  if (!window.matchMedia("(max-width: 640px)").matches) return;
+
+  let control = document.getElementById("listaDocsPersonalizada");
+  if (!control) {
+    control = document.createElement("div");
+    control.id = "listaDocsPersonalizada";
+    control.className = "pg-select-control";
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "pg-select-trigger";
+    boton.setAttribute("aria-label", "Archivo seleccionado");
+    boton.setAttribute("aria-haspopup", "listbox");
+    boton.setAttribute("aria-expanded", "false");
+    boton.setAttribute("aria-controls", "listaDocsOpciones");
+
+    const opciones = document.createElement("div");
+    opciones.id = "listaDocsOpciones";
+    opciones.className = "pg-select-options";
+    opciones.setAttribute("role", "listbox");
+    opciones.setAttribute("aria-label", "Documentos disponibles");
+
+    control.append(boton, opciones);
+    lista.insertAdjacentElement("afterend", control);
+
+    boton.addEventListener("click", () => {
+      const abrir = boton.getAttribute("aria-expanded") !== "true";
+      boton.setAttribute("aria-expanded", String(abrir));
+      control.classList.toggle("is-open", abrir);
+      if (abrir) opciones.querySelector("button")?.focus();
+    });
+
+    opciones.addEventListener("keydown", event => {
+      const botones = [...opciones.querySelectorAll("button")];
+      const indice = botones.indexOf(document.activeElement);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        cerrar();
+        boton.focus();
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const cambio = event.key === "ArrowDown" ? 1 : -1;
+        botones[(indice + cambio + botones.length) % botones.length]?.focus();
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        (event.key === "Home" ? botones[0] : botones.at(-1))?.focus();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (!control.contains(event.target)) cerrar();
+    });
+  }
+
+  const boton = control.querySelector(".pg-select-trigger");
+  const opciones = control.querySelector(".pg-select-options");
+  lista.classList.add("pg-select-native");
+  lista.setAttribute("aria-hidden", "true");
+  lista.tabIndex = -1;
+  if (!lista.dataset.customSync) {
+    lista.dataset.customSync = "true";
+    lista.addEventListener("change", () => {
+      const seleccion = lista.options[lista.selectedIndex];
+      boton.textContent = seleccion?.textContent || "-- Elegir documento --";
+      opciones.querySelectorAll("[role=option]").forEach((item, index) => {
+        item.setAttribute("aria-selected", String(index === lista.selectedIndex));
+      });
+    });
+  }
+  opciones.replaceChildren();
+
+  [...lista.options].forEach((option, index) => {
+    const opcion = document.createElement("button");
+    opcion.type = "button";
+    opcion.className = "pg-select-option";
+    opcion.setAttribute("role", "option");
+    opcion.setAttribute("aria-selected", String(option.value === lista.value));
+    opcion.textContent = option.textContent;
+    opcion.addEventListener("click", () => {
+      lista.selectedIndex = index;
+      boton.textContent = option.textContent;
+      opciones.querySelectorAll("[role=option]").forEach(item => {
+        item.setAttribute("aria-selected", String(item === opcion));
+      });
+      cerrar();
+      boton.focus();
+      lista.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    opciones.appendChild(opcion);
+  });
+
+  const seleccion = lista.options[lista.selectedIndex];
+  boton.textContent = seleccion?.textContent || "-- Elegir documento --";
+
+  function cerrar() {
+    control.classList.remove("is-open");
+    boton.setAttribute("aria-expanded", "false");
+  }
+}
+
+const selectorDocumentosMovil = window.matchMedia("(max-width: 640px)");
+selectorDocumentosMovil.addEventListener("change", event => {
+  const lista = document.getElementById("listaDocs");
+  if (!lista) return;
+
+  if (event.matches && lista.options.length > 1) {
+    prepararSelectorDocumentos(lista);
+  } else if (!event.matches) {
+    lista.classList.remove("pg-select-native");
+    lista.removeAttribute("aria-hidden");
+    lista.removeAttribute("tabindex");
+  }
+});
 
 // Función para mostrar PDF en iframe
 function mostrarPDF() {

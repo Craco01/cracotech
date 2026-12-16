@@ -115,7 +115,7 @@
       <header class="global-shell-header">
         <nav class="nav-bar" aria-label="Navegación principal">
           <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="siteNavMenu" aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
           </button>
           <div class="nav-menu-wrap" id="siteNavMenu">
             <ul class="list-bar">

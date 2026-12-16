@@ -776,6 +776,19 @@
   margin-top: 28px;
 }
 
+@media (max-width: 640px) {
+  .tools-layout > main.container,
+  .tools-layout > main.sec,
+  .tools-layout > main.tools-home,
+  .tools-layout > main.tools-panel-page {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    border-radius: 0;
+  }
+}
+
 .tools-footer {
   margin: 0;
   padding: 14px 20px;
@@ -958,6 +971,36 @@
 
   .tools-nav-toggle {
     display: flex;
+    order: 1;
+  }
+
+  .tools-nav-auth {
+    display: flex;
+    width: auto;
+    order: 2;
+    margin-left: auto;
+    padding: 0;
+  }
+
+  .tools-nav-account {
+    width: auto;
+  }
+
+  .tools-nav-account .tools-user-menu {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .tools-nav-account .tools-user-toggle,
+  .tools-auth-trigger {
+    width: auto;
+    max-width: 54vw;
+    min-height: 40px;
+    justify-content: flex-start;
+  }
+
+  .tools-nav-menu {
+    order: 3;
   }
 
   .tools-nav-menu {
@@ -977,30 +1020,6 @@
     gap: 2px;
   }
 
-  .tools-nav-auth {
-    display: block;
-    padding: 8px 0 2px;
-  }
-
-  .tools-nav-account {
-    width: 100%;
-  }
-
-  .tools-nav-account .tools-user-menu {
-    flex: 1;
-  }
-
-  .tools-nav-account .tools-user-toggle {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .tools-auth-trigger,
-  .tools-user-toggle {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
   .tools-user-toggle {
     min-height: 42px;
   }
@@ -1009,12 +1028,6 @@
     max-width: none;
     flex: 1;
     text-align: left;
-  }
-
-  .tools-account-menu {
-    position: static;
-    margin-top: 6px;
-    box-shadow: none;
   }
 
   .tools-nav-menu li {
