@@ -1,0 +1,84 @@
+/* Screen-only card layout for data tables across the Depósito module. */
+@media screen and (max-width: 700px) {
+  body :has(> .deposito-mobile-card-table) {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.deposito-inventario-page #inventario-table-wrap {
+    height: auto;
+    max-height: none;
+    overflow: visible !important;
+  }
+
+  .deposito-main .deposito-mobile-card-table,
+  body.deposito-reporte-page .deposito-mobile-card-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    overflow: visible !important;
+  }
+
+  .deposito-mobile-card-table > thead { display: none !important; }
+  .deposito-mobile-card-table > tbody {
+    display: grid !important;
+    gap: 10px;
+    max-height: 72vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .deposito-mobile-card-table > tbody > tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid rgb(43 52 64 / 18%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 88%);
+    box-shadow: 0 2px 7px rgb(20 28 35 / 7%);
+  }
+
+  .deposito-mobile-card-table > tbody > tr > td {
+    display: block !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow-wrap: anywhere;
+    background: transparent !important;
+    text-align: left;
+    white-space: normal !important;
+  }
+
+  .deposito-mobile-card-table > tbody > tr > td::before {
+    display: block;
+    margin-bottom: 2px;
+    color: #526276;
+    content: attr(data-label);
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .deposito-mobile-card-table > tbody > tr > td[colspan] {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .deposito-mobile-card-table > tbody > tr > td[colspan]::before { content: none; }
+  .deposito-mobile-card-table > tbody > tr > td:only-child { grid-column: 1 / -1; }
+  .deposito-mobile-card-table :is(input, select, textarea, button) { max-width: 100%; }
+  .deposito-mobile-card-table tfoot,
+  .deposito-mobile-card-table tfoot tr { display: block; width: 100%; }
+  .deposito-mobile-card-table tfoot td { display: inline-block; max-width: 100%; padding: 6px 8px; }
+}
