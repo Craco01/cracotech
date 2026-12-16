@@ -490,7 +490,7 @@
     navAccount.append(notificationTrigger, userMenu);
     if (!notificationRefreshTimer) notificationRefreshTimer = window.setInterval(refreshNotificationCount, 120000);
     refreshNotificationCount();
-    authContainer.querySelector('.tools-user-name').textContent = username;
+    authContainer.querySelector('.tools-user-name').textContent = username.replace(/\s+/g, '');
     const accountToggle = authContainer.querySelector('#toolsAccountToggle');
     const accountMenu = authContainer.querySelector('#toolsAccountMenu');
     accountToggle.setAttribute('aria-label', `Cuenta de ${username}`);
