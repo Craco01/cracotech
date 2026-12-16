@@ -27,6 +27,41 @@
   ensureStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
   ensureStylesheet('css/deposito-palette.css?v=20261204-3');
   ensureStylesheet('css/login-modulos.css');
+  ensureStylesheet('css/deposito-mobile-tables.css?v=20261216-cards-1');
+
+  const labelDataTables = () => {
+    document.querySelectorAll('table:not(.tabla-filtros)').forEach(table => {
+      if (table.closest('.libre-items-table-wrap')) return;
+      if (!table.tHead || !table.tBodies.length) return;
+      const body = table.tBodies[0];
+      const firstDataRow = Array.from(body.rows).find(row => row.cells.length > 1 && !row.querySelector('[colspan]'));
+      const headerRows = Array.from(table.tHead.rows);
+      const widestHeader = Math.max(0, ...headerRows.map(row => Array.from(row.cells).reduce((count, cell) => count + cell.colSpan, 0)));
+      const columnCount = firstDataRow?.cells.length || widestHeader;
+      if (!columnCount) return;
+      let labels = [];
+      for (let rowIndex = headerRows.length - 1; rowIndex >= 0; rowIndex -= 1) {
+        const rowLabels = [];
+        for (const cell of headerRows[rowIndex].cells) {
+          const label = cell.innerText.replace(/\s+/g, ' ').trim();
+          for (let span = 0; span < cell.colSpan; span += 1) rowLabels.push(label);
+        }
+        if (rowLabels.filter(Boolean).length >= columnCount) {
+          labels = rowLabels;
+          break;
+        }
+      }
+      if (labels.length < columnCount) return;
+      Array.from(body.rows).forEach(row => {
+        Array.from(row.cells).forEach((cell, index) => {
+          if (cell.colSpan === 1 && labels[index]) cell.dataset.label = labels[index];
+        });
+      });
+      table.classList.add('deposito-mobile-card-table');
+    });
+  };
+  labelDataTables();
+  new MutationObserver(labelDataTables).observe(document.body, { childList: true, subtree: true });
 
   const header = document.createElement('header');
   header.className = 'deposito-header';

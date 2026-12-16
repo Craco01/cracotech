@@ -112,6 +112,7 @@
         ['observacion', 'Observacion', 'Observacion']
       ]) {
         const td = document.createElement('td');
+        td.dataset.label = label;
         td.append(editableCell(item, field, label, item[key]));
         tr.append(td);
       }
@@ -154,8 +155,11 @@
       versionSelect.add(new Option('Sin versiones', ''));
       selectedVersion = null;
     } else {
-      selectedVersion = versions.find(item => Number(item.id) === Number(preferredVersionId)) || versions.find(item => item.estado === 'actual') || versions[0];
-      versionSelect.value = String(selectedVersion.id);
+      const mobileView = window.matchMedia('(max-width: 700px)').matches;
+      const activeVersion = versions.find(item => item.estado === 'actual');
+      const requestedVersion = versions.find(item => Number(item.id) === Number(preferredVersionId));
+      selectedVersion = mobileView ? (activeVersion || null) : (requestedVersion || activeVersion || versions[0]);
+      versionSelect.value = selectedVersion ? String(selectedVersion.id) : '';
     }
     refreshControls();
     await loadData();
@@ -170,6 +174,7 @@
   async function initializeContext() {
     deposits = await api('/depositos', { cache: 'no-store' });
     if (!Array.isArray(deposits)) throw new Error('No se pudo obtener la lista de depositos.');
+    deposits.sort((first, second) => Number(second.id) - Number(first.id));
     depositoSelect.replaceChildren(...deposits.map(item => new Option(item.nombre, String(item.id))));
     if (!deposits.length) {
       depositoSelect.add(new Option('No hay depositos', ''));
@@ -182,7 +187,7 @@
       deposit: item,
       loads: await request(`/cargas?depositoId=${encodeURIComponent(item.id)}`).catch(() => [])
     })));
-    const chosen = requestedDeposit || groups.find(group => group.loads.some(load => load.estado === 'actual'))?.deposit || deposits[0];
+    const chosen = requestedDeposit || deposits[0];
     const chosenGroup = groups.find(group => Number(group.deposit.id) === Number(chosen.id));
     const requestedVersion = params.get('cargaId');
     const preferred = chosenGroup?.loads.find(load => Number(load.id) === Number(requestedVersion)) || chosenGroup?.loads.find(load => load.estado === 'actual');
