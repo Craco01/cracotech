@@ -27,7 +27,7 @@
   ensureStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
   ensureStylesheet('css/deposito-palette.css?v=20261204-3');
   ensureStylesheet('css/login-modulos.css');
-  ensureStylesheet('css/deposito-mobile-tables.css?v=20261216-cards-1');
+  ensureStylesheet('css/deposito-mobile-tables.css?v=20261216-cards-3');
 
   const labelDataTables = () => {
     document.querySelectorAll('table:not(.tabla-filtros)').forEach(table => {

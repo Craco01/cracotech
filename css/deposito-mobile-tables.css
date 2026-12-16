@@ -8,6 +8,12 @@
     box-shadow: none !important;
   }
 
+  body.deposito-inventario-page #inventario-table-wrap {
+    height: auto;
+    max-height: none;
+    overflow: visible !important;
+  }
+
   .deposito-main .deposito-mobile-card-table,
   body.deposito-reporte-page .deposito-mobile-card-table {
     display: block !important;
@@ -21,7 +27,16 @@
   }
 
   .deposito-mobile-card-table > thead { display: none !important; }
-  .deposito-mobile-card-table > tbody { display: grid !important; gap: 10px; }
+  .deposito-mobile-card-table > tbody {
+    display: grid !important;
+    gap: 10px;
+    max-height: 72vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
   .deposito-mobile-card-table > tbody > tr {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));

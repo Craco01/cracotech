@@ -51,7 +51,7 @@
   .deposito-inventario-libre-index-page .libre-items-table-wrap { overflow:visible; border:0; border-radius:0; background:transparent; }
   .deposito-inventario-libre-index-page .libre-items-table-wrap table { display:block; width:100%; min-width:0; }
   .deposito-inventario-libre-index-page .libre-items-table-wrap thead { display:none; }
-  .deposito-inventario-libre-index-page .libre-items-table-wrap tbody { display:grid; gap:10px; }
+  .deposito-inventario-libre-index-page .libre-items-table-wrap tbody { display:grid; gap:10px; max-height:72vh; overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
   .deposito-inventario-libre-index-page .libre-items-table-wrap tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 10px; padding:10px; border:1px solid rgb(43 52 64 / 18%); border-radius:10px; background:rgb(255 255 255 / 76%); box-shadow:0 2px 7px rgb(20 28 35 / 7%); }
   .deposito-inventario-libre-index-page .libre-items-table-wrap tbody td { display:block; min-width:0; padding:0; border:0; overflow-wrap:anywhere; }
   .deposito-inventario-libre-index-page .libre-items-table-wrap tbody td::before { display:block; margin-bottom:2px; color:#526276; font-size:.7rem; font-weight:700; }
