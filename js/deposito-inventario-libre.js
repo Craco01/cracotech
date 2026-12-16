@@ -1,6 +1,11 @@
 (() => {
   const body = document.getElementById('libre-body');
   const status = document.getElementById('libre-status');
+  const searchInput = document.getElementById('libre-search');
+  const pagination = document.getElementById('libre-pagination');
+  const pageStatus = document.getElementById('libre-page-status');
+  const previousPageButton = document.getElementById('libre-page-previous');
+  const nextPageButton = document.getElementById('libre-page-next');
   const addModal = document.getElementById('libre-modal');
   const addForm = document.getElementById('libre-form');
   const addStatus = document.getElementById('libre-form-status');
@@ -31,6 +36,8 @@
   let versions = [];
   let selectedVersion = null;
   let rows = [];
+  let currentPage = 1;
+  const pageSize = 60;
   let editingItem = null;
   let editingField = null;
 
@@ -96,14 +103,28 @@
     input.setAttribute('aria-label', `Actualizar ${label} de ${row.Codigo} en ${row.Ubicacion || row.Obra || 'sin ubicacion'}`);
     return input;
   }
-  function renderItemRows() {
+  function normalizeSearch(value) {
+    return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+  }
+  function renderItemRows(printAll = false) {
     if (!body) return;
     body.replaceChildren();
     if (!rows.length) {
       body.innerHTML = '<tr><td colspan="5">No hay articulos en esta version.</td></tr>';
+      if (pagination) pagination.hidden = true;
+      if (pageStatus) pageStatus.textContent = '0 artículos';
       return;
     }
-    for (const item of rows) {
+    const term = printAll ? '' : normalizeSearch(searchInput?.value);
+    const filteredRows = term ? rows.filter(item => [item.Obra, item.Codigo, item.Ubicacion].some(value => normalizeSearch(value).includes(term))) : rows;
+    const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    currentPage = Math.min(currentPage, totalPages);
+    const startIndex = (currentPage - 1) * pageSize;
+    const visibleRows = searchInput && !printAll ? filteredRows.slice(startIndex, startIndex + pageSize) : filteredRows;
+    if (!visibleRows.length) {
+      body.innerHTML = '<tr><td colspan="5">No se encontraron artículos con esos datos.</td></tr>';
+    }
+    for (const item of visibleRows) {
       const tr = document.createElement('tr');
       tr.dataset.itemId = String(item.ID);
       for (const [field, label, key] of [
@@ -118,10 +139,19 @@
       }
       body.append(tr);
     }
+    if (pagination) pagination.hidden = printAll || totalPages <= 1;
+    if (pageStatus) {
+      pageStatus.textContent = filteredRows.length
+        ? `${startIndex + 1}–${Math.min(startIndex + pageSize, filteredRows.length)} de ${filteredRows.length} artículos`
+        : '0 resultados';
+    }
+    if (previousPageButton) previousPageButton.disabled = currentPage <= 1;
+    if (nextPageButton) nextPageButton.disabled = currentPage >= totalPages;
   }
   async function loadData() {
     if (!selectedDeposit || !selectedVersion) {
       rows = [];
+      currentPage = 1;
       if (body) renderItemRows();
       if (auditList) auditList.innerHTML = '<tr><td colspan="6" class="libre-audit-empty">Selecciona un inventario con una version disponible.</td></tr>';
       status.textContent = 'No hay una version seleccionada.';
@@ -139,6 +169,7 @@
         return;
       }
       rows = await request(`?${query}`);
+      currentPage = 1;
       renderItemRows();
       status.textContent = `${rows.length} articulo(s)`;
       status.classList.remove('libre-status-error');
@@ -250,6 +281,17 @@
     if (item) openField(item, input.dataset.field, input.dataset.label);
   });
   body?.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.libre-input--modal')) { event.preventDefault(); event.target.click(); } });
+  searchInput?.addEventListener('input', () => { currentPage = 1; renderItemRows(); });
+  previousPageButton?.addEventListener('click', () => { if (currentPage > 1) { currentPage -= 1; renderItemRows(); } });
+  nextPageButton?.addEventListener('click', () => {
+    const term = normalizeSearch(searchInput?.value);
+    const filteredCount = term ? rows.filter(item => [item.Obra, item.Codigo, item.Ubicacion].some(value => normalizeSearch(value).includes(term))).length : rows.length;
+    if (currentPage < Math.ceil(filteredCount / pageSize)) { currentPage += 1; renderItemRows(); }
+  });
+  if (searchInput) {
+    window.addEventListener('beforeprint', () => renderItemRows(true));
+    window.addEventListener('afterprint', () => renderItemRows());
+  }
   depositoSelect?.addEventListener('change', () => chooseDeposit(depositoSelect.value).catch(error => { status.textContent = error.message; }));
   versionSelect?.addEventListener('change', async () => { selectedVersion = versions.find(item => String(item.id) === versionSelect.value) || null; refreshControls(); await loadData(); });
   addButton?.addEventListener('click', () => {
