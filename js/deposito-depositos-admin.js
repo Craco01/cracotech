@@ -15,6 +15,7 @@
   let rolActual = null;
   let checkingAccess = false;
   let changingWriteAccess = false;
+  let changingFreeVersion = false;
   let requestNumber = 0;
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -70,6 +71,24 @@
         }).join('')
         : '<tr><td class="empty-row" colspan="5">Este depósito todavía no tiene versiones de inventario.</td></tr>';
 
+      const freeRows = deposito.cargasLibres.length
+        ? deposito.cargasLibres.map(load => {
+          const current = load.estado === 'actual';
+          const actions = current
+            ? '<span class="user-status">Activa</span>'
+            : rolActual === 'administrador'
+              ? `<button class="table-action" type="button" data-activate-free="${Number(load.id)}">Restaurar</button>`
+              : '<span class="user-status inactive">Solo administracion</span>';
+          return `<tr>
+            <td>${escapeHtml(load.nombre)}</td>
+            <td>${Number(load.totalFilas)}</td>
+            <td>${escapeHtml(load.creadoEn || 'â€”')}</td>
+            <td>${current ? '<span class="user-status">Actual</span>' : '<span class="user-status inactive">Historial</span>'}</td>
+            <td>${actions}</td>
+          </tr>`;
+        }).join('')
+        : '<tr><td class="empty-row" colspan="5">Este deposito todavia no tiene versiones de inventario libre.</td></tr>';
+
       return `<section class="users-card">
         <div class="users-section-heading">
           <div>
@@ -90,6 +109,16 @@
             <tbody>${loadRows}</tbody>
           </table>
         </div>
+        <h3>Inventario libre</h3>
+        <div class="users-table-wrap">
+          <table>
+            <caption class="sr-only">Versiones del inventario libre de ${escapeHtml(deposito.nombre)}</caption>
+            <thead>
+              <tr><th>Inventario</th><th>Filas</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>${freeRows}</tbody>
+          </table>
+        </div>
       </section>`;
     }).join('');
   }
@@ -100,6 +129,10 @@
       ...deposito,
       cargas: await responseData(await API_FETCH(
         `/inventario/cargas?depositoId=${encodeURIComponent(deposito.id)}`,
+        { cache: 'no-store' }
+      )),
+      cargasLibres: await responseData(await API_FETCH(
+        `/inventario-libre/cargas?depositoId=${encodeURIComponent(deposito.id)}`,
         { cache: 'no-store' }
       ))
     })));
@@ -131,6 +164,30 @@
 
   depositosList.addEventListener('click', async event => {
     if (!(event.target instanceof Element)) return;
+    const freeActivateButton = event.target.closest('[data-activate-free]');
+    if (freeActivateButton) {
+      if (changingFreeVersion || rolActual !== 'administrador') return;
+      const cargaId = Number(freeActivateButton.dataset.activateFree);
+      const deposito = depositos.find(item => item.cargasLibres.some(load => Number(load.id) === cargaId));
+      const load = deposito?.cargasLibres.find(item => Number(item.id) === cargaId);
+      if (!load || load.estado !== 'historial') return;
+      if (!await window.siteDialog.confirm(
+        `¿Restaurar “${load.nombre}” como versión actual del inventario libre? La versión actual pasará al historial.`
+      )) return;
+      changingFreeVersion = true;
+      freeActivateButton.disabled = true;
+      try {
+        await responseData(await API_FETCH(`/inventario-libre/cargas/${encodeURIComponent(cargaId)}/activar`, {
+          method: 'POST', headers: API_JSON_HEADERS, body: JSON.stringify({})
+        }));
+        showNotice(`Se restauró la versión libre “${load.nombre}” en ${deposito.nombre}.`, true);
+        await loadDepositos();
+      } catch (error) {
+        showNotice(error.message || 'No se pudo restaurar la versión del inventario libre.');
+        freeActivateButton.disabled = false;
+      } finally { changingFreeVersion = false; }
+      return;
+    }
     const writeButton = event.target.closest('[data-toggle-write]');
     if (writeButton) {
       const deposito = depositos.find(item => Number(item.id) === Number(writeButton.dataset.toggleWrite));
