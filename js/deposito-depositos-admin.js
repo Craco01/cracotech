@@ -77,7 +77,10 @@
           const actions = current
             ? '<span class="user-status">Activa</span>'
             : rolActual === 'administrador'
-              ? `<button class="table-action" type="button" data-activate-free="${Number(load.id)}">Restaurar</button>`
+              ? `<div class="user-actions">
+                <button class="table-action" type="button" data-activate-free="${Number(load.id)}">Restaurar</button>
+                <button class="table-action danger" type="button" data-delete-free="${Number(load.id)}">Eliminar</button>
+              </div>`
               : '<span class="user-status inactive">Solo administracion</span>';
           return `<tr>
             <td>${escapeHtml(load.nombre)}</td>
@@ -186,6 +189,29 @@
         showNotice(error.message || 'No se pudo restaurar la versión del inventario libre.');
         freeActivateButton.disabled = false;
       } finally { changingFreeVersion = false; }
+      return;
+    }
+    const freeDeleteButton = event.target.closest('[data-delete-free]');
+    if (freeDeleteButton) {
+      if (rolActual !== 'administrador') return;
+      const cargaId = Number(freeDeleteButton.dataset.deleteFree);
+      const deposito = depositos.find(item => item.cargasLibres.some(load => Number(load.id) === cargaId));
+      const load = deposito?.cargasLibres.find(item => Number(item.id) === cargaId);
+      if (!load || load.estado !== 'historial') return;
+      if (!await window.siteDialog.confirm(
+        `¿Eliminar permanentemente el inventario libre historico “${load.nombre}” y sus ${Number(load.totalFilas)} filas? Se conservara el registro de eliminacion en la auditoria.`
+      )) return;
+      freeDeleteButton.disabled = true;
+      try {
+        const result = await responseData(await API_FETCH(`/inventario-libre/cargas/${encodeURIComponent(cargaId)}`, {
+          method: 'DELETE'
+        }));
+        showNotice(`Se elimino “${load.nombre}”; se quitaron ${result.filasEliminadas} filas.`, true);
+        await loadDepositos();
+      } catch (error) {
+        showNotice(error.message || 'No se pudo eliminar la version del inventario libre.');
+        freeDeleteButton.disabled = false;
+      }
       return;
     }
     const writeButton = event.target.closest('[data-toggle-write]');
