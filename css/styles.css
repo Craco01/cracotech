@@ -2325,6 +2325,110 @@ padding: 0 0 20px 0;
 }
 
 @media (max-width: 640px) {
+  .costeo-mpp .tabla-costos {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    box-shadow: none;
+  }
+
+  .costeo-mpp .tabla-costos thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .costeo-mpp .tabla-costos tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .costeo-mpp .tabla-costos tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px;
+    border: 1px solid #d7deea;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 35, 75, 0.09);
+  }
+
+  .costeo-mpp .tabla-costos tbody tr:nth-child(even),
+  .costeo-mpp .tabla-costos tbody tr:hover {
+    background: #fff;
+  }
+
+  .costeo-mpp .tabla-costos td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .costeo-mpp .tabla-costos td::before {
+    color: #53627c;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .costeo-mpp .tabla-costos td:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .costeo-mpp .tabla-costos td:nth-child(1)::before { content: "Producto"; }
+  .costeo-mpp .tabla-costos td:nth-child(2)::before { content: "Cantidad"; }
+  .costeo-mpp .tabla-costos td:nth-child(3)::before { content: "Costo unitario"; }
+  .costeo-mpp .tabla-costos td:nth-child(4)::before { content: "Total"; }
+  .costeo-mpp .tabla-costos td:nth-child(5)::before { content: "Acción"; }
+
+  .costeo-mpp .tabla-costos .producto-buscador,
+  .costeo-mpp .tabla-costos .producto-buscador .select-buscador-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .costeo-mpp .tabla-costos input,
+  .costeo-mpp .tabla-costos .select-buscador-input {
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid #9aa9c2;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .costeo-mpp .tabla-costos input:read-only {
+    background-color: #f2f5fa;
+  }
+
+  .costeo-mpp .tabla-costos td:nth-child(5) {
+    align-items: flex-start;
+  }
+
+  .costeo-mpp .tabla-costos .remove-btn {
+    min-width: 44px;
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
   .solicitud-habilitacion .campo-ancho {
     min-width: 0;
   }

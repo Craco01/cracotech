@@ -34,7 +34,7 @@
       <form id="formCierreMPP" action="/api/mantenimientos-preventivos/cierre" method="post">
         <div><label for="maquina">Mantenimiento</label><select id="maquina" name="id" required></select></div>
         <div><label for="fecha_inicio">Seleccione la fecha de inicio de trabajos:</label><input class="fecha-reprogramacion" type="date" id="fecha_inicio" name="ejecucion_inicio" required></div>
-        <div class="campo-ancho">
+        <div class="campo-ancho costeo-mpp">
           <h3>Costeo de repuestos</h3>
           <table class="tabla-costos" aria-label="Costos de repuestos"><thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Costo unitario</th><th scope="col">Total</th><th scope="col">Acción</th></tr></thead><tbody id="tablaBody"></tbody></table>
           <div id="resultado"><span id="costoTotal">0</span></div>
