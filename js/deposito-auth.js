@@ -73,7 +73,8 @@
       link.textContent = 'Usuarios';
       link.dataset.depositoAdminLink = 'true';
       const contactLink = navLinks.querySelector('[data-deposito-contact-link]');
-      navLinks.insertBefore(link, contactLink || null);
+      if (contactLink) navLinks.insertBefore(link, contactLink.nextSibling);
+      else navLinks.appendChild(link);
     }
 
     if (!isLoggedIn()) {

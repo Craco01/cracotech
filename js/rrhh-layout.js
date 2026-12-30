@@ -72,6 +72,9 @@
   const TOKEN_EXPIRY_KEY = 'rrhh_reports_token_expires_at';
   const authContainer = header.querySelector('#rrhhNavAuth');
   const usersLink = header.querySelector('#rrhhUsersLink');
+  const navLinks = header.querySelector('.rrhh-nav-links');
+  const authorLink = [...navLinks.querySelectorAll('a')].find(link => link.textContent.trim() === 'Autor');
+  if (authorLink) navLinks.insertBefore(usersLink, authorLink);
   const isLocalDevHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const apiBase = window.RRHH_API_BASE_URL || (isLocalDevHost
     ? `${window.location.origin}/rrhh`
